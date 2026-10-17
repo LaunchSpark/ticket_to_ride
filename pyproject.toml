@@ -17,13 +17,21 @@ dependencies = [
   # which parse on older marimo. A lower floor lets a clean resolve install a
   # marimo that fails to open every bot and dashboard. Upper bound keeps the
   # generated-file format (`__generated_with`) in step with what CI checks.
-  "marimo>=0.23.13,<0.24",
+  "marimo>=0.25.1,<0.26",
   "anywidget>=0.9",
   "wigglystuff>=0.1",
   # PocketBase as a marimo data source: SQLAlchemy supplies the read-only
   # engine for `mo.sql`, polars is the frame type `mo.sql` returns.
   "sqlalchemy>=2.0,<3",
   "polars>=1.0,<2",
+  # Studio views (slides, reports, PDFs) for notebooks. Experimental upstream,
+  # hence the tight bound; each release pins an exact marimo version, so a
+  # marimo bump above usually needs a matching marimo-studio bump here.
+  "marimo-studio>=0.3.0,<0.4",
+  # marimo-studio 0.3.0 declares click>=8.2 but subscripts click.ParamType,
+  # which crashes its CLI on click 8.3.x. Floor set to the first verified-good
+  # release.
+  "click>=8.5",
 ]
 
 [project.optional-dependencies]
