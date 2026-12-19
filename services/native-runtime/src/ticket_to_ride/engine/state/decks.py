@@ -84,6 +84,17 @@ class TrainCardDeck:
             raise ValueError("No train cards left to draw!")
         return self._deck.pop()
 
+    def reveal(self, n: int) -> List[str]:
+        """Draw up to ``n`` cards for a reveal, stopping if both piles are empty."""
+        revealed: List[str] = []
+        for _ in range(n):
+            if not self._deck:
+                self._reshuffle_discard()
+            if not self._deck:
+                break
+            revealed.append(self._deck.pop())
+        return revealed
+
     def discard(self, cards: Union[str, List[str]]):
         """Place spent cards into the discard pile."""
         if isinstance(cards, str):

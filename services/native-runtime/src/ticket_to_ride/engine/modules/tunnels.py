@@ -5,7 +5,7 @@ from collections import Counter
 from itertools import product
 
 from ticket_to_ride.engine.actions import AbortTunnel, Action, PayTunnel
-from ticket_to_ride.engine.modules import Module
+from ticket_to_ride.engine.modules import ClaimResolution, Module
 
 
 def tunnel_surcharge(spend: Counter[str], reveal: list[str]) -> Counter[str]:
@@ -54,7 +54,35 @@ def legal_tunnel_actions(available: Counter[str], surcharge: Counter[str]) -> li
 
 
 class TunnelsModule(Module):
-    """Opt-in tunnels rule module (claim resolution wired in Task 11)."""
+    """Opt-in tunnels rule module."""
 
     name = "tunnels"
     requires_bot_support = True
+
+    def resolve_claim(self, claim: ClaimResolution) -> bool:
+        """Reveal deck cards and ask the player to pay any tunnel surcharge or abort."""
+        if not claim.route.is_tunnel:
+            return True
+        reveal: list[str] = []
+        try:
+            reveal = claim.deck.reveal(self.config.reveal)
+            surcharge = tunnel_surcharge(claim.spend, reveal)
+            if not surcharge:
+                return True
+            choice = claim.choose(
+                legal_tunnel_actions(claim.hand - claim.spend, surcharge),
+                "tunnel_surcharge",
+                route_id=claim.route.route_id,
+                reveal=list(reveal),
+                surcharge=dict(surcharge),
+            )
+            if isinstance(choice, AbortTunnel):
+                return False
+            if isinstance(choice, PayTunnel):
+                for color, count in choice.extra:
+                    claim.spend[color] += count
+                return True
+            raise TypeError(f"Unexpected tunnel surcharge action: {choice!r}")
+        finally:
+            if reveal:
+                claim.deck.discard(reveal)

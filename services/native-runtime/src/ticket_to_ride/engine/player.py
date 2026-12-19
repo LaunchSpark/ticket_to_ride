@@ -7,6 +7,7 @@ from ticket_to_ride.engine.actions import (
     legal_keep_actions, legal_second_draw_actions, legal_turn_actions,
 )
 from ticket_to_ride.engine.legacy_adapter import LegacyBotAdapter
+from ticket_to_ride.engine.modules import ClaimResolution
 from ticket_to_ride.engine.state.map import Route
 from ticket_to_ride.engine.state.decks import DestinationTicket
 from ticket_to_ride.engine.state.views import PlayerView
@@ -95,11 +96,12 @@ class Player:
             if callable(end_turn):
                 end_turn(completed)
 
-    def __choose(self, legal, decision: str, ticket_offer=None):
+    def __choose(self, legal, decision: str, ticket_offer=None, **decision_info):
         """Build a fresh view, ask the interface, enforce legality."""
         view = PlayerView(
             self.player_id, self._game, self._players,
             decision=decision, ticket_offer=ticket_offer,
+            decision_info=decision_info or None,
         )
         action = self.__interface.act(view, legal)
         if action not in legal:
@@ -124,7 +126,23 @@ class Player:
 
     def __apply_claim(self, action: ClaimRoute) -> None:
         route = self._game.get_map().route_by_id(action.route_id)
-        self._spend_cards(list(claim_spend(action, route).elements()))
+        if self._game.modules:
+            claim = ClaimResolution(
+                player_id=self.player_id,
+                route=route,
+                action=action,
+                spend=+claim_spend(action, route),
+                hand=Counter(self.__train_hand),
+                deck=self._game.get_train_deck(),
+                choose=self.__choose,
+            )
+            for module in self._game.modules:
+                if not module.resolve_claim(claim):
+                    return
+            spend = claim.spend
+        else:
+            spend = claim_spend(action, route)
+        self._spend_cards(list(spend.elements()))
         self.__claim_route(route)
         self.update_longest_path(route)
 

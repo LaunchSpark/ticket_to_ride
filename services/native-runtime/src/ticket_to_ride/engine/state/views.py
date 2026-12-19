@@ -8,8 +8,9 @@ market as of turn start), while the global views are built once and stay
 valid for the whole game.
 """
 from collections import Counter
+from collections.abc import Collection
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from typing import TYPE_CHECKING
 
 from ticket_to_ride.engine.actions import affordable_route_options
@@ -47,7 +48,8 @@ class PlayerView:
 
     def __init__(self, player_id: str, context: GameContext, players: List,
                  decision: str = "turn",
-                 ticket_offer: 'Optional[List[DestinationTicket]]' = None):
+                 ticket_offer: 'Optional[List[DestinationTicket]]' = None,
+                 decision_info: 'Optional[Dict[str, Any]]' = None):
         player = next(p for p in players if p.player_id == player_id)
         map_graph = context.get_map()
         train_deck = context.get_train_deck()
@@ -55,6 +57,7 @@ class PlayerView:
         self.player_id: str = player_id
         self.decision: str = decision
         self.ticket_offer = ticket_offer
+        self.decision_info: Dict[str, Any] = dict(decision_info) if decision_info else {}
         self.map_name: str = map_graph.map_name
         self.rules: Rules = context.rules
         self.player_count: int = map_graph.player_count
@@ -209,6 +212,14 @@ class PlayerView:
         if not total:
             return {}
         return {color: count / total for color, count in sorted(pool.items())}
+
+    def expected_tunnel_surcharge(self, colors: Collection[str]) -> float:
+        """Expected extra cards for a tunnel claim paying `colors`."""
+        cfg = self.rules.modules.get("tunnels")
+        if cfg is None:
+            return 0.0
+        odds = self.draw_odds()
+        return float(cfg.reveal * sum(odds.get(c, 0) for c in set(colors) | {"L"}))
 
     def affordable_routes(self) -> 'List[Tuple[Route, int]]':
         """(route, locomotives) pairs this player could claim right now —

@@ -1,6 +1,7 @@
 import logging
 import random
 
+from ticket_to_ride.engine.modules import build_modules
 from ticket_to_ride.engine.state.map import MapGraph
 from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle
 from ticket_to_ride.engine.state.decks import TrainCardDeck, TicketDeck
@@ -30,6 +31,8 @@ class GameContext:
         self.rng = random.Random(self.seed)
         self.bundle = bundle if bundle is not None else load_bundle(map_name)
         self.rules = self.bundle.rules
+        self.modules = build_modules(self.rules)
+        self.module_state: Dict[str, dict] = {}
         self.map_graph = MapGraph(
             player_count=len(player_ids),
             map_name=map_name,
