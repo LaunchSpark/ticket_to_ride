@@ -1,4 +1,8 @@
-"""One-shot converter from legacy map/ticket CSVs to validated MapBundle JSON files."""
+"""One-shot converter from legacy map/ticket CSVs to validated MapBundle JSON files.
+
+Its CSV inputs were deleted after conversion and live in git history at commit
+52cfc47 ("feat(maps): convert all maps to JSON bundles").
+"""
 from __future__ import annotations
 
 import argparse

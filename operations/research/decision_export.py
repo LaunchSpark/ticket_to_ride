@@ -68,7 +68,7 @@ def symbolic_state(view) -> dict:
     """The canonical symbolic state: everything the acting seat could see.
 
     Static topology is referenced via map_name rather than embedded —
-    regenerate node/edge structure from operations/data/maps/<map>.csv.
+    regenerate node/edge structure from operations/data/maps/<map>.json.
     """
     return {
         "map_name": view.map_name,

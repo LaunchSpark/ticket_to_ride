@@ -39,7 +39,7 @@ The output is a score dictionary keyed by `bot_0` and `bot_1`. The engine seed c
 
 The first six bot files are editable marimo notebooks with the shared game viewer. XG Bot is a Python module and can be selected as an opponent in those notebooks. “Best” is part of two bot names, not a measured ranking.
 
-The engine loads `classic` and `europe` maps from `operations/data/maps/`, with destination tickets under `operations/data/`. It handles train-card draws, ticket selection, route payments, parallel-route restrictions, scoring, and endgame turns. Europe includes ferry payments with locomotive requirements. Tunnel flags are stored in the map, but tunnel reveal/surcharge mechanics and train stations are not implemented; games on that map use the rules currently implemented by this engine.
+The engine loads map JSON bundles (routes and destination tickets) from `operations/data/maps/`, including `classic` and `europe`. It handles train-card draws, ticket selection, route payments, parallel-route restrictions, scoring, and endgame turns. Europe includes ferry payments with locomotive requirements. Tunnel flags are stored in the map, but tunnel reveal/surcharge mechanics and train stations are not implemented; games on that map use the rules currently implemented by this engine.
 
 ## Stored matches and the backend
 
@@ -141,7 +141,7 @@ The first command runs `unittest` discovery in `quality/tests/`, covering engine
 | `applications/notebook_harness/` | Notebook pages, game runner, playback widgets, and bundled JavaScript. |
 | `integrations/external/` | Bots, starter template, contracts, and external clients. |
 | `operations/research/` | Tournament, map evaluation, decision export, and training tools. |
-| `operations/data/` | Map and ticket CSVs plus local PocketBase state. |
+| `operations/data/` | Map JSON bundles plus local PocketBase state. |
 | `quality/tests/` | Main automated test suite. |
 | `docs/` | Architecture notes, designs, and implementation plans. |
 
