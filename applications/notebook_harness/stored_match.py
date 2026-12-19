@@ -94,6 +94,7 @@ class StoredMatchSeries:
                 claimed_by,
                 viewpoint,
                 open_lanes=self._map_graph.rules.open_lanes,
+                endpoint_groups=self._map_graph.endpoint_groups,
             )
             return build_culled_nodes(culled), build_culled_edges(culled)
         return (

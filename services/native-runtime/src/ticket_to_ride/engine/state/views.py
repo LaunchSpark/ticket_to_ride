@@ -130,6 +130,7 @@ class PlayerView:
                     self.routes, self.player_count, self.claimed_by, self.player_id,
                     siblings_by_key=self._siblings_by_key,
                     open_lanes=self.rules.open_lanes,
+                    endpoint_groups=self._map_graph.endpoint_groups,
                 )
         return self._culled_map
 

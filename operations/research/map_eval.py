@@ -179,9 +179,16 @@ def structural_profile(map_name: str) -> dict:
 # Loop 2: gameplay gauntlet (QualifierBot mirror matches)
 # ---------------------------------------------------------------------------
 
-def _ticket_bridges(player, claimed) -> int:
+def _ticket_bridges(player, claimed, map_graph=None) -> int:
     """Claims that are load-bearing: removing them disconnects a completed ticket."""
     completed = [t for t in player.get_tickets() if t.is_completed]
+    if map_graph is None and getattr(player, "game_context", None) is not None:
+        map_graph = player.game_context.get_map()
+    resolve = (
+        map_graph.resolve_endpoint
+        if map_graph is not None
+        else lambda name: frozenset((name,))
+    )
 
     def connects(ticket, routes):
         parent: dict = {}
@@ -197,7 +204,8 @@ def _ticket_bridges(player, claimed) -> int:
             ra, rb = find(r.city1), find(r.city2)
             if ra != rb:
                 parent[ra] = rb
-        return find(ticket.city1) == find(ticket.city2)
+        roots1 = {find(city) for city in resolve(ticket.city1)}
+        return any(find(city) in roots1 for city in resolve(ticket.city2))
 
     return sum(
         1 for route in claimed
@@ -234,7 +242,7 @@ def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> 
             impossible += sum(t.is_impossible for t in tickets)
             claimed = context.get_map().get_claimed_routes(player.player_id)
             total_claims += len(claimed)
-            bridge_claims += _ticket_bridges(player, claimed)
+            bridge_claims += _ticket_bridges(player, claimed, context.get_map())
             for route in claimed:
                 claims_per_route[route.route_id] += 1
                 color_demand[route.color or "mixed"] += route.length

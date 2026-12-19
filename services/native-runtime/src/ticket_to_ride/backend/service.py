@@ -277,6 +277,7 @@ def get_culled_board(
         claimed_by,
         player_id,
         open_lanes=map_graph.rules.open_lanes,
+        endpoint_groups=map_graph.endpoint_groups,
     )
 
     return {"nodes": build_culled_nodes(culled), "links": build_culled_edges(culled)}

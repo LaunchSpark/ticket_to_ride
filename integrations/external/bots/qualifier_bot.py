@@ -261,9 +261,16 @@ class QualifierBot(ActionBot):
                         best = candidate
         return best
 
+    def _terminals(self, ticket) -> 'tuple[str, str] | None':
+        """Resolve ticket endpoints (expanding any country group) to concrete nodes."""
+        return self._culled().closest_pair(ticket.city1, ticket.city2)
+
     def path_finder(self, city1, city2):
         """Cheapest still-claimable path between two cities, or None if cut off."""
-        result = self._steiner_tree(self._culled(), [city1, city2])
+        pair = self._culled().closest_pair(city1, city2)
+        if pair is None:
+            return None
+        result = self._steiner_tree(self._culled(), list(pair))
         return None if result is None else result[1]
 
     # ------------------------------------------------------------------
@@ -290,17 +297,21 @@ class QualifierBot(ActionBot):
 
         head, tail = unscored[:2], unscored[2:]
         if head:
-            cities = [city for ticket in head for city in (ticket.city1, ticket.city2)]
-            joint = self._steiner_tree(culled, cities)
+            head_pairs = [pair for ticket in head if (pair := self._terminals(ticket)) is not None]
+            cities = [city for pair in head_pairs for city in pair]
+            joint = self._steiner_tree(culled, cities) if len(head_pairs) == len(head) else None
             if joint is None:
                 tail = unscored[1:]
-                head = unscored[:1]
-                joint = self._steiner_tree(culled, [head[0].city1, head[0].city2])
+                head_pair = self._terminals(unscored[0])
+                joint = self._steiner_tree(culled, list(head_pair)) if head_pair is not None else None
             if joint is not None:
                 routes.extend(joint[1])
                 free.update(route.route_id for route in joint[1])
         for ticket in tail:
-            extra = self._steiner_tree(culled, [ticket.city1, ticket.city2], free_route_ids=free)
+            pair = self._terminals(ticket)
+            if pair is None:
+                continue
+            extra = self._steiner_tree(culled, list(pair), free_route_ids=free)
             if extra is not None:
                 routes.extend(extra[1])
                 free.update(route.route_id for route in extra[1])
@@ -497,7 +508,10 @@ class QualifierBot(ActionBot):
             free = set(self._planned_route_ids)
             best = None
             for ticket in viable:
-                attachment = self._steiner_tree(culled, [ticket.city1, ticket.city2], free_route_ids=free)
+                pair = self._terminals(ticket)
+                if pair is None:
+                    continue
+                attachment = self._steiner_tree(culled, list(pair), free_route_ids=free)
                 if attachment is None:
                     continue
                 ratio = attachment[0] / ticket.value
@@ -514,7 +528,11 @@ class QualifierBot(ActionBot):
         """Best cost/points pair by exact Steiner tree, plus a cheap third."""
         best = None
         for first, second in combinations(viable, 2):
-            cities = [first.city1, first.city2, second.city1, second.city2]
+            pair1 = self._terminals(first)
+            pair2 = self._terminals(second)
+            if pair1 is None or pair2 is None:
+                continue
+            cities = [*pair1, *pair2]
             tree = self._steiner_tree(culled, cities)
             if tree is None:
                 continue
@@ -530,7 +548,10 @@ class QualifierBot(ActionBot):
         for ticket in viable:
             if ticket in chosen:
                 continue
-            extra = self._steiner_tree(culled, [ticket.city1, ticket.city2], free_route_ids=free)
+            pair = self._terminals(ticket)
+            if pair is None:
+                continue
+            extra = self._steiner_tree(culled, list(pair), free_route_ids=free)
             if extra is not None and extra[0] < self._EXTRA_TICKET_MAX_COST:
                 chosen.append(ticket)
                 free.update(route.route_id for route in extra[1])

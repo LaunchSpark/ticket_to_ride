@@ -154,6 +154,7 @@ class CulledMap:
     city_to_node: Dict[str, str]
     nodes: List[str]
     routes: List[Route]
+    groups: Dict[str, frozenset[str]] = field(default_factory=dict)
     # Built lazily by adjacency(); never passed to the constructor.
     _adjacency: 'Optional[Dict[str, List[Tuple[str, Route]]]]' = field(
         default=None, init=False, repr=False, compare=False)
@@ -181,25 +182,73 @@ class CulledMap:
         return self._adjacency
 
     def connected(self, city1: str, city2: str) -> bool:
-        """True if the two cities are already joined by the player's claims."""
-        return self.city_to_node[city1] == self.city_to_node[city2]
+        """True if the two endpoints (or any members of their groups) share a merged node."""
+        if not self.groups:
+            return self.city_to_node[city1] == self.city_to_node[city2]
+        group_a = self.groups.get(city1)
+        group_b = self.groups.get(city2)
+        if group_a is None and group_b is None:
+            return self.city_to_node[city1] == self.city_to_node[city2]
+        nodes_a = (
+            {self.city_to_node[m] for m in group_a if m in self.city_to_node}
+            if group_a is not None
+            else {self.city_to_node[city1]}
+        )
+        if group_b is None:
+            return self.city_to_node[city2] in nodes_a
+        return any(self.city_to_node[m] in nodes_a for m in group_b if m in self.city_to_node)
 
     def cheapest_connection(self, city1: str, city2: str) -> 'int | None':
-        """Fewest trains needed to connect two cities through claimable routes.
+        """Fewest trains needed to connect two endpoints through claimable routes.
 
         0 means already connected; None means impossible (cut off by other
         players' claims).
         """
-        start, goal = self.city_to_node[city1], self.city_to_node[city2]
-        if start == goal:
+        if not self.groups or (city1 not in self.groups and city2 not in self.groups):
+            start, goal = self.city_to_node[city1], self.city_to_node[city2]
+            if start == goal:
+                return 0
+
+            adjacency = self.adjacency()
+            best: Dict[str, int] = {start: 0}
+            frontier: List[Tuple[int, str]] = [(0, start)]
+            while frontier:
+                cost, node = heapq.heappop(frontier)
+                if node == goal:
+                    return cost
+                if cost > best.get(node, cost):
+                    continue
+                for neighbor, route in adjacency.get(node, []):
+                    next_cost = cost + route.length
+                    if next_cost < best.get(neighbor, next_cost + 1):
+                        best[neighbor] = next_cost
+                        heapq.heappush(frontier, (next_cost, neighbor))
+            return None
+
+        group_a = self.groups.get(city1)
+        group_b = self.groups.get(city2)
+        starts = (
+            {self.city_to_node[m] for m in group_a if m in self.city_to_node}
+            if group_a is not None
+            else {self.city_to_node[city1]}
+        )
+        goals = (
+            {self.city_to_node[m] for m in group_b if m in self.city_to_node}
+            if group_b is not None
+            else {self.city_to_node[city2]}
+        )
+        if not starts or not goals:
+            return None
+        if starts & goals:
             return 0
 
         adjacency = self.adjacency()
-        best: Dict[str, int] = {start: 0}
-        frontier: List[Tuple[int, str]] = [(0, start)]
+        best = {node: 0 for node in starts}
+        frontier = [(0, node) for node in sorted(starts)]
+        heapq.heapify(frontier)
         while frontier:
             cost, node = heapq.heappop(frontier)
-            if node == goal:
+            if node in goals:
                 return cost
             if cost > best.get(node, cost):
                 continue
@@ -210,6 +259,76 @@ class CulledMap:
                     heapq.heappush(frontier, (next_cost, neighbor))
         return None
 
+    def _distances_to(self, start: str, targets: Set[str]) -> Dict[str, int]:
+        """Shortest-path distances from `start` until all `targets` settle."""
+        adjacency = self.adjacency()
+        remaining = set(targets)
+        best: Dict[str, int] = {start: 0}
+        frontier: List[Tuple[int, str]] = [(0, start)]
+        while frontier:
+            cost, node = heapq.heappop(frontier)
+            if cost > best.get(node, cost):
+                continue
+            if node in remaining:
+                remaining.discard(node)
+                if not remaining:
+                    break
+            for neighbor, route in adjacency.get(node, []):
+                next_cost = cost + route.length
+                if next_cost < best.get(neighbor, next_cost + 1):
+                    best[neighbor] = next_cost
+                    heapq.heappush(frontier, (next_cost, neighbor))
+        return best
+
+    def closest_pair(self, a: str, b: str) -> 'Optional[Tuple[str, str]]':
+        """Return the concrete member pair with lowest cheapest_connection, ties broken by sorted name."""
+        if not self.groups or (a not in self.groups and b not in self.groups):
+            return (a, b) if self.cheapest_connection(a, b) is not None else None
+
+        members_a = (
+            sorted(m for m in self.groups[a] if m in self.city_to_node)
+            if a in self.groups
+            else [a]
+        )
+        members_b = (
+            sorted(m for m in self.groups[b] if m in self.city_to_node)
+            if b in self.groups
+            else [b]
+        )
+        if not members_a or not members_b:
+            return None
+
+        nodes_b_set = {self.city_to_node[mb] for mb in members_b}
+        for ma in members_a:
+            na = self.city_to_node[ma]
+            if na in nodes_b_set:
+                for mb in members_b:
+                    if self.city_to_node[mb] == na:
+                        return (ma, mb)
+
+        unique_a = sorted({self.city_to_node[ma] for ma in members_a})
+        unique_b = sorted({self.city_to_node[mb] for mb in members_b})
+        if len(unique_a) <= len(unique_b):
+            target_set = set(unique_b)
+            dists_by_a = {na: self._distances_to(na, target_set) for na in unique_a}
+            cost_fn = lambda na, nb: dists_by_a[na].get(nb)
+        else:
+            target_set = set(unique_a)
+            dists_by_b = {nb: self._distances_to(nb, target_set) for nb in unique_b}
+            cost_fn = lambda na, nb: dists_by_b[nb].get(na)
+
+        best_cost: Optional[int] = None
+        best_pair: Optional[Tuple[str, str]] = None
+        for ma in members_a:
+            na = self.city_to_node[ma]
+            for mb in members_b:
+                nb = self.city_to_node[mb]
+                cost = cost_fn(na, nb)
+                if cost is not None and (best_cost is None or cost < best_cost):
+                    best_cost = cost
+                    best_pair = (ma, mb)
+        return best_pair
+
 
 def contract_map(
     routes: List[Route],
@@ -218,6 +337,7 @@ def contract_map(
     player_id: str,
     siblings_by_key: 'Optional[Dict[Hashable, List[Route]]]' = None,
     open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
+    endpoint_groups: Mapping[str, frozenset[str]] = {},
 ) -> CulledMap:
     """Build a player's culled map from an explicit claim assignment.
 
@@ -267,6 +387,7 @@ def contract_map(
         city_to_node=city_to_node,
         nodes=sorted(node_by_root.values()),
         routes=surviving,
+        groups=dict(endpoint_groups),
     )
 
 
@@ -282,6 +403,7 @@ class MapGraph:
         self.map_name = map_name or DEFAULT_MAP_NAME
         self.bundle = bundle if bundle is not None else load_bundle(self.map_name)
         self.rules = self.bundle.rules
+        self.endpoint_groups: Dict[str, frozenset[str]] = self.bundle.endpoint_groups()
         self.lane_limit: Optional[int] = self.rules.lane_limit(player_count)
         self.longest_path_holder: str = ""
         self.longest_paths: Dict[str, int] = {}
@@ -385,10 +507,22 @@ class MapGraph:
         self._claim_version += 1
         self._claim_components.setdefault(player_id, _UnionFind()).union(route.city1, route.city2)
 
+    def resolve_endpoint(self, name: str) -> frozenset[str]:
+        """Return the concrete node IDs for a city or country group name."""
+        group = self.endpoint_groups.get(name)
+        return group if group is not None else frozenset((name,))
+
     def are_connected(self, player_id: str, city1: str, city2: str) -> bool:
-        """True if the player's claimed routes already join the two cities."""
+        """True if the player's claimed routes already join the two endpoints."""
         components = self._claim_components.get(player_id)
-        return components is not None and components.connected(city1, city2)
+        if components is None:
+            return False
+        if not self.endpoint_groups or (
+            city1 not in self.endpoint_groups and city2 not in self.endpoint_groups
+        ):
+            return components.connected(city1, city2)
+        roots1 = {components.find(c) for c in self.resolve_endpoint(city1)}
+        return any(components.find(c) in roots1 for c in self.resolve_endpoint(city2))
 
     def culled_map_for(self, player_id: str) -> CulledMap:
         """The player's contracted view of the current board (see contract_map).
@@ -404,6 +538,7 @@ class MapGraph:
             self.routes, self.player_count, self._claimed_by, player_id,
             siblings_by_key=self._siblings_by_key,
             open_lanes=self.rules.open_lanes,
+            endpoint_groups=self.endpoint_groups,
         )
         self._culled_cache[player_id] = (self._claim_version, culled)
         return culled

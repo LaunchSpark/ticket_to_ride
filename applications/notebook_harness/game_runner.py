@@ -112,6 +112,7 @@ class HarnessGame:
                 claimed_by,
                 viewpoint,
                 open_lanes=map_graph.rules.open_lanes,
+                endpoint_groups=map_graph.endpoint_groups,
             )
             return build_culled_nodes(culled), build_culled_edges(culled)
 

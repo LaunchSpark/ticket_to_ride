@@ -125,8 +125,9 @@ def claim_events(game, tag, opponent_name, seed):
     total_claims = max(1, len(order))
 
     events = []
+    map_graph = context.get_map()
     for player in game.players:
-        claimed = context.get_map().get_claimed_routes(player.player_id)
+        claimed = map_graph.get_claimed_routes(player.player_id)
         completed = [t for t in player.get_tickets() if t.is_completed]
 
         def connects(ticket, routes):
@@ -141,7 +142,8 @@ def claim_events(game, tag, opponent_name, seed):
                 ra, rb = find(r.city1), find(r.city2)
                 if ra != rb:
                     parent[ra] = rb
-            return find(ticket.city1) == find(ticket.city2)
+            roots1 = {find(c) for c in map_graph.resolve_endpoint(ticket.city1)}
+            return any(find(c) in roots1 for c in map_graph.resolve_endpoint(ticket.city2))
 
         opponent_ids = [p.player_id for p in game.players if p is not player]
         won = all(scores[player.player_id] > scores[o] for o in opponent_ids)
