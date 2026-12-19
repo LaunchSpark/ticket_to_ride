@@ -106,7 +106,13 @@ class HarnessGame:
         claimed_by = claimed_by_from_snapshot(snapshot["turnState"])
 
         if viewpoint is not None:
-            culled = contract_map(map_graph.routes, map_graph.player_count, claimed_by, viewpoint)
+            culled = contract_map(
+                map_graph.routes,
+                map_graph.player_count,
+                claimed_by,
+                viewpoint,
+                open_lanes=map_graph.rules.open_lanes,
+            )
             return build_culled_nodes(culled), build_culled_edges(culled)
 
         player_colors = {player.player_id: player.color for player in self.players}

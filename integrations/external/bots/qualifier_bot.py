@@ -139,7 +139,7 @@ class QualifierBot(ActionBot):
 
         cost = best_turns + 1.0  # the claim turn
         siblings = self._siblings_by_key.get(route.sibling_group_key(), [route])
-        if len(siblings) > 1 and view.player_count <= 3:
+        if len(siblings) > 1 and view.lane_limit is not None and view.lane_limit < len(siblings):
             cost *= self._DOUBLE_ROUTE_RISK
         return cost
 

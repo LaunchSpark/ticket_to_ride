@@ -58,6 +58,7 @@ class PlayerView:
         self.map_name: str = map_graph.map_name
         self.rules: Rules = context.rules
         self.player_count: int = map_graph.player_count
+        self.lane_limit: 'Optional[int]' = self.rules.lane_limit(self.player_count)
         self.turn_number: int = context.turn_num
         self.score: int = context.get_score(player_id)
         self.face_up_cards: List[str] = train_deck.get_face_up()
@@ -128,6 +129,7 @@ class PlayerView:
                 self._culled_map = contract_map(
                     self.routes, self.player_count, self.claimed_by, self.player_id,
                     siblings_by_key=self._siblings_by_key,
+                    open_lanes=self.rules.open_lanes,
                 )
         return self._culled_map
 
@@ -219,6 +221,7 @@ class PlayerView:
             self.player_count,
             self.hand,
             self.trains_remaining,
+            open_lanes=self.rules.open_lanes,
         )
 
 

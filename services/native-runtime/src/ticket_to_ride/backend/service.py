@@ -271,7 +271,13 @@ def get_culled_board(
     player_count = len(match_record.get("players", [])) or 4
     map_graph = MapGraph(player_count=player_count, map_name=map_name)
     claimed_by = claimed_by_from_turn_state(turn_state)
-    culled = contract_map(map_graph.routes, map_graph.player_count, claimed_by, player_id)
+    culled = contract_map(
+        map_graph.routes,
+        map_graph.player_count,
+        claimed_by,
+        player_id,
+        open_lanes=map_graph.rules.open_lanes,
+    )
 
     return {"nodes": build_culled_nodes(culled), "links": build_culled_edges(culled)}
 

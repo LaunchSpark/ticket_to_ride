@@ -8,12 +8,13 @@ from __future__ import annotations
 
 import heapq
 from collections import Counter, defaultdict
+from collections.abc import Hashable, Mapping
 from dataclasses import asdict, dataclass, is_dataclass
 from functools import lru_cache
 from typing import Any, Iterable
 
 from ticket_to_ride.engine.state.costs import CostComponent, parse_cost, synthesize_cost
-from ticket_to_ride.engine.state.map_bundle import load_bundle
+from ticket_to_ride.engine.state.map_bundle import CLASSIC_OPEN_LANES, load_bundle
 
 CARD_COLORS = ("W", "B", "U", "G", "Y", "O", "R", "P", "L")
 TRAIN_COLORS = ("W", "B", "U", "G", "Y", "O", "R", "P")
@@ -151,14 +152,15 @@ class RouteInfo:
     is_tunnel: bool = False
     is_double: bool = False
     cost: tuple[CostComponent, ...] = ()
+    group: str | None = None
 
     @property
     def points(self) -> int:
         return ROUTE_POINTS.get(self.length, self.length)
 
     @property
-    def sibling_key(self) -> tuple[tuple[str, str], int]:
-        return (tuple(sorted((self.city1, self.city2))), self.length)
+    def sibling_key(self) -> Hashable:
+        return self.group or tuple(sorted((self.city1, self.city2)))
 
 
 class _UnionFind:
@@ -183,11 +185,16 @@ class _UnionFind:
 
 
 class MapTopology:
-    def __init__(self, routes: list[RouteInfo]) -> None:
+    def __init__(
+        self,
+        routes: list[RouteInfo],
+        open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
+    ) -> None:
         self.routes = routes
+        self.open_lanes = dict(open_lanes)
         self.routes_by_id = {route.route_id: route for route in routes}
         self.cities = sorted({city for route in routes for city in (route.city1, route.city2)})
-        self.siblings_by_key: dict[tuple[tuple[str, str], int], list[RouteInfo]] = defaultdict(list)
+        self.siblings_by_key: dict[Hashable, list[RouteInfo]] = defaultdict(list)
         for route in routes:
             self.siblings_by_key[route.sibling_key].append(route)
 
@@ -200,10 +207,20 @@ class MapTopology:
         if owner is not None:
             return False
         siblings = self.siblings(route)
-        if player_id is not None and any(claimed_by.get(sibling.route_id) == player_id for sibling in siblings):
+        if not siblings:
+            return True
+        limit = self.open_lanes.get(player_count)
+        if limit is not None and limit <= 0:
             return False
-        if player_count <= 3 and any(claimed_by.get(sibling.route_id) is not None for sibling in siblings):
-            return False
+        claimed_siblings = 0
+        for sibling in siblings:
+            sibling_owner = claimed_by.get(sibling.route_id)
+            if sibling_owner is not None:
+                if sibling_owner == player_id:
+                    return False
+                claimed_siblings += 1
+                if limit is not None and claimed_siblings >= limit:
+                    return False
         return True
 
     def components_for(self, claimed_by: dict[str, str | None], player_id: str | None) -> tuple[_UnionFind, set[str]]:
@@ -278,14 +295,14 @@ def _route_color(cost: tuple[CostComponent, ...]) -> str:
 @lru_cache(maxsize=None)
 def _load_topology(map_name: str) -> MapTopology:
     bundle = load_bundle(map_name)
-    group_totals: Counter[tuple[tuple[str, str], int]] = Counter()
+    group_totals: Counter[Hashable] = Counter()
     for spec in bundle.routes:
-        key = (tuple(sorted((spec.city1, spec.city2))), spec.length)
+        key = spec.group or tuple(sorted((spec.city1, spec.city2)))
         group_totals[key] += 1
 
     routes: list[RouteInfo] = []
     for spec in bundle.routes:
-        key = (tuple(sorted((spec.city1, spec.city2))), spec.length)
+        key = spec.group or tuple(sorted((spec.city1, spec.city2)))
         cost = parse_cost(spec.cost, spec.length)
         locomotives = sum(
             component.count for component in cost if component.is_locomotive()
@@ -301,9 +318,10 @@ def _load_topology(map_name: str) -> MapTopology:
                 is_tunnel=spec.tunnel,
                 is_double=group_totals[key] > 1,
                 cost=cost,
+                group=spec.group,
             )
         )
-    return MapTopology(routes)
+    return MapTopology(routes, open_lanes=bundle.rules.open_lanes)
 
 
 def state_from_view(view: Any) -> dict[str, Any]:

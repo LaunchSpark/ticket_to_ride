@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import heapq
+from collections.abc import Hashable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, List, Dict, Optional, Set, Tuple
@@ -9,6 +10,7 @@ from ticket_to_ride.engine.state.costs import (
     CostComponent, cost_to_str, parse_cost, synthesize_cost,
 )
 from ticket_to_ride.engine.state.map_bundle import (
+    CLASSIC_OPEN_LANES,
     DEFAULT_MAP_NAME,
     MAPS_DIR,
     MapBundle,
@@ -61,9 +63,9 @@ class Route:
             f"{self.color or cost_to_str(self.cost)}"
         )
         self.claimed_by = None
-        # Cities and length never change after load; cache the group key so
+        # Cities and group never change after load; cache the group key so
         # hot-loop claimability checks don't re-sort it on every call.
-        self._sibling_group_key = (tuple(sorted((city1, city2))), length)
+        self._sibling_group_key: Hashable = group or tuple(sorted((city1, city2)))
 
     def other_city(self, city: str) -> str:
         """Return the opposite endpoint of the route."""
@@ -73,7 +75,7 @@ class Route:
         """Return a set containing both connected cities."""
         return {self.city1, self.city2}
 
-    def sibling_group_key(self) -> tuple[tuple[str, str], int]:
+    def sibling_group_key(self) -> Hashable:
         return self._sibling_group_key
 
     def payment_colors(self) -> 'frozenset[str]':
@@ -109,8 +111,9 @@ def _route_claimable_by(
     claim_of: 'Callable[[Route], str | None]',
     player_id: Optional[str],
     player_count: int,
+    open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
 ) -> bool:
-    """The double-route claim rules, parameterized over where claims come from.
+    """The parallel-route claim rules, parameterized over where claims come from.
 
     `claim_of` abstracts the claim source so the same rules apply to the live
     board (route.claimed_by) and to reconstructed historical claims (a
@@ -121,10 +124,18 @@ def _route_claimable_by(
         return False
     if not siblings:
         return True
-    if player_id is not None and any(claim_of(sibling) == player_id for sibling in siblings):
+    limit = open_lanes.get(player_count)
+    if limit is not None and limit <= 0:
         return False
-    if player_count <= 3 and any(claim_of(sibling) is not None for sibling in siblings):
-        return False
+    claimed_siblings = 0
+    for sibling in siblings:
+        owner = claim_of(sibling)
+        if owner is not None:
+            if owner == player_id:
+                return False
+            claimed_siblings += 1
+            if limit is not None and claimed_siblings >= limit:
+                return False
     return True
 
 
@@ -205,7 +216,8 @@ def contract_map(
     player_count: int,
     claimed_by: 'Dict[str, str | None]',
     player_id: str,
-    siblings_by_key: 'Optional[Dict[tuple, List[Route]]]' = None,
+    siblings_by_key: 'Optional[Dict[Hashable, List[Route]]]' = None,
+    open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
 ) -> CulledMap:
     """Build a player's culled map from an explicit claim assignment.
 
@@ -242,7 +254,9 @@ def contract_map(
     surviving: List[Route] = []
     for route in routes:
         siblings = [s for s in siblings_by_key[route.sibling_group_key()] if s is not route]
-        if not _route_claimable_by(route, siblings, claim_of, player_id, player_count):
+        if not _route_claimable_by(
+            route, siblings, claim_of, player_id, player_count, open_lanes=open_lanes
+        ):
             continue
         if city_to_node[route.city1] == city_to_node[route.city2]:
             continue  # self-loop inside the player's own network: no connectivity gained
@@ -268,6 +282,7 @@ class MapGraph:
         self.map_name = map_name or DEFAULT_MAP_NAME
         self.bundle = bundle if bundle is not None else load_bundle(self.map_name)
         self.rules = self.bundle.rules
+        self.lane_limit: Optional[int] = self.rules.lane_limit(player_count)
         self.longest_path_holder: str = ""
         self.longest_paths: Dict[str, int] = {}
         self.routes: List[Route] = [
@@ -294,7 +309,7 @@ class MapGraph:
         # claimability checks are O(group) instead of scanning every route.
         self._route_set: Set[Route] = set(self.routes)
         self._routes_by_id: Dict[str, Route] = {route.route_id: route for route in self.routes}
-        self._siblings_by_key: Dict[tuple, List[Route]] = {}
+        self._siblings_by_key: Dict[Hashable, List[Route]] = {}
         for route in self.routes:
             self._siblings_by_key.setdefault(route.sibling_group_key(), []).append(route)
 
@@ -330,7 +345,7 @@ class MapGraph:
         return self._routes_by_id[route_id]
 
     @property
-    def sibling_index(self) -> Dict[tuple, List[Route]]:
+    def sibling_index(self) -> Dict[Hashable, List[Route]]:
         """The prebuilt sibling-group index. Topology is immutable after
         load, so consumers may hold this reference for the whole game."""
         return self._siblings_by_key
@@ -348,6 +363,7 @@ class MapGraph:
             lambda candidate: candidate.claimed_by,
             player_id,
             self.player_count,
+            open_lanes=self.rules.open_lanes,
         )
 
     @property
@@ -387,6 +403,7 @@ class MapGraph:
         culled = contract_map(
             self.routes, self.player_count, self._claimed_by, player_id,
             siblings_by_key=self._siblings_by_key,
+            open_lanes=self.rules.open_lanes,
         )
         self._culled_cache[player_id] = (self._claim_version, culled)
         return culled

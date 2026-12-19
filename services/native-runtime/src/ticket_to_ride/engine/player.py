@@ -221,6 +221,7 @@ class Player:
             map_graph.player_count,
             self.__train_hand,
             self.trains_remaining,
+            open_lanes=map_graph.rules.open_lanes,
         )
     
     def update_longest_path(self, new_route: Route):

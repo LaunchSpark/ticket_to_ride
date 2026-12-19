@@ -213,7 +213,11 @@ class FableBestBot(ActionBot):
 
     def _contention_risk(self, route: Route) -> float:
         siblings = self._siblings_by_key.get(route.sibling_group_key(), [route])
-        if len(siblings) > 1 and self._view.player_count <= 3:
+        if (
+            len(siblings) > 1
+            and self._view.lane_limit is not None
+            and self._view.lane_limit < len(siblings)
+        ):
             return self._DOUBLE_ROUTE_RISK
         if route.city1 in self._opponent_cities or route.city2 in self._opponent_cities:
             return self._CONTESTED_RISK

@@ -256,6 +256,7 @@ class BayesianUtilityBot(ActionBot):
                 claimed_by,
                 self._view.player_id,
                 siblings_by_key=self._siblings,
+                open_lanes=self._view.rules.open_lanes,
             )
             self._contract_cache[key] = cached
         return cached
