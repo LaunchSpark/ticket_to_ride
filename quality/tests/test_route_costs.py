@@ -1,26 +1,20 @@
-import csv
-import tempfile
 import unittest
-from pathlib import Path
 
+from quality.tests.fixtures.bundles import write_bundle
 from ticket_to_ride.engine.state.costs import (
     CARD_COLORS, CostComponent, CostError, cost_to_str, parse_cost, synthesize_cost,
 )
 from ticket_to_ride.engine.state.map import MapGraph, Route, resolve_map_path
+from ticket_to_ride.engine.state.map_bundle import MapBundleError
 
 
-def write_map_csv(rows, header=("city1", "city2", "Distance", "Color", "Cost")):
-    path = Path(tempfile.mkdtemp()) / "mixed_test.csv"
-    with path.open("w", newline="") as handle:
-        writer = csv.writer(handle); writer.writerow(header); writer.writerows(rows)
-    return path
-
-
-MIXED_ROWS = [("Ax", "Bx", "5", "X", "3U+2R"),
-              ("Bx", "Cx", "4", "X", "2(G|B)+2X"),
-              ("Cx", "Dx", "3", "X", "3L"),
-              ("Ax", "Dx", "5", "X", "2L+3U"),
-              ("Ax", "Cx", "2", "R", "")]
+MIXED_ROUTES = [
+    ("Ax", "Bx", 5, "3U+2R"),
+    ("Bx", "Cx", 4, "2(G|B)+2X"),
+    ("Cx", "Dx", 3, "3L"),
+    ("Ax", "Dx", 5, "2L+3U"),
+    ("Ax", "Cx", 2, "2R"),
+]
 
 
 class CostTests(unittest.TestCase):
@@ -44,7 +38,7 @@ class CostTests(unittest.TestCase):
             parse_cost("1U+1R+1Y+1(G|B)", 4)
 
     def test_route_and_loader_wiring(self):
-        path = write_map_csv(MIXED_ROWS)
+        path = write_bundle(MIXED_ROUTES, map_id="mixed_test")
         self.assertEqual(resolve_map_path(str(path)), path)
         graph = MapGraph(2, str(path))
         route = graph.routes[0]
@@ -54,8 +48,8 @@ class CostTests(unittest.TestCase):
         self.assertEqual(graph.routes[-1].cost, (CostComponent(2, ("R",)),))
 
     def test_loader_error_names_row(self):
-        path = write_map_csv([("Ax", "Bx", "5", "X", "3U+9R")])
-        with self.assertRaisesRegex(CostError, "Ax-Bx"):
+        path = write_bundle([("Ax", "Bx", 5, "3U+9R")], map_id="mixed_test")
+        with self.assertRaisesRegex(MapBundleError, "Ax-Bx"):
             MapGraph(2, str(path))
 
 

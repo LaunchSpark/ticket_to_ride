@@ -1,34 +1,21 @@
-import csv
+from __future__ import annotations
+
 import heapq
-from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, List, Dict, Optional, Set, Tuple
 
 from ticket_to_ride.engine.state.costs import (
-    CostComponent, CostError, cost_to_str, parse_cost, synthesize_cost,
+    CostComponent, cost_to_str, parse_cost, synthesize_cost,
 )
-
-
-MAPS_DIR = Path(__file__).resolve().parents[6] / "operations" / "data" / "maps"
-DEFAULT_MAP_NAME = "classic"
-
-
-def available_maps() -> List[str]:
-    """Return the names of every map CSV available under the maps directory."""
-    return sorted(path.stem for path in MAPS_DIR.glob("*.csv"))
-
-
-def resolve_map_path(map_name: Optional[str]) -> Path:
-    """Resolve a map name to its CSV path, defaulting to the classic map."""
-    resolved_name = map_name or DEFAULT_MAP_NAME
-    direct = Path(resolved_name)
-    if direct.suffix == ".csv" and direct.exists():
-        return direct
-    map_path = MAPS_DIR / f"{resolved_name}.csv"
-    if not map_path.exists():
-        raise ValueError(f"Unknown map '{resolved_name}'. Available maps: {available_maps()}")
-    return map_path
+from ticket_to_ride.engine.state.map_bundle import (
+    DEFAULT_MAP_NAME,
+    MAPS_DIR,
+    MapBundle,
+    available_maps,
+    load_bundle,
+    resolve_map_path,
+)
 
 class Route:
     city1: str
@@ -38,16 +25,17 @@ class Route:
     cost: 'Tuple[CostComponent, ...]'
     route_id: str
     route_label: str
+    group: 'str | None'
     claimed_by: 'str | None'
 
-    def __init__(self, city1: str, city2: str, length: int, color: str, route_id: str,
+    def __init__(self, city1: str, city2: str, length: int, color: 'str | None', route_id: str,
                  locomotives: int = 0, is_tunnel: bool = False,
-                 cost: 'Optional[Tuple[CostComponent, ...]]' = None):
+                 cost: 'Optional[Tuple[CostComponent, ...]]' = None,
+                 group: 'Optional[str]' = None):
         """Represent a single route on the map.
 
         `locomotives` (ferry minimum) and `is_tunnel` are carried from the
-        map data but not yet enforced by the engine — storing them now keeps
-        the schema ahead of the mechanics.
+        map data; `locomotives` is derived from `cost` (`L` component counts).
         """
         self.city1 = city1
         self.city2 = city2
@@ -63,8 +51,11 @@ class Route:
             for letter in component.concrete_options()
         )
         self.route_id = route_id
-        self.locomotives = locomotives
+        self.locomotives = sum(
+            component.count for component in self.cost if component.is_locomotive()
+        )
         self.is_tunnel = is_tunnel
+        self.group = group
         self.route_label = (
             f"{self.city1.replace(' ', '_')}-{self.city2.replace(' ', '_')}-"
             f"{self.color or cost_to_str(self.cost)}"
@@ -266,14 +257,32 @@ def contract_map(
 
 
 class MapGraph:
-    def __init__(self, player_count: int = 4, map_name: Optional[str] = None):
-        """Load the map and prepare tracking of routes and paths."""
+    def __init__(
+        self,
+        player_count: int = 4,
+        map_name: Optional[str] = None,
+        bundle: Optional[MapBundle] = None,
+    ):
+        """Load the map bundle and prepare tracking of routes and paths."""
         self.player_count = player_count
         self.map_name = map_name or DEFAULT_MAP_NAME
+        self.bundle = bundle if bundle is not None else load_bundle(self.map_name)
+        self.rules = self.bundle.rules
         self.longest_path_holder: str = ""
         self.longest_paths: Dict[str, int] = {}
-        self.routes: List[Route] = []
-        self._load_routes_from_csv(resolve_map_path(map_name))
+        self.routes: List[Route] = [
+            Route(
+                spec.city1,
+                spec.city2,
+                spec.length,
+                None,
+                spec.id,
+                is_tunnel=spec.tunnel,
+                cost=parse_cost(spec.cost, spec.length),
+                group=spec.group,
+            )
+            for spec in self.bundle.routes
+        ]
 
         #paths hold dicts that associate player_ids with a list comprised of tuples containing (sets of connected cities, longest path length)
         self.paths: 'Dict[str,List[tuple[set[str],int]]]' = {}
@@ -302,43 +311,6 @@ class MapGraph:
         self._claim_version: int = 0
         self._claimed_by: Dict[str, str] = {}
         self._culled_cache: Dict[str, Tuple[int, CulledMap]] = {}
-
-
-    def _load_routes_from_csv(self, csv_path: str | Path):
-        """Load all map routes from a CSV file.
-
-        Required columns: city1, city2, Distance, Color. Optional columns
-        extend the schema without breaking older map files: Locomotives
-        (ferry minimum, default 0) and Tunnel (default false).
-        """
-        route_group_counts: Counter[tuple[tuple[str, str], int]] = Counter()
-        with open(csv_path, newline='') as csvfile:
-            reader = csv.DictReader(csvfile)
-            for row in reader:
-                city1 = row["city1"]
-                city2 = row["city2"]
-                length = int(row["Distance"])
-                color = row["Color"]
-                locomotives = int(row.get("Locomotives") or 0)
-                is_tunnel = (row.get("Tunnel") or "").strip().lower() in {"1", "true", "yes"}
-                cost_spec = (row.get("Cost") or "").strip()
-                cost = None
-                if cost_spec:
-                    try:
-                        cost = parse_cost(cost_spec, length)
-                    except CostError as error:
-                        raise CostError(
-                            f"{Path(csv_path).name}: {city1}-{city2}: {error}"
-                        ) from error
-                route_key = (tuple(sorted((city1, city2))), length)
-                route_group_counts[route_key] += 1
-                route_index = route_group_counts[route_key]
-                route_id = f"{city1.replace(' ', '_')}-{city2.replace(' ', '_')}-{route_index}"
-
-                route = Route(city1, city2, length, color, route_id,
-                              locomotives=locomotives, is_tunnel=is_tunnel,
-                              cost=cost)
-                self.routes.append(route)
 
     def _build_adjacency(self, player_id=None) -> Dict[str, List[Route]]:
         """Generate adjacency lists used for path finding."""

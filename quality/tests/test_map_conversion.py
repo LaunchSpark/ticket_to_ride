@@ -1,7 +1,6 @@
 """Temporary tests verifying CSV -> JSON map bundle conversion."""
 from __future__ import annotations
 
-from collections import Counter
 import csv
 import json
 import unittest
@@ -10,8 +9,6 @@ from unittest.mock import patch
 
 from operations.tools import convert_maps
 from operations.tools.convert_maps import convert_map, legacy_route_ids
-from ticket_to_ride.engine.state.costs import cost_to_str
-from ticket_to_ride.engine.state.map import MapGraph
 from ticket_to_ride.engine.state.map_bundle import (
     CountryRef,
     MapBundle,
@@ -36,29 +33,6 @@ class ConversionTests(unittest.TestCase):
         for map_id in CSV_MAPS:
             with self.subTest(map_id):
                 validate_bundle(MapBundle.model_validate(convert_map(map_id)))
-
-    def test_route_ids_and_costs_match_csv_loader(self):
-        for map_id in CSV_MAPS:
-            with self.subTest(map_id):
-                legacy = MapGraph(
-                    player_count=2,
-                    map_name=str(MAPS_DIR / f"{map_id}.csv"),
-                ).routes
-                converted = convert_map(map_id)["routes"]
-                legacy_ids = [r.route_id for r in legacy]
-                converted_ids = [r["id"] for r in converted]
-                self.assertEqual(len(converted_ids), len(set(converted_ids)))
-                legacy_counts = Counter(legacy_ids)
-                for index, (converted_id, legacy_id) in enumerate(
-                    zip(converted_ids, legacy_ids, strict=True)
-                ):
-                    if legacy_counts[legacy_id] == 1:
-                        self.assertEqual(converted_id, legacy_id, f"route index {index}")
-                self.assertEqual(
-                    [r["cost"] for r in converted],
-                    [cost_to_str(r.cost) for r in legacy],
-                )
-                self.assertEqual([r["tunnel"] for r in converted], [r.is_tunnel for r in legacy])
 
     def test_japan_mixed_length_parallel_routes_have_distinct_ids(self):
         routes = convert_map("japan")["routes"]

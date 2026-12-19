@@ -6,18 +6,14 @@ from bot discovery, notebook tests, or research scripts without installing the
 """
 from __future__ import annotations
 
-import csv
 import heapq
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, is_dataclass
 from functools import lru_cache
-from pathlib import Path
 from typing import Any, Iterable
 
 from ticket_to_ride.engine.state.costs import CostComponent, parse_cost, synthesize_cost
-
-REPO = Path(__file__).resolve().parents[3]
-MAPS_DIR = REPO / "operations" / "data" / "maps"
+from ticket_to_ride.engine.state.map_bundle import load_bundle
 
 CARD_COLORS = ("W", "B", "U", "G", "Y", "O", "R", "P", "L")
 TRAIN_COLORS = ("W", "B", "U", "G", "Y", "O", "R", "P")
@@ -272,44 +268,37 @@ class MapTopology:
         return None
 
 
+def _route_color(cost: tuple[CostComponent, ...]) -> str:
+    non_loco = [component for component in cost if not component.is_locomotive()]
+    if len(non_loco) == 1 and len(non_loco[0].options) == 1:
+        return non_loco[0].options[0]
+    return "X"
+
+
 @lru_cache(maxsize=None)
 def _load_topology(map_name: str) -> MapTopology:
-    name = map_name or "classic"
-    path = MAPS_DIR / f"{name}.csv"
-    if not path.exists():
-        raise ValueError(f"Unknown map '{name}' at {path}")
-
-    with path.open(newline="") as csvfile:
-        raw_rows = list(csv.DictReader(csvfile))
-
+    bundle = load_bundle(map_name)
     group_totals: Counter[tuple[tuple[str, str], int]] = Counter()
-    for row in raw_rows:
-        key = (tuple(sorted((row["city1"], row["city2"]))), int(row["Distance"]))
+    for spec in bundle.routes:
+        key = (tuple(sorted((spec.city1, spec.city2))), spec.length)
         group_totals[key] += 1
 
-    group_seen: Counter[tuple[tuple[str, str], int]] = Counter()
     routes: list[RouteInfo] = []
-    for row in raw_rows:
-        city1 = row["city1"]
-        city2 = row["city2"]
-        length = int(row["Distance"])
-        key = (tuple(sorted((city1, city2))), length)
-        group_seen[key] += 1
-        route_id = f"{city1.replace(' ', '_')}-{city2.replace(' ', '_')}-{group_seen[key]}"
-        locomotives = int(row.get("Locomotives") or 0)
-        tunnel_raw = (row.get("Tunnel") or "").strip().lower()
-        cost_spec = (row.get("Cost") or "").strip()
-        cost = (parse_cost(cost_spec, length) if cost_spec
-                else synthesize_cost(length, row["Color"]))
+    for spec in bundle.routes:
+        key = (tuple(sorted((spec.city1, spec.city2))), spec.length)
+        cost = parse_cost(spec.cost, spec.length)
+        locomotives = sum(
+            component.count for component in cost if component.is_locomotive()
+        )
         routes.append(
             RouteInfo(
-                city1=city1,
-                city2=city2,
-                length=length,
-                color=row["Color"],
-                route_id=route_id,
+                city1=spec.city1,
+                city2=spec.city2,
+                length=spec.length,
+                color=_route_color(cost),
+                route_id=spec.id,
                 locomotives=locomotives,
-                is_tunnel=tunnel_raw in {"1", "true", "yes"},
+                is_tunnel=spec.tunnel,
                 is_double=group_totals[key] > 1,
                 cost=cost,
             )

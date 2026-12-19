@@ -1,26 +1,17 @@
 import logging
 import random
-import csv
 from collections import Counter, deque
 from pathlib import Path
 from typing import Deque, Iterable, List, Union
 
+from ticket_to_ride.engine.state.map_bundle import (
+    CountryRef,
+    DEFAULT_MAP_NAME,
+    MapBundle,
+    load_bundle,
+)
+
 logger = logging.getLogger(__name__)
-
-
-TICKETS_CSV_PATH = Path(__file__).resolve().parents[6] / "operations" / "data" / "Destination_tickets.csv"
-TICKETS_DIR = Path(__file__).resolve().parents[6] / "operations" / "data" / "tickets"
-
-
-def resolve_tickets_path(map_name: 'str | None') -> Path:
-    """Ticket CSV for a map: operations/data/tickets/<map>.csv when it
-    exists, otherwise the classic Destination_tickets.csv (which fits the
-    classic map and its condensed variants)."""
-    if map_name:
-        per_map = TICKETS_DIR / f"{map_name}.csv"
-        if per_map.exists():
-            return per_map
-    return TICKETS_CSV_PATH
 
 # ────────────────────────────────────────────────────────────────────────────────
 # TrainCardDeck – with 1-letter abbreviations
@@ -179,29 +170,42 @@ class DestinationTicket:
         return f"{self.city1} → {self.city2} ({self.value} pts)"
 
 # ────────────────────────────────────────────────────────────────────────────────
-# TicketDeck – loads tickets from CSV and manages draws
+# TicketDeck – loads tickets from MapBundles and manages draws
 # ────────────────────────────────────────────────────────────────────────────────
-#: Anything a TicketDeck can be built from: a CSV path, tickets already in
-#: memory (e.g. from a map generator), or None for an empty deck that gets
-#: hydrated later via add_tickets().
-TicketSource = Union[str, Path, Iterable[DestinationTicket], None]
+def load_tickets(source: str | Path | MapBundle) -> List[DestinationTicket]:
+    """Load destination tickets from a map name, bundle path, or MapBundle."""
+    bundle = source if isinstance(source, MapBundle) else load_bundle(source)
+    return [
+        DestinationTicket(
+            spec.city1.country if isinstance(spec.city1, CountryRef) else spec.city1,
+            spec.city2.country if isinstance(spec.city2, CountryRef) else spec.city2,
+            spec.value,
+        )
+        for spec in bundle.tickets
+    ]
+
+
+#: Anything a TicketDeck can be built from: a map name/path or MapBundle,
+#: tickets already in memory (e.g. from a map generator), or None for an empty
+#: deck that gets hydrated later via add_tickets().
+TicketSource = Union[str, Path, MapBundle, Iterable[DestinationTicket], None]
 
 
 class TicketDeck:
-    def __init__(self, source: 'TicketSource' = TICKETS_CSV_PATH, rng: 'random.Random | None' = None):
+    def __init__(self, source: 'TicketSource' = DEFAULT_MAP_NAME, rng: 'random.Random | None' = None):
         """Prepare the draw stack from any ticket source.
 
-        `source` may be a CSV path (the stored-map flow), an iterable of
-        DestinationTickets (generated maps), or None for an empty deck to
-        hydrate mid-game with add_tickets(). Hydration draws its shuffle
-        from the same injected rng, so seeded games stay deterministic —
+        `source` may be a map name/path or MapBundle (the stored-map flow), an
+        iterable of DestinationTickets (generated maps), or None for an empty
+        deck to hydrate mid-game with add_tickets(). Hydration draws its
+        shuffle from the same injected rng, so seeded games stay deterministic —
         but note that mid-game hydration must itself be replayable: either
         derive the new tickets from the game seed or record them as events.
         """
         if source is None:
             self._master: List[DestinationTicket] = []
-        elif isinstance(source, (str, Path)):
-            self._master = self._load_tickets_from_csv(source)
+        elif isinstance(source, (str, Path, MapBundle)):
+            self._master = load_tickets(source)
         else:
             self._master = list(source)
         self._stack: Deque[DestinationTicket] = deque(self._master)
@@ -241,16 +245,3 @@ class TicketDeck:
     def __len__(self):
         """Return the number of tickets remaining to be drawn."""
         return len(self._stack)
-
-    @staticmethod
-    def _load_tickets_from_csv(csv_path: str | Path) -> List[DestinationTicket]:
-        """Read ticket definitions from disk."""
-        tickets = []
-        with open(csv_path, newline='', encoding='utf-8') as csvfile:
-            reader = csv.DictReader(csvfile)
-            for row in reader:
-                city1 = row["city1"]
-                city2 = row["city2"]
-                value = int(row["value"])
-                tickets.append(DestinationTicket(city1, city2, value))
-        return tickets

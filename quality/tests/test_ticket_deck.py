@@ -4,7 +4,7 @@ import random
 import unittest
 
 from ticket_to_ride.engine.state.decks import (
-    DestinationTicket, TicketDeck, resolve_tickets_path,
+    DestinationTicket, TicketDeck, load_tickets,
 )
 
 
@@ -16,9 +16,10 @@ class TicketDeckSourceTests(unittest.TestCase):
     def test_default_still_loads_the_classic_deck(self):
         self.assertGreater(len(TicketDeck()), 0)
 
-    def test_csv_path_source_still_works(self):
-        deck = TicketDeck(resolve_tickets_path("europe"))
+    def test_map_name_source_loads_bundle_tickets(self):
+        deck = TicketDeck("europe")
         self.assertEqual(len(deck), 46)
+        self.assertEqual(len(load_tickets("europe")), 46)
 
     def test_in_memory_ticket_source(self):
         deck = TicketDeck(_tickets(5), rng=random.Random(1))

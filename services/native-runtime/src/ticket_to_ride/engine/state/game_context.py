@@ -2,7 +2,8 @@ import logging
 import random
 
 from ticket_to_ride.engine.state.map import MapGraph
-from ticket_to_ride.engine.state.decks import TrainCardDeck, TicketDeck, resolve_tickets_path
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle
+from ticket_to_ride.engine.state.decks import TrainCardDeck, TicketDeck
 
 from collections import Counter
 from typing import Dict, List, Optional
@@ -11,7 +12,13 @@ logger = logging.getLogger(__name__)
 
 
 class GameContext:
-    def __init__(self, player_ids, map_name: Optional[str] = None, seed: Optional[int] = None):
+    def __init__(
+        self,
+        player_ids,
+        map_name: Optional[str] = None,
+        seed: Optional[int] = None,
+        bundle: Optional[MapBundle] = None,
+    ):
         """Holds shared state used throughout the gameplay loop.
 
         All engine randomness (deck shuffles, market refills, ticket deals)
@@ -21,9 +28,15 @@ class GameContext:
         logger.info("Initializing GameContext...")
         self.seed = seed if seed is not None else random.randrange(2**32)
         self.rng = random.Random(self.seed)
-        self.map_graph = MapGraph(player_count=len(player_ids), map_name=map_name)
+        self.bundle = bundle if bundle is not None else load_bundle(map_name)
+        self.rules = self.bundle.rules
+        self.map_graph = MapGraph(
+            player_count=len(player_ids),
+            map_name=map_name,
+            bundle=self.bundle,
+        )
         self.train_deck = TrainCardDeck(rng=self.rng)
-        self.ticket_deck = TicketDeck(resolve_tickets_path(map_name), rng=self.rng)
+        self.ticket_deck = TicketDeck(self.bundle, rng=self.rng)
         self.turn_num = 0
         # initialize score dictionary for all players
         # each player starts with a score of 0

@@ -10,9 +10,12 @@ from unittest.mock import patch
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from quality.tests.fixtures.bundles import raw_bundle
+from quality.tests.fixtures.bundles import raw_bundle, write_bundle
 from ticket_to_ride.engine.modules import configs as module_configs
 from ticket_to_ride.engine.state import map_bundle
+from ticket_to_ride.engine.state.decks import TicketDeck, load_tickets
+from ticket_to_ride.engine.state.game_context import GameContext
+from ticket_to_ride.engine.state.map import MapGraph
 from ticket_to_ride.engine.state.map_bundle import (
     CLASSIC_DECK_COUNTS,
     CLASSIC_OPEN_LANES,
@@ -290,6 +293,51 @@ class MapBundleLoaderTests(unittest.TestCase):
             direct.write_text("{}", encoding="utf-8")
             self.assertEqual(resolve_map_path(direct), direct)
             self.assertEqual(resolve_map_path(str(direct)), direct)
+
+    def test_mapgraph_loads_bundle_by_name(self):
+        graph = MapGraph(player_count=2, map_name="europe")
+        self.assertEqual(len(graph.routes), 101)
+        self.assertEqual(graph.rules.score_table[8], 21)
+
+    def test_mapgraph_loads_bundle_path_and_keeps_map_name(self):
+        path = write_bundle([("A", "B", 2, "2R"), ("B", "C", 1, "1X")], tickets=[("A", "C", 4)])
+        graph = MapGraph(map_name=str(path))
+        self.assertEqual(graph.map_name, str(path))
+        self.assertEqual([r.route_id for r in graph.routes], ["A-B-1", "B-C-1"])
+
+    def test_available_maps_lists_json(self):
+        self.assertIn("switzerland", available_maps())
+
+    def test_ticket_deck_from_map_name(self):
+        self.assertEqual(len(load_tickets("europe")), 46)
+
+    def test_load_tickets_resolves_country_ref_to_country_name(self):
+        path = write_bundle(
+            [
+                ("A", "B", 2, "2R", {"tunnel": True, "group": "main"}),
+                ("A", "X (A)", 1, "1L", {"group": "border"}),
+            ],
+            tickets=[("B", {"country": "X"}, 5)],
+            countries={"X (A)": "X"},
+        )
+        graph = MapGraph(map_name=str(path))
+        self.assertTrue(graph.routes[0].is_tunnel)
+        self.assertEqual(graph.routes[0].group, "main")
+        self.assertEqual(graph.routes[1].locomotives, 1)
+
+        tickets = load_tickets(path)
+        self.assertEqual(len(tickets), 1)
+        self.assertEqual((tickets[0].city1, tickets[0].city2, tickets[0].value), ("B", "X", 5))
+        self.assertEqual(len(TicketDeck(path)), 1)
+
+    def test_game_context_loads_bundle_and_exposes_rules(self):
+        bundle = load_bundle("europe")
+        context = GameContext(["p0", "p1"], map_name="europe", seed=42, bundle=bundle)
+        self.assertIs(context.bundle, bundle)
+        self.assertIs(context.rules, bundle.rules)
+        self.assertIs(context.map_graph.bundle, bundle)
+        self.assertEqual(context.map_graph.map_name, "europe")
+        self.assertEqual(len(context.ticket_deck), 46)
 
 
 if __name__ == "__main__":

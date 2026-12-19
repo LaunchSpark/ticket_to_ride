@@ -4,7 +4,6 @@ __generated_with = "0.25.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
-    import csv
     import heapq
     import math
     from collections import Counter
@@ -21,7 +20,7 @@ with app.setup(hide_code=True):
         claim_spend,
     )
     from ticket_to_ride.engine.game import Game
-    from ticket_to_ride.engine.state.decks import DestinationTicket, resolve_tickets_path
+    from ticket_to_ride.engine.state.decks import load_tickets
     from ticket_to_ride.engine.state.map import Route, contract_map
 
     BOT_META = {
@@ -585,14 +584,11 @@ class BayesianUtilityBot(ActionBot):
         self._ticket_prior = []
         cities = {city for route in self._view.routes for city in (route.city1, route.city2)}
         try:
-            with resolve_tickets_path(self._view.map_name).open(
-                newline="", encoding="utf-8"
-            ) as handle:
-                for row in csv.DictReader(handle):
-                    if row["city1"] in cities and row["city2"] in cities:
-                        self._ticket_prior.append(DestinationTicket(
-                            row["city1"], row["city2"], int(row["value"])
-                        ))
+            self._ticket_prior = [
+                ticket
+                for ticket in load_tickets(self._view.map_name)
+                if ticket.city1 in cities and ticket.city2 in cities
+            ]
         except (OSError, KeyError, ValueError):
             self._ticket_prior = []
 

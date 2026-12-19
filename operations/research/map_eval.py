@@ -29,7 +29,7 @@ sys.path.insert(0, str(REPO / "integrations"))
 
 from external.bots.qualifier_bot import QualifierBot          # noqa: E402
 from notebook_harness.game_runner import initialize_game      # noqa: E402
-from ticket_to_ride.engine.state.decks import TicketDeck, resolve_tickets_path  # noqa: E402
+from ticket_to_ride.engine.state.decks import load_tickets  # noqa: E402
 from ticket_to_ride.engine.state.map import MapGraph          # noqa: E402
 
 RESULTS_DIR = REPO / "operations" / "research" / "results"
@@ -142,8 +142,7 @@ def structural_profile(map_name: str) -> dict:
 
     # tickets measured against the empty board
     culled = map_graph.culled_map_for("__probe__")
-    deck = TicketDeck(resolve_tickets_path(map_name))
-    tickets = deck.deal_unique(len(deck))
+    tickets = load_tickets(map_name)
     ticket_distances = [
         culled.cheapest_connection(t.city1, t.city2) for t in tickets
     ]
@@ -312,13 +311,15 @@ def main() -> None:
     parser.add_argument("--maps", default="classic,europe")
     parser.add_argument("--games", type=int, default=40)
     parser.add_argument("--seed-base", type=int, default=20000)
+    parser.add_argument("--no-append", action="store_true")
     args = parser.parse_args()
 
     profiles = []
     for map_name in args.maps.split(","):
         started = time.perf_counter()
         profile = map_profile(map_name.strip(), args.games, args.seed_base)
-        append_profile(profile)
+        if not args.no_append:
+            append_profile(profile)
         profiles.append(profile)
         print(f"\n=== {map_name} ({time.perf_counter() - started:.1f}s) ===")
         for section in ("structural", "gameplay"):
