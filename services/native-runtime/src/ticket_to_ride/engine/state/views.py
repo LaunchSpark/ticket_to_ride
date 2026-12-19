@@ -16,7 +16,7 @@ from ticket_to_ride.engine.actions import affordable_route_options
 from ticket_to_ride.engine.state.game_context import GameContext
 from ticket_to_ride.engine.state.map import MapGraph, Route, _UnionFind, contract_map
 from ticket_to_ride.engine.state.map_bundle import Rules
-from ticket_to_ride.engine.state.decks import DestinationTicket, TrainCardDeck
+from ticket_to_ride.engine.state.decks import DestinationTicket
 
 if TYPE_CHECKING:
     from ticket_to_ride.engine.player import Player
@@ -64,6 +64,7 @@ class PlayerView:
         self.discard_pile: 'Counter[str]' = Counter(train_deck.get_discard_pile())
         self.train_cards_in_deck: int = len(train_deck)
         self.tickets_in_deck: int = len(context.get_ticket_deck())
+        self._deck_counts: Dict[str, int] = dict(train_deck.counts)
         self.hand: 'Counter[str]' = Counter(player.get_hand())
         self.trains_remaining: int = player.trains_remaining
         self.tickets: List[DestinationTicket] = list(player.get_tickets())
@@ -183,11 +184,11 @@ class PlayerView:
     def unknown_pool(self) -> 'Counter[str]':
         """Color counts of every card this player cannot see: the draw pile
         plus opponents' hidden (face-down-drawn) cards. Computed purely from
-        public information: the full 110-card composition minus the face-up
+        public information: the deck's full composition minus the face-up
         market, the discard pile, opponents' exposed cards, and this
         player's own hand."""
         if self._unknown_pool is None:
-            pool = Counter(TrainCardDeck.COLOR_COUNTS)
+            pool = Counter(self._deck_counts)
             pool.subtract(self.face_up_cards)
             pool.subtract(self.discard_pile)
             pool.subtract(self.hand)

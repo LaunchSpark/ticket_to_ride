@@ -7,6 +7,7 @@ from typing import Deque, Iterable, List, Union
 from ticket_to_ride.engine.state.map_bundle import (
     CountryRef,
     DEFAULT_MAP_NAME,
+    DeckSpec,
     MapBundle,
     load_bundle,
 )
@@ -29,15 +30,19 @@ class TrainCardDeck:
         "L": 14   # Locomotive (wild)
     }
 
-    def __init__(self, rng: 'random.Random | None' = None):
+    def __init__(self, rng: 'random.Random | None' = None, spec: 'DeckSpec | None' = None):
         """Create and shuffle the deck used during the gameplay loop."""
         self._rng = rng or random.Random()
+        resolved = spec if spec is not None else DeckSpec()
+        self.counts: dict[str, int] = dict(resolved.counts)
+        self.market_size: int = resolved.market_size
+        self.mulligan_at_locomotives: int = resolved.mulligan_at_locomotives
         self._deck: List[str] = []
         self._discard_pile: List[str] = []
         self._face_up: List[str] = []
 
         # Build deck using abbreviations
-        for abbrev, count in self.COLOR_COUNTS.items():
+        for abbrev, count in self.counts.items():
             self._deck.extend([abbrev] * count)
 
         self._rng.shuffle(self._deck)
@@ -67,8 +72,8 @@ class TrainCardDeck:
         """Draw a visible card from the market."""
         card = self._face_up.pop(idx)
         self._refill_face_up_slot()
-        if len(self._face_up) < 5 and len(self._deck) >= 1:
-            logger.warning("Unable to refill the face-up market to five cards.")
+        if len(self._face_up) < self.market_size and len(self._deck) >= 1:
+            logger.warning("Unable to refill the face-up market to %d cards.", self.market_size)
         return card
 
     def draw_face_down(self) -> str:
@@ -100,12 +105,12 @@ class TrainCardDeck:
             self._mulligan_face_up()
 
     def _deal_market(self):
-        """Deal cards into the market until it holds five.
+        """Deal cards into the market until it holds ``market_size``.
 
         If both the draw and discard piles are exhausted the market simply
         stays short — there is nothing left to refill from.
         """
-        while len(self._face_up) < 5:
+        while len(self._face_up) < self.market_size:
             if not self._deck:
                 self._reshuffle_discard()
             if not self._deck:
@@ -122,24 +127,24 @@ class TrainCardDeck:
 
     def _too_many_locomotives(self) -> bool:
         """Return ``True`` if the market violates the mulligan rule."""
-        return self._face_up.count("L") >= 3
+        return self._face_up.count("L") >= self.mulligan_at_locomotives
 
     def _mulligan_can_help(self) -> bool:
-        """Whether a redeal could possibly yield a market with < 3 locomotives.
+        """Whether a redeal could possibly yield a market below the locomotive cap.
 
         The redeal draws from every card in circulation (market, draw pile
-        and discard pile). A legal five-card market needs at least three
-        non-locomotives; with fewer than that in circulation every redeal
-        fails the same way and mulliganing would never terminate. This also
-        covers a short market: one showing three locomotives with fewer than
-        five cards has at most one non-locomotive in circulation.
+        and discard pile). A legal ``market_size``-card market needs at least
+        ``market_size - mulligan_at_locomotives + 1`` non-locomotives; with
+        fewer than that in circulation every redeal fails the same way and
+        mulliganing would never terminate.
         """
         non_locomotives = sum(
             card != "L"
             for pile in (self._face_up, self._deck, self._discard_pile)
             for card in pile
         )
-        return non_locomotives >= 3
+        required = self.market_size - self.mulligan_at_locomotives + 1
+        return non_locomotives >= required
 
     def _mulligan_face_up(self):
         """Discard the whole market and deal a fresh one (no rule check)."""

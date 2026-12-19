@@ -35,7 +35,10 @@ class GameContext:
             map_name=map_name,
             bundle=self.bundle,
         )
-        self.train_deck = TrainCardDeck(rng=self.rng)
+        self.decks: Dict[str, TrainCardDeck] = {
+            name: TrainCardDeck(rng=self.rng, spec=spec)
+            for name, spec in self.rules.decks.items()
+        }
         self.ticket_deck = TicketDeck(self.bundle, rng=self.rng)
         self.turn_num = 0
         # initialize score dictionary for all players
@@ -66,9 +69,14 @@ class GameContext:
         """Return the shared game map."""
         return self.map_graph
 
+    @property
+    def train_deck(self) -> TrainCardDeck:
+        """Backwards-compatible alias for the primary train card deck."""
+        return self.decks["train"]
+
     def get_train_deck(self) -> TrainCardDeck:
         """Return the deck of train cards used during play."""
-        return self.train_deck
+        return self.decks["train"]
 
     def get_ticket_deck(self) -> TicketDeck:
         """Return the deck of destination tickets."""

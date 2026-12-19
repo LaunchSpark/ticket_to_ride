@@ -1,12 +1,15 @@
+import random
 import unittest
 
 from external.bots.qualifier_bot import QualifierBot
 from quality.tests.fixtures.bundles import write_bundle
+from ticket_to_ride.engine.actions import DrawTickets, legal_turn_actions
 from ticket_to_ride.engine.game import Game
 from ticket_to_ride.engine.player import Player
-from ticket_to_ride.engine.state.decks import DestinationTicket
+from ticket_to_ride.engine.state.decks import DestinationTicket, TrainCardDeck
 from ticket_to_ride.engine.state.game_context import GameContext
 from ticket_to_ride.engine.state.map import MapGraph
+from ticket_to_ride.engine.state.map_bundle import DeckSpec
 from ticket_to_ride.engine.state.views import PlayerView
 
 
@@ -203,5 +206,130 @@ class MapRulesScoringAndEndgameTests(unittest.TestCase):
         bot._prime_view(view)
         route = view.route_by_id("B-C-1")
         self.assertEqual(bot._route_points(route), 99)
+
+
+class _RecordingTicketBot:
+    def __init__(self, draw_on_turn: bool = False):
+        self.draw_on_turn = draw_on_turn
+        self.keep_records = []
+
+    def set_player(self, player):
+        self.player = player
+
+    def act(self, view, legal_actions):
+        if view.decision == "keep_tickets":
+            self.keep_records.append((view.ticket_offer, list(legal_actions)))
+            return legal_actions[0]
+        if view.decision == "turn" and self.draw_on_turn and DrawTickets() in legal_actions:
+            return DrawTickets()
+        return legal_actions[0]
+
+
+class _NullLogger:
+    def record_turn(self, *args, **kwargs):
+        return None
+
+
+class MapRulesDeckAndTicketTests(unittest.TestCase):
+    def test_deck_counts_and_market_from_spec(self):
+        deck = TrainCardDeck(
+            rng=random.Random(1),
+            spec=DeckSpec(counts={"R": 6, "L": 2}, market_size=3, mulligan_at_locomotives=2),
+        )
+        self.assertEqual(deck.counts, {"R": 6, "L": 2})
+        self.assertEqual(deck.market_size, 3)
+        self.assertEqual(deck.mulligan_at_locomotives, 2)
+        self.assertEqual(len(deck.get_face_up()), 3)
+        self.assertEqual(len(deck) + len(deck.get_discard_pile()) + 3, 8)
+        self.assertLess(deck.get_face_up().count("L"), 2)
+
+        # Unsolvable market (1 R, 3 L with mulligan at 2 in size 3) terminates cleanly
+        unsolvable = TrainCardDeck(
+            rng=random.Random(1),
+            spec=DeckSpec(counts={"R": 1, "L": 3}, market_size=3, mulligan_at_locomotives=2),
+        )
+        self.assertEqual(len(unsolvable.get_face_up()), 3)
+        self.assertEqual(TrainCardDeck.COLOR_COUNTS["L"], 14)
+
+    def test_game_context_builds_decks_in_rules_order(self):
+        game = _build_game(
+            [("A", "B", 1, "1R"), ("B", "C", 2, "2B")],
+            rules={
+                "decks": {
+                    "train": {"counts": {"R": 10, "L": 2}, "market_size": 3, "mulligan_at_locomotives": 2},
+                    "secondary": {"counts": {"B": 4, "L": 1}, "market_size": 2, "mulligan_at_locomotives": 2},
+                }
+            },
+        )
+        self.assertEqual(list(game.context.decks), ["train", "secondary"])
+        self.assertIs(game.context.get_train_deck(), game.context.decks["train"])
+        self.assertEqual(game.context.decks["secondary"].market_size, 2)
+        self.assertEqual(len(game.context.decks["secondary"].get_face_up()), 2)
+
+    def test_unknown_pool_uses_map_deck(self):
+        game = _build_game(
+            [("A", "B", 1, "1R"), ("B", "C", 2, "2B")],
+            rules={
+                "decks": {
+                    "train": {
+                        "counts": {"R": 20, "B": 20, "L": 4},
+                        "market_size": 5,
+                        "mulligan_at_locomotives": 3,
+                    }
+                }
+            },
+        )
+        self.assertIs(game.context.get_train_deck(), game.context.decks["train"])
+        self.assertEqual(list(game.context.decks), ["train"])
+
+        deck = game.context.get_train_deck()
+        p0_cards = [deck.draw_face_down() for _ in range(3)]
+        p1_cards = [deck.draw_face_down() for _ in range(2)]
+        game.players[0].get_hand().update(p0_cards)
+        game.players[1].get_hand().update(p1_cards)
+        game.players[1].exposed.update(p1_cards[:1])
+
+        view = PlayerView("p0", game.context, game.players)
+        pool = view.unknown_pool()
+        visible = len(view.face_up_cards) + view.discard_pile.total() + 3 + 1
+        self.assertEqual(sum(pool.values()), 44 - visible)
+        self.assertLessEqual(set(pool.keys()), {"R", "B", "L"})
+
+    def test_ticket_deal_and_keep_from_rules(self):
+        tickets = [("A", "C", i) for i in range(1, 13)]
+        path = write_bundle(
+            [("A", "B", 1, "1R"), ("B", "C", 2, "2X")],
+            tickets=tickets,
+            rules={"tickets": {"deal": 4, "initial_keep": 3, "draw_keep": 2}},
+        )
+        context = GameContext(["p0", "p1"], map_name=str(path), seed=7)
+        bot0 = _RecordingTicketBot(draw_on_turn=True)
+        bot1 = _RecordingTicketBot(draw_on_turn=False)
+        players = [
+            Player("p0", bot0, "p0", "red"),
+            Player("p1", bot1, "p1", "blue"),
+        ]
+        game = Game(context, players, logger=_NullLogger(), round_number=0)
+        game.setup()
+
+        recorded_offer, recorded_setup_legal = bot0.keep_records[0]
+        self.assertEqual(len(recorded_offer), 4)
+        self.assertEqual(min(len(a.indices) for a in recorded_setup_legal), 3)
+
+        # Turn draw uses deal=4 and draw_keep=2
+        game.next_turn()
+        draw_offer, recorded_draw_legal = bot0.keep_records[1]
+        self.assertEqual(len(draw_offer), 4)
+        self.assertEqual(min(len(a.indices) for a in recorded_draw_legal), 2)
+
+        # DrawTickets requires at least rules.tickets.deal (4) tickets in deck
+        ticket_deck = context.get_ticket_deck()
+        while len(ticket_deck) > 4:
+            ticket_deck.deal_unique(1)
+        self.assertIn(DrawTickets(), legal_turn_actions(players[0]))
+        ticket_deck.deal_unique(1)
+        self.assertEqual(len(ticket_deck), 3)
+        self.assertNotIn(DrawTickets(), legal_turn_actions(players[0]))
+
 
 

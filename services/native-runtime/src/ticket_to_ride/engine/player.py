@@ -63,7 +63,7 @@ class Player:
             deck = self._game.get_train_deck()
             for _ in range(4):
                 self.__add_cards([deck.draw_face_down()], False)
-            self.__draw_destination_tickets(min_keep=2)
+            self.__draw_destination_tickets(min_keep=self._game.rules.tickets.initial_keep)
 
     def take_turn(self) -> None:
         """Execute one turn: offer the legal menu, apply the chosen action."""
@@ -82,7 +82,7 @@ class Player:
             elif isinstance(action, ClaimRoute):
                 self.__apply_claim(action)
             elif isinstance(action, DrawTickets):
-                self.__draw_destination_tickets()
+                self.__draw_destination_tickets(min_keep=self._game.rules.tickets.draw_keep)
             # Pass: nothing to do.
 
             # Re-evaluate tickets every turn, not only after own claims:
@@ -128,10 +128,13 @@ class Player:
         self.__claim_route(route)
         self.update_longest_path(route)
 
-    def __draw_destination_tickets(self, min_keep: int = 1) -> bool:
+    def __draw_destination_tickets(self, min_keep: Optional[int] = None) -> bool:
         """Offer destination tickets; the interface picks a legal keep-set."""
+        ticket_rules = self._game.rules.tickets
+        if min_keep is None:
+            min_keep = ticket_rules.draw_keep
         try:
-            offer = self._game.get_ticket_deck().deal_unique(3)
+            offer = self._game.get_ticket_deck().deal_unique(ticket_rules.deal)
         except Exception as e:
             logger.warning("Ticket draw failed for player %s: %s", self.player_id, e)
             return False

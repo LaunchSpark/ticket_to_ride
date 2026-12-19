@@ -74,7 +74,7 @@ def legal_turn_actions(player) -> List[Action]:
 
     actions.extend(legal_claim_actions(player))
 
-    if len(game.get_ticket_deck()) >= 3:
+    if len(game.get_ticket_deck()) >= game.rules.tickets.deal:
         actions.append(DrawTickets())
 
     return actions or [Pass()]
