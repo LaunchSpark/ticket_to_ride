@@ -23,7 +23,7 @@ class Player:
         self.__train_hand: Counter[str] = Counter()
         self.exposed: Counter[str] = Counter()
         self.__tickets: List[DestinationTicket] = []
-        self.trains_remaining: int = 45
+        self.pieces_remaining: Dict[str, int] = {"train": 45}
         self.context: PlayerView
         self.__raw_interface = interface
         if not callable(getattr(interface, "act", None)):
@@ -40,6 +40,15 @@ class Player:
         seat list. Views handed to bots never carry these."""
         self._game = game_context
         self._players = list(players)
+
+    @property
+    def trains_remaining(self) -> int:
+        """Remaining train pieces (backed by ``pieces_remaining['train']``)."""
+        return self.pieces_remaining.get("train", 0)
+
+    @trains_remaining.setter
+    def trains_remaining(self, value: int) -> None:
+        self.pieces_remaining["train"] = value
 
     @property
     def game_context(self):
@@ -175,7 +184,7 @@ class Player:
 
     def __claim_route(self, route: Route) -> None:
         """Mark a route as claimed and update train count."""
-        self.trains_remaining -= route.length
+        self.pieces_remaining["train"] -= route.length
         self._game.get_map().claim_route(route, self.player_id)
 
     def __hand_counts(self) -> 'Counter[str]':

@@ -84,7 +84,7 @@ class QualifierBot(ActionBot):
         return self._view.culled_map()
 
     def _route_points(self, route: Route) -> int:
-        return self._ROUTE_POINTS.get(route.length, route.length)
+        return self._view.rules.score_table.get(route.length, route.length)
 
     def _prime_view(self, view) -> None:
         """Cache the per-decision lookups every _route_cost call shares."""

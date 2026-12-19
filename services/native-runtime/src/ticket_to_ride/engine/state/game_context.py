@@ -41,6 +41,14 @@ class GameContext:
         # initialize score dictionary for all players
         # each player starts with a score of 0
         self.scores = {p: 0 for p in player_ids}
+        self.score_parts: Dict[str, Dict[str, int]] = {
+            p: {
+                "routes": 0,
+                "tickets": 0,
+                **{bonus.type: 0 for bonus in self.rules.endgame.bonuses},
+            }
+            for p in player_ids
+        }
         # Every action a player chose, in play order: (player_id, Action).
         # With self.seed this replays to an identical game (engine/replay.py).
         self.action_log: List[tuple] = []

@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 from ticket_to_ride.engine.actions import affordable_route_options
 from ticket_to_ride.engine.state.game_context import GameContext
 from ticket_to_ride.engine.state.map import MapGraph, Route, _UnionFind, contract_map
+from ticket_to_ride.engine.state.map_bundle import Rules
 from ticket_to_ride.engine.state.decks import DestinationTicket, TrainCardDeck
 
 if TYPE_CHECKING:
@@ -55,6 +56,7 @@ class PlayerView:
         self.decision: str = decision
         self.ticket_offer = ticket_offer
         self.map_name: str = map_graph.map_name
+        self.rules: Rules = context.rules
         self.player_count: int = map_graph.player_count
         self.turn_number: int = context.turn_num
         self.score: int = context.get_score(player_id)
