@@ -50,11 +50,7 @@ class TrainCardDeck:
             self._deck.extend([abbrev] * count)
 
         self._rng.shuffle(self._deck)
-        self._refill_face_up_slot()
-
-        # Mulligan rule enforcement
-        while self._too_many_locomotives():
-            self._mulligan_face_up()
+        self._refill_face_up_slot()  # deals the market and enforces the mulligan
 
     def get_face_up(self) -> List[str]:
         """Return a snapshot of the market cards available to players."""
@@ -100,7 +96,20 @@ class TrainCardDeck:
             self._discard_pile.extend(cards)
 
     def _refill_face_up_slot(self):
-        """Maintain five cards in the market, reshuffling as needed.
+        """Fill the market to five cards, then enforce the mulligan rule.
+
+        The locomotive check runs only once the market is fully dealt, as in
+        the rules. A mulligan discards the whole market and deals a fresh
+        one, repeating while the market still shows three locomotives —
+        unless the cards in circulation can no longer produce a legal
+        market, in which case the locomotives stay face up.
+        """
+        self._deal_market()
+        while self._too_many_locomotives() and self._mulligan_can_help():
+            self._mulligan_face_up()
+
+    def _deal_market(self):
+        """Deal cards into the market until it holds five.
 
         If both the draw and discard piles are exhausted the market simply
         stays short — there is nothing left to refill from.
@@ -111,8 +120,6 @@ class TrainCardDeck:
             if not self._deck:
                 break
             self._face_up.append(self._deck.pop())
-            if self._too_many_locomotives():
-                self._mulligan_face_up()
 
     def _reshuffle_discard(self):
         """Shuffle the discard pile into the deck, keeping any remaining cards."""
@@ -126,11 +133,28 @@ class TrainCardDeck:
         """Return ``True`` if the market violates the mulligan rule."""
         return self._face_up.count("L") >= 3
 
+    def _mulligan_can_help(self) -> bool:
+        """Whether a redeal could possibly yield a market with < 3 locomotives.
+
+        The redeal draws from every card in circulation (market, draw pile
+        and discard pile). A legal five-card market needs at least three
+        non-locomotives; with fewer than that in circulation every redeal
+        fails the same way and mulliganing would never terminate. This also
+        covers a short market: one showing three locomotives with fewer than
+        five cards has at most one non-locomotive in circulation.
+        """
+        non_locomotives = sum(
+            card != "L"
+            for pile in (self._face_up, self._deck, self._discard_pile)
+            for card in pile
+        )
+        return non_locomotives >= 3
+
     def _mulligan_face_up(self):
-        """Discard and refresh the market when too many locomotives appear."""
+        """Discard the whole market and deal a fresh one (no rule check)."""
         self._discard_pile.extend(self._face_up)
         self._face_up.clear()
-        self._refill_face_up_slot()
+        self._deal_market()
 
     def __len__(self):
         """Return the number of cards remaining in the deck."""
