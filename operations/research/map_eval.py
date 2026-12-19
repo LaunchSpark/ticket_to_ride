@@ -139,6 +139,7 @@ def structural_profile(map_name: str) -> dict:
     color_length: Counter = Counter()
     for route in map_graph.routes:
         color_length[route.color or "mixed"] += route.length
+    colored_lengths = [v for c, v in color_length.items() if c not in ("X", "mixed")]
 
     # tickets measured against the empty board
     culled = map_graph.culled_map_for("__probe__")
@@ -163,8 +164,8 @@ def structural_profile(map_name: str) -> dict:
         "betweenness_gini": round(_gini(list(betweenness.values())), 3),
         "route_length_hist": dict(sorted(Counter(r.length for r in map_graph.routes).items())),
         "gray_length_fraction": round(color_length["X"] / sum(color_length.values()), 3),
-        "colored_length_spread": max(v for c, v in color_length.items() if c != "X")
-        - min(v for c, v in color_length.items() if c != "X"),
+        "colored_length_spread": (max(colored_lengths) - min(colored_lengths))
+        if colored_lengths else 0,
         "ferry_routes": sum(1 for r in map_graph.routes if r.locomotives > 0),
         "tunnel_routes": sum(1 for r in map_graph.routes if r.is_tunnel),
         "tickets": len(tickets),

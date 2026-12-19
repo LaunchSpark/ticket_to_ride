@@ -26,6 +26,14 @@ class StructuralProfileTests(unittest.TestCase):
         self.assertEqual(s["ferry_routes"], 13)
         self.assertEqual(s["tunnel_routes"], 18)
         self.assertAlmostEqual(s["ticket_value_per_train"], 1.0, delta=0.15)
+        real_color_lengths: dict[str, int] = {}
+        for route in map_eval.MapGraph(player_count=2, map_name="europe").routes:
+            if route.color not in (None, "X"):
+                real_color_lengths[route.color] = (
+                    real_color_lengths.get(route.color, 0) + route.length
+                )
+        expected_spread = max(real_color_lengths.values()) - min(real_color_lengths.values())
+        self.assertEqual(s["colored_length_spread"], expected_spread)
 
 
 class GauntletTests(unittest.TestCase):
