@@ -52,6 +52,12 @@ class GauntletTests(unittest.TestCase):
         self.assertEqual(len(vector), 18)
         self.assertTrue(all(isinstance(v, float) for v in vector))
 
+    def test_europe_gauntlet_handles_mixed_cost_routes(self):
+        g = map_eval.gauntlet_profile("europe", games=1, seed_base=33000)
+        self.assertEqual(g["games"], 1)
+        self.assertTrue(all(isinstance(k, str) for k in g["color_demand"]))
+        self.assertIn("mixed", g["color_demand"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -138,7 +138,7 @@ def structural_profile(map_name: str) -> dict:
     )
     color_length: Counter = Counter()
     for route in map_graph.routes:
-        color_length[route.color] += route.length
+        color_length[route.color or "mixed"] += route.length
 
     # tickets measured against the empty board
     culled = map_graph.culled_map_for("__probe__")
@@ -236,7 +236,7 @@ def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> 
             bridge_claims += _ticket_bridges(player, claimed)
             for route in claimed:
                 claims_per_route[route.route_id] += 1
-                color_demand[route.color] += route.length
+                color_demand[route.color or "mixed"] += route.length
 
     route_count = len(MapGraph(player_count=2, map_name=map_name).routes)
     total_route_claims = sum(claims_per_route.values())
