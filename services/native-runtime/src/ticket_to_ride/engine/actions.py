@@ -58,6 +58,17 @@ class KeepTickets(Action):
     indices: Tuple[int, ...]
 
 
+@dataclass(frozen=True)
+class PayTunnel(Action):
+    """Pay extra cards to complete a tunnel claim (`extra` sorted, counts > 0)."""
+    extra: Tuple[Tuple[str, int], ...]
+
+
+@dataclass(frozen=True)
+class AbortTunnel(Action):
+    """Decline to pay a tunnel surcharge and cancel the route claim."""
+
+
 def legal_turn_actions(player) -> List[Action]:
     """Everything the player may open their turn with.
 

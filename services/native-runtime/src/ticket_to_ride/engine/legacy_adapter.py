@@ -36,6 +36,8 @@ class LegacyBotAdapter:
             return self._keep(view, legal_actions)
         if view.decision == "draw_second":
             return self._draw(self.bot.choose_draw_train_action(), legal_actions)
+        if view.decision == "tunnel_surcharge":
+            return legal_actions[0]
         return self._turn(view, legal_actions)
 
     def _turn(self, view, legal_actions):

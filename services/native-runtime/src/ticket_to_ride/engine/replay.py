@@ -12,7 +12,8 @@ from dataclasses import asdict, dataclass
 from typing import List, Tuple
 
 from ticket_to_ride.engine.actions import (
-    Action, ClaimRoute, DrawBlind, DrawFaceUp, DrawTickets, KeepTickets, Pass,
+    AbortTunnel, Action, ClaimRoute, DrawBlind, DrawFaceUp, DrawTickets,
+    KeepTickets, Pass, PayTunnel,
 )
 from ticket_to_ride.engine.game import Game
 from ticket_to_ride.engine.player import Player
@@ -20,7 +21,10 @@ from ticket_to_ride.engine.state.game_context import GameContext
 
 _ACTION_TYPES = {
     cls.__name__: cls
-    for cls in (Pass, DrawBlind, DrawFaceUp, ClaimRoute, DrawTickets, KeepTickets)
+    for cls in (
+        Pass, DrawBlind, DrawFaceUp, ClaimRoute, DrawTickets, KeepTickets,
+        PayTunnel, AbortTunnel,
+    )
 }
 
 
@@ -33,6 +37,8 @@ def action_from_dict(data: dict) -> Action:
     cls = _ACTION_TYPES[data.pop("type")]
     if "indices" in data:
         data["indices"] = tuple(data["indices"])
+    if "extra" in data:
+        data["extra"] = tuple((str(color), int(count)) for color, count in data["extra"])
     return cls(**data)
 
 
