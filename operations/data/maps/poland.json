@@ -1,0 +1,1242 @@
+{
+  "schema_version": 1,
+  "id": "poland",
+  "meta": {
+    "name": "Poland",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Białoruś (Belarus) (Siedlce)",
+      "kind": "country",
+      "country": "Białoruś (Belarus)"
+    },
+    {
+      "id": "Białystok",
+      "kind": "city"
+    },
+    {
+      "id": "Bielsko-Biała",
+      "kind": "city"
+    },
+    {
+      "id": "Bydgoszcz",
+      "kind": "city"
+    },
+    {
+      "id": "Czechy (Czechia) (Wrocław)",
+      "kind": "country",
+      "country": "Czechy (Czechia)"
+    },
+    {
+      "id": "Częstochowa",
+      "kind": "city"
+    },
+    {
+      "id": "Ełk",
+      "kind": "city"
+    },
+    {
+      "id": "Gdańsk",
+      "kind": "city"
+    },
+    {
+      "id": "Gorzów Wielkopolski",
+      "kind": "city"
+    },
+    {
+      "id": "Kalisz",
+      "kind": "city"
+    },
+    {
+      "id": "Katowice",
+      "kind": "city"
+    },
+    {
+      "id": "Kielce",
+      "kind": "city"
+    },
+    {
+      "id": "Koszalin",
+      "kind": "city"
+    },
+    {
+      "id": "Kraków",
+      "kind": "city"
+    },
+    {
+      "id": "Litwa (Lithuania) (Suwałki)",
+      "kind": "country",
+      "country": "Litwa (Lithuania)"
+    },
+    {
+      "id": "Lublin",
+      "kind": "city"
+    },
+    {
+      "id": "Niemcy (Germany) (Gorzów Wielkopolski)",
+      "kind": "country",
+      "country": "Niemcy (Germany)"
+    },
+    {
+      "id": "Olsztyn",
+      "kind": "city"
+    },
+    {
+      "id": "Opole",
+      "kind": "city"
+    },
+    {
+      "id": "Piła",
+      "kind": "city"
+    },
+    {
+      "id": "Poznań",
+      "kind": "city"
+    },
+    {
+      "id": "Płock",
+      "kind": "city"
+    },
+    {
+      "id": "Radom",
+      "kind": "city"
+    },
+    {
+      "id": "Rosja (Russia) (Olsztyn)",
+      "kind": "country",
+      "country": "Rosja (Russia)"
+    },
+    {
+      "id": "Rzeszów",
+      "kind": "city"
+    },
+    {
+      "id": "Siedlce",
+      "kind": "city"
+    },
+    {
+      "id": "Suwałki",
+      "kind": "city"
+    },
+    {
+      "id": "Szczecin",
+      "kind": "city"
+    },
+    {
+      "id": "Słowacja (Slovakia) (Bielsko-Biała)",
+      "kind": "country",
+      "country": "Słowacja (Slovakia)"
+    },
+    {
+      "id": "Ukraina (Ukraine) (Rzeszów)",
+      "kind": "country",
+      "country": "Ukraina (Ukraine)"
+    },
+    {
+      "id": "Warszawa",
+      "kind": "city"
+    },
+    {
+      "id": "Wrocław",
+      "kind": "city"
+    },
+    {
+      "id": "Zakopane",
+      "kind": "city"
+    },
+    {
+      "id": "Zielona Góra",
+      "kind": "city"
+    },
+    {
+      "id": "Łódź",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Białoruś_(Belarus)-Siedlce-1",
+      "city1": "Białoruś (Belarus) (Siedlce)",
+      "city2": "Siedlce",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Białoruś_(Belarus)-Siedlce-2",
+      "city1": "Białoruś (Belarus) (Siedlce)",
+      "city2": "Siedlce",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Białoruś_(Belarus)-Siedlce-3",
+      "city1": "Białoruś (Belarus) (Siedlce)",
+      "city2": "Siedlce",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Białystok-Ełk-1",
+      "city1": "Białystok",
+      "city2": "Ełk",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Białystok-Olsztyn-1",
+      "city1": "Białystok",
+      "city2": "Olsztyn",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Białystok-Siedlce-1",
+      "city1": "Białystok",
+      "city2": "Siedlce",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Białystok-Suwałki-1",
+      "city1": "Białystok",
+      "city2": "Suwałki",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Białystok-Warszawa-1",
+      "city1": "Białystok",
+      "city2": "Warszawa",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Katowice-1",
+      "city1": "Bielsko-Biała",
+      "city2": "Katowice",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Katowice-2",
+      "city1": "Bielsko-Biała",
+      "city2": "Katowice",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Kraków-1",
+      "city1": "Bielsko-Biała",
+      "city2": "Kraków",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Opole-1",
+      "city1": "Bielsko-Biała",
+      "city2": "Opole",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Słowacja_(Slovakia)-1",
+      "city1": "Bielsko-Biała",
+      "city2": "Słowacja (Slovakia) (Bielsko-Biała)",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Słowacja_(Slovakia)-2",
+      "city1": "Bielsko-Biała",
+      "city2": "Słowacja (Slovakia) (Bielsko-Biała)",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Słowacja_(Slovakia)-3",
+      "city1": "Bielsko-Biała",
+      "city2": "Słowacja (Slovakia) (Bielsko-Biała)",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Bielsko-Biała-Zakopane-1",
+      "city1": "Bielsko-Biała",
+      "city2": "Zakopane",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Bydgoszcz-Gdańsk-1",
+      "city1": "Bydgoszcz",
+      "city2": "Gdańsk",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Bydgoszcz-Gdańsk-2",
+      "city1": "Bydgoszcz",
+      "city2": "Gdańsk",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Bydgoszcz-Piła-1",
+      "city1": "Bydgoszcz",
+      "city2": "Piła",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Bydgoszcz-Piła-2",
+      "city1": "Bydgoszcz",
+      "city2": "Piła",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Bydgoszcz-Poznań-1",
+      "city1": "Bydgoszcz",
+      "city2": "Poznań",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Bydgoszcz-Poznań-2",
+      "city1": "Bydgoszcz",
+      "city2": "Poznań",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Bydgoszcz-Płock-1",
+      "city1": "Bydgoszcz",
+      "city2": "Płock",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Czechy_(Czechia)-Wrocław-1",
+      "city1": "Czechy (Czechia) (Wrocław)",
+      "city2": "Wrocław",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Czechy_(Czechia)-Wrocław-2",
+      "city1": "Czechy (Czechia) (Wrocław)",
+      "city2": "Wrocław",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Czechy_(Czechia)-Wrocław-3",
+      "city1": "Czechy (Czechia) (Wrocław)",
+      "city2": "Wrocław",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Czechy_(Czechia)-Wrocław-4",
+      "city1": "Czechy (Czechia) (Wrocław)",
+      "city2": "Wrocław",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Częstochowa-Katowice-1",
+      "city1": "Częstochowa",
+      "city2": "Katowice",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Częstochowa-Katowice-2",
+      "city1": "Częstochowa",
+      "city2": "Katowice",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Częstochowa-Kielce-1",
+      "city1": "Częstochowa",
+      "city2": "Kielce",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Częstochowa-Opole-1",
+      "city1": "Częstochowa",
+      "city2": "Opole",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Częstochowa-Łódź-1",
+      "city1": "Częstochowa",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Częstochowa-Łódź-2",
+      "city1": "Częstochowa",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Ełk-Olsztyn-1",
+      "city1": "Ełk",
+      "city2": "Olsztyn",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ełk-Suwałki-1",
+      "city1": "Ełk",
+      "city2": "Suwałki",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Gdańsk-Koszalin-1",
+      "city1": "Gdańsk",
+      "city2": "Koszalin",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Gdańsk-Koszalin-2",
+      "city1": "Gdańsk",
+      "city2": "Koszalin",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Gdańsk-Olsztyn-1",
+      "city1": "Gdańsk",
+      "city2": "Olsztyn",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Gdańsk-Płock-1",
+      "city1": "Gdańsk",
+      "city2": "Płock",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Niemcy_(Germany)-1",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Niemcy (Germany) (Gorzów Wielkopolski)",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Niemcy_(Germany)-2",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Niemcy (Germany) (Gorzów Wielkopolski)",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Niemcy_(Germany)-3",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Niemcy (Germany) (Gorzów Wielkopolski)",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Piła-1",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Piła",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Poznań-1",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Poznań",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Poznań-2",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Poznań",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Szczecin-1",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Szczecin",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Gorzów_Wielkopolski-Zielona_Góra-1",
+      "city1": "Gorzów Wielkopolski",
+      "city2": "Zielona Góra",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Opole-1",
+      "city1": "Kalisz",
+      "city2": "Opole",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Poznań-1",
+      "city1": "Kalisz",
+      "city2": "Poznań",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Poznań-2",
+      "city1": "Kalisz",
+      "city2": "Poznań",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Płock-1",
+      "city1": "Kalisz",
+      "city2": "Płock",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Wrocław-1",
+      "city1": "Kalisz",
+      "city2": "Wrocław",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Wrocław-2",
+      "city1": "Kalisz",
+      "city2": "Wrocław",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Łódź-1",
+      "city1": "Kalisz",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Kalisz-Łódź-2",
+      "city1": "Kalisz",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Katowice-Kraków-1",
+      "city1": "Katowice",
+      "city2": "Kraków",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Katowice-Kraków-2",
+      "city1": "Katowice",
+      "city2": "Kraków",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Katowice-Opole-1",
+      "city1": "Katowice",
+      "city2": "Opole",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Kielce-Kraków-1",
+      "city1": "Kielce",
+      "city2": "Kraków",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Kielce-Lublin-1",
+      "city1": "Kielce",
+      "city2": "Lublin",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Kielce-Radom-1",
+      "city1": "Kielce",
+      "city2": "Radom",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Kielce-Rzeszów-1",
+      "city1": "Kielce",
+      "city2": "Rzeszów",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Kielce-Łódź-1",
+      "city1": "Kielce",
+      "city2": "Łódź",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Koszalin-Piła-1",
+      "city1": "Koszalin",
+      "city2": "Piła",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Koszalin-Szczecin-1",
+      "city1": "Koszalin",
+      "city2": "Szczecin",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Koszalin-Szczecin-2",
+      "city1": "Koszalin",
+      "city2": "Szczecin",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Kraków-Rzeszów-1",
+      "city1": "Kraków",
+      "city2": "Rzeszów",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Kraków-Rzeszów-2",
+      "city1": "Kraków",
+      "city2": "Rzeszów",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Kraków-Zakopane-1",
+      "city1": "Kraków",
+      "city2": "Zakopane",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Litwa_(Lithuania)-Suwałki-1",
+      "city1": "Litwa (Lithuania) (Suwałki)",
+      "city2": "Suwałki",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Lublin-Radom-1",
+      "city1": "Lublin",
+      "city2": "Radom",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Lublin-Rzeszów-1",
+      "city1": "Lublin",
+      "city2": "Rzeszów",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Lublin-Rzeszów-2",
+      "city1": "Lublin",
+      "city2": "Rzeszów",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Lublin-Siedlce-1",
+      "city1": "Lublin",
+      "city2": "Siedlce",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Lublin-Siedlce-2",
+      "city1": "Lublin",
+      "city2": "Siedlce",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Olsztyn-Płock-1",
+      "city1": "Olsztyn",
+      "city2": "Płock",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Olsztyn-Rosja_(Russia)-1",
+      "city1": "Olsztyn",
+      "city2": "Rosja (Russia) (Olsztyn)",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Olsztyn-Rosja_(Russia)-2",
+      "city1": "Olsztyn",
+      "city2": "Rosja (Russia) (Olsztyn)",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Olsztyn-Rosja_(Russia)-3",
+      "city1": "Olsztyn",
+      "city2": "Rosja (Russia) (Olsztyn)",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Olsztyn-Warszawa-1",
+      "city1": "Olsztyn",
+      "city2": "Warszawa",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Olsztyn-Warszawa-2",
+      "city1": "Olsztyn",
+      "city2": "Warszawa",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Opole-Wrocław-1",
+      "city1": "Opole",
+      "city2": "Wrocław",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Piła-Poznań-1",
+      "city1": "Piła",
+      "city2": "Poznań",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Piła-Szczecin-1",
+      "city1": "Piła",
+      "city2": "Szczecin",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Piła-Szczecin-2",
+      "city1": "Piła",
+      "city2": "Szczecin",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Poznań-Wrocław-1",
+      "city1": "Poznań",
+      "city2": "Wrocław",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Poznań-Wrocław-2",
+      "city1": "Poznań",
+      "city2": "Wrocław",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Poznań-Zielona_Góra-1",
+      "city1": "Poznań",
+      "city2": "Zielona Góra",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Płock-Warszawa-1",
+      "city1": "Płock",
+      "city2": "Warszawa",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Płock-Łódź-1",
+      "city1": "Płock",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Radom-Siedlce-1",
+      "city1": "Radom",
+      "city2": "Siedlce",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Radom-Warszawa-1",
+      "city1": "Radom",
+      "city2": "Warszawa",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Radom-Łódź-1",
+      "city1": "Radom",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Rzeszów-Ukraina_(Ukraine)-1",
+      "city1": "Rzeszów",
+      "city2": "Ukraina (Ukraine) (Rzeszów)",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Rzeszów-Ukraina_(Ukraine)-2",
+      "city1": "Rzeszów",
+      "city2": "Ukraina (Ukraine) (Rzeszów)",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Rzeszów-Ukraina_(Ukraine)-3",
+      "city1": "Rzeszów",
+      "city2": "Ukraina (Ukraine) (Rzeszów)",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Rzeszów-Zakopane-1",
+      "city1": "Rzeszów",
+      "city2": "Zakopane",
+      "length": 5,
+      "cost": "5P",
+      "tunnel": false
+    },
+    {
+      "id": "Siedlce-Warszawa-1",
+      "city1": "Siedlce",
+      "city2": "Warszawa",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Siedlce-Warszawa-2",
+      "city1": "Siedlce",
+      "city2": "Warszawa",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Warszawa-Łódź-1",
+      "city1": "Warszawa",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Warszawa-Łódź-2",
+      "city1": "Warszawa",
+      "city2": "Łódź",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Wrocław-Zielona_Góra-1",
+      "city1": "Wrocław",
+      "city2": "Zielona Góra",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Bielsko-Biała",
+      "city2": "Płock",
+      "value": 6
+    },
+    {
+      "id": "t002",
+      "city1": "Bielsko-Biała",
+      "city2": "Rzeszów",
+      "value": 4
+    },
+    {
+      "id": "t003",
+      "city1": "Bydgoszcz",
+      "city2": "Katowice",
+      "value": 8
+    },
+    {
+      "id": "t004",
+      "city1": "Bydgoszcz",
+      "city2": "Siedlce",
+      "value": 7
+    },
+    {
+      "id": "t005",
+      "city1": "Częstochowa",
+      "city2": "Białystok",
+      "value": 7
+    },
+    {
+      "id": "t006",
+      "city1": "Gdańsk",
+      "city2": "Częstochowa",
+      "value": 9
+    },
+    {
+      "id": "t007",
+      "city1": "Gdańsk",
+      "city2": "Katowice",
+      "value": 10
+    },
+    {
+      "id": "t008",
+      "city1": "Kalisz",
+      "city2": "Olsztyn",
+      "value": 6
+    },
+    {
+      "id": "t009",
+      "city1": "Kalisz",
+      "city2": "Zakopane",
+      "value": 7
+    },
+    {
+      "id": "t010",
+      "city1": "Kielce",
+      "city2": "Suwałki",
+      "value": 7
+    },
+    {
+      "id": "t011",
+      "city1": "Koszalin",
+      "city2": "Kielce",
+      "value": 11
+    },
+    {
+      "id": "t012",
+      "city1": "Koszalin",
+      "city2": "Zielona Góra",
+      "value": 6
+    },
+    {
+      "id": "t013",
+      "city1": "Kraków",
+      "city2": "Białystok",
+      "value": 7
+    },
+    {
+      "id": "t014",
+      "city1": "Kraków",
+      "city2": "Katowice",
+      "value": 1
+    },
+    {
+      "id": "t015",
+      "city1": "Kraków",
+      "city2": "Wrocław",
+      "value": 5
+    },
+    {
+      "id": "t016",
+      "city1": "Kraków",
+      "city2": "Łódź",
+      "value": 4
+    },
+    {
+      "id": "t017",
+      "city1": "Opole",
+      "city2": "Ełk",
+      "value": 10
+    },
+    {
+      "id": "t018",
+      "city1": "Piła",
+      "city2": "Białystok",
+      "value": 11
+    },
+    {
+      "id": "t019",
+      "city1": "Piła",
+      "city2": "Opole",
+      "value": 5
+    },
+    {
+      "id": "t020",
+      "city1": "Poznań",
+      "city2": "Lublin",
+      "value": 8
+    },
+    {
+      "id": "t021",
+      "city1": "Radom",
+      "city2": "Gorzów Wielkopolski",
+      "value": 8
+    },
+    {
+      "id": "t022",
+      "city1": "Rzeszów",
+      "city2": "Płock",
+      "value": 8
+    },
+    {
+      "id": "t023",
+      "city1": "Suwałki",
+      "city2": "Gorzów Wielkopolski",
+      "value": 13
+    },
+    {
+      "id": "t024",
+      "city1": "Szczecin",
+      "city2": "Ełk",
+      "value": 12
+    },
+    {
+      "id": "t025",
+      "city1": "Szczecin",
+      "city2": "Lublin",
+      "value": 12
+    },
+    {
+      "id": "t026",
+      "city1": "Warszawa",
+      "city2": "Gdańsk",
+      "value": 7
+    },
+    {
+      "id": "t027",
+      "city1": "Warszawa",
+      "city2": "Kraków",
+      "value": 5
+    },
+    {
+      "id": "t028",
+      "city1": "Warszawa",
+      "city2": "Lublin",
+      "value": 4
+    },
+    {
+      "id": "t029",
+      "city1": "Warszawa",
+      "city2": "Poznań",
+      "value": 6
+    },
+    {
+      "id": "t030",
+      "city1": "Warszawa",
+      "city2": "Szczecin",
+      "value": 10
+    },
+    {
+      "id": "t031",
+      "city1": "Warszawa",
+      "city2": "Wrocław",
+      "value": 6
+    },
+    {
+      "id": "t032",
+      "city1": "Warszawa",
+      "city2": "Łódź",
+      "value": 2
+    },
+    {
+      "id": "t033",
+      "city1": "Wrocław",
+      "city2": "Bydgoszcz",
+      "value": 5
+    },
+    {
+      "id": "t034",
+      "city1": "Zakopane",
+      "city2": "Olsztyn",
+      "value": 11
+    },
+    {
+      "id": "t035",
+      "city1": "Łódź",
+      "city2": "Poznań",
+      "value": 4
+    }
+  ]
+}

@@ -1,0 +1,1265 @@
+{
+  "schema_version": 1,
+  "id": "south_korea",
+  "meta": {
+    "name": "South Korea",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Andong",
+      "kind": "city"
+    },
+    {
+      "id": "Boryeong",
+      "kind": "city"
+    },
+    {
+      "id": "Busan",
+      "kind": "city"
+    },
+    {
+      "id": "Changwon",
+      "kind": "city"
+    },
+    {
+      "id": "Cheonan",
+      "kind": "city"
+    },
+    {
+      "id": "Cheongju",
+      "kind": "city"
+    },
+    {
+      "id": "Chuncheon",
+      "kind": "city"
+    },
+    {
+      "id": "Daegu",
+      "kind": "city"
+    },
+    {
+      "id": "Daejeon",
+      "kind": "city"
+    },
+    {
+      "id": "Donghae",
+      "kind": "city"
+    },
+    {
+      "id": "Gangneung",
+      "kind": "city"
+    },
+    {
+      "id": "Gumi",
+      "kind": "city"
+    },
+    {
+      "id": "Gunsan",
+      "kind": "city"
+    },
+    {
+      "id": "Gwangju",
+      "kind": "city"
+    },
+    {
+      "id": "Iksan",
+      "kind": "city"
+    },
+    {
+      "id": "Incheon",
+      "kind": "city"
+    },
+    {
+      "id": "Jecheon",
+      "kind": "city"
+    },
+    {
+      "id": "Jeonju",
+      "kind": "city"
+    },
+    {
+      "id": "Jinju",
+      "kind": "city"
+    },
+    {
+      "id": "Mokpo",
+      "kind": "city"
+    },
+    {
+      "id": "Namwon",
+      "kind": "city"
+    },
+    {
+      "id": "Paju",
+      "kind": "city"
+    },
+    {
+      "id": "Pohang",
+      "kind": "city"
+    },
+    {
+      "id": "Sangju",
+      "kind": "city"
+    },
+    {
+      "id": "Sejong",
+      "kind": "city"
+    },
+    {
+      "id": "Seoul",
+      "kind": "city"
+    },
+    {
+      "id": "Suncheon",
+      "kind": "city"
+    },
+    {
+      "id": "Suwon",
+      "kind": "city"
+    },
+    {
+      "id": "Taebaek",
+      "kind": "city"
+    },
+    {
+      "id": "Ulsan",
+      "kind": "city"
+    },
+    {
+      "id": "Wonju",
+      "kind": "city"
+    },
+    {
+      "id": "Yeongju",
+      "kind": "city"
+    },
+    {
+      "id": "Yeosu",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Andong-Gumi-1",
+      "city1": "Andong",
+      "city2": "Gumi",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Andong-Pohang-1",
+      "city1": "Andong",
+      "city2": "Pohang",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Andong-Sangju-1",
+      "city1": "Andong",
+      "city2": "Sangju",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Andong-Yeongju-1",
+      "city1": "Andong",
+      "city2": "Yeongju",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Boryeong-Daejeon-1",
+      "city1": "Boryeong",
+      "city2": "Daejeon",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Boryeong-Gunsan-1",
+      "city1": "Boryeong",
+      "city2": "Gunsan",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Boryeong-Iksan-1",
+      "city1": "Boryeong",
+      "city2": "Iksan",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Boryeong-Sejong-1",
+      "city1": "Boryeong",
+      "city2": "Sejong",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Busan-Changwon-1",
+      "city1": "Busan",
+      "city2": "Changwon",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Busan-Changwon-2",
+      "city1": "Busan",
+      "city2": "Changwon",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Busan-Daegu-1",
+      "city1": "Busan",
+      "city2": "Daegu",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Busan-Daegu-2",
+      "city1": "Busan",
+      "city2": "Daegu",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Busan-Ulsan-1",
+      "city1": "Busan",
+      "city2": "Ulsan",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Busan-Ulsan-2",
+      "city1": "Busan",
+      "city2": "Ulsan",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Changwon-Daegu-1",
+      "city1": "Changwon",
+      "city2": "Daegu",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Changwon-Jinju-1",
+      "city1": "Changwon",
+      "city2": "Jinju",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Changwon-Jinju-2",
+      "city1": "Changwon",
+      "city2": "Jinju",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Changwon-Yeosu-1",
+      "city1": "Changwon",
+      "city2": "Yeosu",
+      "length": 5,
+      "cost": "5X",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Cheongju-1",
+      "city1": "Cheonan",
+      "city2": "Cheongju",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Cheongju-2",
+      "city1": "Cheonan",
+      "city2": "Cheongju",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Incheon-1",
+      "city1": "Cheonan",
+      "city2": "Incheon",
+      "length": 5,
+      "cost": "5O",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Incheon-2",
+      "city1": "Cheonan",
+      "city2": "Incheon",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Sejong-1",
+      "city1": "Cheonan",
+      "city2": "Sejong",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Sejong-2",
+      "city1": "Cheonan",
+      "city2": "Sejong",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Suwon-1",
+      "city1": "Cheonan",
+      "city2": "Suwon",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Cheonan-Suwon-2",
+      "city1": "Cheonan",
+      "city2": "Suwon",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Cheongju-Daejeon-1",
+      "city1": "Cheongju",
+      "city2": "Daejeon",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Cheongju-Daejeon-2",
+      "city1": "Cheongju",
+      "city2": "Daejeon",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Cheongju-Jecheon-1",
+      "city1": "Cheongju",
+      "city2": "Jecheon",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Cheongju-Sangju-1",
+      "city1": "Cheongju",
+      "city2": "Sangju",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Cheongju-Sejong-1",
+      "city1": "Cheongju",
+      "city2": "Sejong",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Cheongju-Sejong-2",
+      "city1": "Cheongju",
+      "city2": "Sejong",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Cheongju-Wonju-1",
+      "city1": "Cheongju",
+      "city2": "Wonju",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Chuncheon-Gangneung-1",
+      "city1": "Chuncheon",
+      "city2": "Gangneung",
+      "length": 5,
+      "cost": "5U",
+      "tunnel": false
+    },
+    {
+      "id": "Chuncheon-Paju-1",
+      "city1": "Chuncheon",
+      "city2": "Paju",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Chuncheon-Seoul-1",
+      "city1": "Chuncheon",
+      "city2": "Seoul",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Chuncheon-Wonju-1",
+      "city1": "Chuncheon",
+      "city2": "Wonju",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Daejeon-1",
+      "city1": "Daegu",
+      "city2": "Daejeon",
+      "length": 6,
+      "cost": "6G",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Daejeon-2",
+      "city1": "Daegu",
+      "city2": "Daejeon",
+      "length": 6,
+      "cost": "6O",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Gumi-1",
+      "city1": "Daegu",
+      "city2": "Gumi",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Gumi-2",
+      "city1": "Daegu",
+      "city2": "Gumi",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Jinju-1",
+      "city1": "Daegu",
+      "city2": "Jinju",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Pohang-1",
+      "city1": "Daegu",
+      "city2": "Pohang",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Pohang-2",
+      "city1": "Daegu",
+      "city2": "Pohang",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Daegu-Ulsan-1",
+      "city1": "Daegu",
+      "city2": "Ulsan",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Daejeon-Iksan-1",
+      "city1": "Daejeon",
+      "city2": "Iksan",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Daejeon-Iksan-2",
+      "city1": "Daejeon",
+      "city2": "Iksan",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Daejeon-Sejong-1",
+      "city1": "Daejeon",
+      "city2": "Sejong",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Daejeon-Sejong-2",
+      "city1": "Daejeon",
+      "city2": "Sejong",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Donghae-Gangneung-1",
+      "city1": "Donghae",
+      "city2": "Gangneung",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Donghae-Taebaek-1",
+      "city1": "Donghae",
+      "city2": "Taebaek",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Donghae-Wonju-1",
+      "city1": "Donghae",
+      "city2": "Wonju",
+      "length": 5,
+      "cost": "5U",
+      "tunnel": false
+    },
+    {
+      "id": "Gangneung-Wonju-1",
+      "city1": "Gangneung",
+      "city2": "Wonju",
+      "length": 5,
+      "cost": "5U",
+      "tunnel": false
+    },
+    {
+      "id": "Gumi-Sangju-1",
+      "city1": "Gumi",
+      "city2": "Sangju",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Gunsan-Gwangju-1",
+      "city1": "Gunsan",
+      "city2": "Gwangju",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Gunsan-Iksan-1",
+      "city1": "Gunsan",
+      "city2": "Iksan",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Gunsan-Iksan-2",
+      "city1": "Gunsan",
+      "city2": "Iksan",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Gunsan-Jeonju-1",
+      "city1": "Gunsan",
+      "city2": "Jeonju",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Gunsan-Mokpo-1",
+      "city1": "Gunsan",
+      "city2": "Mokpo",
+      "length": 6,
+      "cost": "6R",
+      "tunnel": false
+    },
+    {
+      "id": "Gwangju-Jeonju-1",
+      "city1": "Gwangju",
+      "city2": "Jeonju",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Gwangju-Jeonju-2",
+      "city1": "Gwangju",
+      "city2": "Jeonju",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Gwangju-Mokpo-1",
+      "city1": "Gwangju",
+      "city2": "Mokpo",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Gwangju-Mokpo-2",
+      "city1": "Gwangju",
+      "city2": "Mokpo",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Gwangju-Namwon-1",
+      "city1": "Gwangju",
+      "city2": "Namwon",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Gwangju-Suncheon-1",
+      "city1": "Gwangju",
+      "city2": "Suncheon",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Gwangju-Suncheon-2",
+      "city1": "Gwangju",
+      "city2": "Suncheon",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Iksan-Jeonju-1",
+      "city1": "Iksan",
+      "city2": "Jeonju",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Iksan-Jeonju-2",
+      "city1": "Iksan",
+      "city2": "Jeonju",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Incheon-Paju-1",
+      "city1": "Incheon",
+      "city2": "Paju",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Incheon-Seoul-1",
+      "city1": "Incheon",
+      "city2": "Seoul",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Incheon-Seoul-2",
+      "city1": "Incheon",
+      "city2": "Seoul",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Incheon-Suwon-1",
+      "city1": "Incheon",
+      "city2": "Suwon",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Incheon-Suwon-2",
+      "city1": "Incheon",
+      "city2": "Suwon",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Jecheon-Sangju-1",
+      "city1": "Jecheon",
+      "city2": "Sangju",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Jecheon-Taebaek-1",
+      "city1": "Jecheon",
+      "city2": "Taebaek",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Jecheon-Wonju-1",
+      "city1": "Jecheon",
+      "city2": "Wonju",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Jecheon-Wonju-2",
+      "city1": "Jecheon",
+      "city2": "Wonju",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Jecheon-Yeongju-1",
+      "city1": "Jecheon",
+      "city2": "Yeongju",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Jeonju-Jinju-1",
+      "city1": "Jeonju",
+      "city2": "Jinju",
+      "length": 5,
+      "cost": "5W",
+      "tunnel": false
+    },
+    {
+      "id": "Jeonju-Namwon-1",
+      "city1": "Jeonju",
+      "city2": "Namwon",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Jinju-Namwon-1",
+      "city1": "Jinju",
+      "city2": "Namwon",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Jinju-Suncheon-1",
+      "city1": "Jinju",
+      "city2": "Suncheon",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Jinju-Suncheon-2",
+      "city1": "Jinju",
+      "city2": "Suncheon",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Jinju-Yeosu-1",
+      "city1": "Jinju",
+      "city2": "Yeosu",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Jinju-Yeosu-2",
+      "city1": "Jinju",
+      "city2": "Yeosu",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Mokpo-Yeosu-1",
+      "city1": "Mokpo",
+      "city2": "Yeosu",
+      "length": 6,
+      "cost": "6R",
+      "tunnel": false
+    },
+    {
+      "id": "Namwon-Suncheon-1",
+      "city1": "Namwon",
+      "city2": "Suncheon",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Paju-Seoul-1",
+      "city1": "Paju",
+      "city2": "Seoul",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Paju-Seoul-2",
+      "city1": "Paju",
+      "city2": "Seoul",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Pohang-Taebaek-1",
+      "city1": "Pohang",
+      "city2": "Taebaek",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Pohang-Ulsan-1",
+      "city1": "Pohang",
+      "city2": "Ulsan",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Pohang-Ulsan-2",
+      "city1": "Pohang",
+      "city2": "Ulsan",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Seoul-Suwon-1",
+      "city1": "Seoul",
+      "city2": "Suwon",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Seoul-Suwon-2",
+      "city1": "Seoul",
+      "city2": "Suwon",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Seoul-Wonju-1",
+      "city1": "Seoul",
+      "city2": "Wonju",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Seoul-Wonju-2",
+      "city1": "Seoul",
+      "city2": "Wonju",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Suncheon-Yeosu-1",
+      "city1": "Suncheon",
+      "city2": "Yeosu",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Suncheon-Yeosu-2",
+      "city1": "Suncheon",
+      "city2": "Yeosu",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Suwon-Wonju-1",
+      "city1": "Suwon",
+      "city2": "Wonju",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Taebaek-Yeongju-1",
+      "city1": "Taebaek",
+      "city2": "Yeongju",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Andong",
+      "city2": "Busan",
+      "value": 10
+    },
+    {
+      "id": "t002",
+      "city1": "Boryeong",
+      "city2": "Chuncheon",
+      "value": 12
+    },
+    {
+      "id": "t003",
+      "city1": "Boryeong",
+      "city2": "Daegu",
+      "value": 12
+    },
+    {
+      "id": "t004",
+      "city1": "Cheonan",
+      "city2": "Changwon",
+      "value": 10
+    },
+    {
+      "id": "t005",
+      "city1": "Cheonan",
+      "city2": "Wonju",
+      "value": 5
+    },
+    {
+      "id": "t006",
+      "city1": "Cheongju",
+      "city2": "Gwangju",
+      "value": 8
+    },
+    {
+      "id": "t007",
+      "city1": "Cheongju",
+      "city2": "Ulsan",
+      "value": 10
+    },
+    {
+      "id": "t008",
+      "city1": "Daegu",
+      "city2": "Ulsan",
+      "value": 4
+    },
+    {
+      "id": "t009",
+      "city1": "Daegu",
+      "city2": "Yeosu",
+      "value": 9
+    },
+    {
+      "id": "t010",
+      "city1": "Daejeon",
+      "city2": "Busan",
+      "value": 10
+    },
+    {
+      "id": "t011",
+      "city1": "Daejeon",
+      "city2": "Gumi",
+      "value": 9
+    },
+    {
+      "id": "t012",
+      "city1": "Daejeon",
+      "city2": "Suncheon",
+      "value": 8
+    },
+    {
+      "id": "t013",
+      "city1": "Daejeon",
+      "city2": "Taebaek",
+      "value": 13
+    },
+    {
+      "id": "t014",
+      "city1": "Donghae",
+      "city2": "Busan",
+      "value": 18
+    },
+    {
+      "id": "t015",
+      "city1": "Donghae",
+      "city2": "Suncheon",
+      "value": 22
+    },
+    {
+      "id": "t016",
+      "city1": "Gangneung",
+      "city2": "Ulsan",
+      "value": 20
+    },
+    {
+      "id": "t017",
+      "city1": "Gunsan",
+      "city2": "Daejeon",
+      "value": 3
+    },
+    {
+      "id": "t018",
+      "city1": "Gwangju",
+      "city2": "Gumi",
+      "value": 13
+    },
+    {
+      "id": "t019",
+      "city1": "Gwangju",
+      "city2": "Taebaek",
+      "value": 21
+    },
+    {
+      "id": "t020",
+      "city1": "Gwangju",
+      "city2": "Yeosu",
+      "value": 3
+    },
+    {
+      "id": "t021",
+      "city1": "Incheon",
+      "city2": "Changwon",
+      "value": 13
+    },
+    {
+      "id": "t022",
+      "city1": "Incheon",
+      "city2": "Iksan",
+      "value": 7
+    },
+    {
+      "id": "t023",
+      "city1": "Incheon",
+      "city2": "Mokpo",
+      "value": 15
+    },
+    {
+      "id": "t024",
+      "city1": "Incheon",
+      "city2": "Yeongju",
+      "value": 13
+    },
+    {
+      "id": "t025",
+      "city1": "Jecheon",
+      "city2": "Daegu",
+      "value": 8
+    },
+    {
+      "id": "t026",
+      "city1": "Jeonju",
+      "city2": "Ulsan",
+      "value": 14
+    },
+    {
+      "id": "t027",
+      "city1": "Jinju",
+      "city2": "Pohang",
+      "value": 9
+    },
+    {
+      "id": "t028",
+      "city1": "Mokpo",
+      "city2": "Busan",
+      "value": 15
+    },
+    {
+      "id": "t029",
+      "city1": "Namwon",
+      "city2": "Changwon",
+      "value": 5
+    },
+    {
+      "id": "t030",
+      "city1": "Paju",
+      "city2": "Daejeon",
+      "value": 7
+    },
+    {
+      "id": "t031",
+      "city1": "Paju",
+      "city2": "Seoul",
+      "value": 2
+    },
+    {
+      "id": "t032",
+      "city1": "Sangju",
+      "city2": "Changwon",
+      "value": 8
+    },
+    {
+      "id": "t033",
+      "city1": "Sejong",
+      "city2": "Jeonju",
+      "value": 4
+    },
+    {
+      "id": "t034",
+      "city1": "Seoul",
+      "city2": "Busan",
+      "value": 14
+    },
+    {
+      "id": "t035",
+      "city1": "Seoul",
+      "city2": "Daegu",
+      "value": 10
+    },
+    {
+      "id": "t036",
+      "city1": "Seoul",
+      "city2": "Gangneung",
+      "value": 13
+    },
+    {
+      "id": "t037",
+      "city1": "Seoul",
+      "city2": "Gwangju",
+      "value": 11
+    },
+    {
+      "id": "t038",
+      "city1": "Seoul",
+      "city2": "Iksan",
+      "value": 7
+    },
+    {
+      "id": "t039",
+      "city1": "Seoul",
+      "city2": "Sejong",
+      "value": 4
+    },
+    {
+      "id": "t040",
+      "city1": "Suwon",
+      "city2": "Chuncheon",
+      "value": 5
+    },
+    {
+      "id": "t041",
+      "city1": "Suwon",
+      "city2": "Gunsan",
+      "value": 7
+    },
+    {
+      "id": "t042",
+      "city1": "Suwon",
+      "city2": "Jinju",
+      "value": 12
+    },
+    {
+      "id": "t043",
+      "city1": "Suwon",
+      "city2": "Pohang",
+      "value": 17
+    },
+    {
+      "id": "t044",
+      "city1": "Wonju",
+      "city2": "Changwon",
+      "value": 15
+    }
+  ]
+}

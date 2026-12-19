@@ -1,0 +1,56 @@
+city1,city2,value
+Bay City,Scranton,9
+Buffalo,Albany,4
+Cedar Rapids,Albany,16
+Cedar Rapids,Cleveland,11
+Cedar Rapids,Sault Ste. Marie,10
+Cedar Rapids,Wausau,7
+Chicago,Detroit,6
+Chicago,Montreal,16
+Chicago,New York,15
+Chicago,Timmins,15
+Chicago,Toronto,11
+Cleveland,Ottawa,7
+Cleveland,Toronto,4
+Detroit,Montreal,11
+Detroit,New York,12
+Duluth,Chicago,10
+Duluth,Detroit,12
+Duluth,Montreal,19
+Duluth,New York,24
+Duluth,Rouyn-Noranda,14
+Duluth,Traverse City,7
+Eau Claire,Green Bay,3
+Eau Claire,Toledo,12
+Erie,Kingston,4
+Green Bay,Chicago,5
+Green Bay,Timmins,13
+Green Bay,Toronto,9
+Madison,Ottawa,18
+Madison,Port Elgin,10
+Marathon,Cleveland,10
+Marathon,South Bend,11
+Marquette,Albany,10
+Marquette,Buffalo,8
+Milwaukee,Erie,7
+Milwaukee,Marquette,8
+Milwaukee,Perry Sound,8
+Montreal,New York,9
+Muskegon,Bay City,6
+Muskegon,Buffalo,9
+Perry Sound,Rouyn-Noranda,6
+Port Elgin,Kingston,5
+Sault Ste. Marie,Montreal,13
+Sault Ste. Marie,Sudbury,4
+Sault Ste. Marie,Syracuse,8
+South Baymouth,Detroit,4
+South Bend,Syracuse,9
+Sudbury,New York,12
+Syracuse,Montreal,5
+Syracuse,New York,5
+Thunder Bay,Ottawa,17
+Thunder Bay,Toronto,9
+Toledo,Scranton,8
+Toronto,Ottawa,5
+Traverse City,Toledo,6
+Wausau,Sudbury,10

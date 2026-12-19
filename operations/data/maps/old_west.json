@@ -1,0 +1,1597 @@
+{
+  "schema_version": 1,
+  "id": "old_west",
+  "meta": {
+    "name": "Old West",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Albuquerque",
+      "kind": "city"
+    },
+    {
+      "id": "Ashland",
+      "kind": "city"
+    },
+    {
+      "id": "Bakersfield",
+      "kind": "city"
+    },
+    {
+      "id": "Bend",
+      "kind": "city"
+    },
+    {
+      "id": "Billings",
+      "kind": "city"
+    },
+    {
+      "id": "Boise",
+      "kind": "city"
+    },
+    {
+      "id": "Bozeman",
+      "kind": "city"
+    },
+    {
+      "id": "Carson City",
+      "kind": "city"
+    },
+    {
+      "id": "Casper",
+      "kind": "city"
+    },
+    {
+      "id": "Cheyenne",
+      "kind": "city"
+    },
+    {
+      "id": "Denver",
+      "kind": "city"
+    },
+    {
+      "id": "Durango",
+      "kind": "city"
+    },
+    {
+      "id": "Eugene",
+      "kind": "city"
+    },
+    {
+      "id": "Flagstaff",
+      "kind": "city"
+    },
+    {
+      "id": "Fresno",
+      "kind": "city"
+    },
+    {
+      "id": "Gillette",
+      "kind": "city"
+    },
+    {
+      "id": "Grand Junction",
+      "kind": "city"
+    },
+    {
+      "id": "Great Falls",
+      "kind": "city"
+    },
+    {
+      "id": "Green River",
+      "kind": "city"
+    },
+    {
+      "id": "Helena",
+      "kind": "city"
+    },
+    {
+      "id": "Idaho Falls",
+      "kind": "city"
+    },
+    {
+      "id": "Las Cruces",
+      "kind": "city"
+    },
+    {
+      "id": "Las Vegas",
+      "kind": "city"
+    },
+    {
+      "id": "Los Angeles",
+      "kind": "city"
+    },
+    {
+      "id": "Missoula",
+      "kind": "city"
+    },
+    {
+      "id": "Phoenix",
+      "kind": "city"
+    },
+    {
+      "id": "Portland",
+      "kind": "city"
+    },
+    {
+      "id": "Pueblo",
+      "kind": "city"
+    },
+    {
+      "id": "Redding",
+      "kind": "city"
+    },
+    {
+      "id": "Roswell",
+      "kind": "city"
+    },
+    {
+      "id": "Sacramento",
+      "kind": "city"
+    },
+    {
+      "id": "Salt Lake City",
+      "kind": "city"
+    },
+    {
+      "id": "San Diego",
+      "kind": "city"
+    },
+    {
+      "id": "San Francisco",
+      "kind": "city"
+    },
+    {
+      "id": "Santa Fe",
+      "kind": "city"
+    },
+    {
+      "id": "Seattle",
+      "kind": "city"
+    },
+    {
+      "id": "Spokane",
+      "kind": "city"
+    },
+    {
+      "id": "St. George",
+      "kind": "city"
+    },
+    {
+      "id": "Tucson",
+      "kind": "city"
+    },
+    {
+      "id": "Winnemucca",
+      "kind": "city"
+    },
+    {
+      "id": "Wolf Point",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Albuquerque-Las_Cruces-1",
+      "city1": "Albuquerque",
+      "city2": "Las Cruces",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Albuquerque-Las_Cruces-2",
+      "city1": "Albuquerque",
+      "city2": "Las Cruces",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Albuquerque-Roswell-1",
+      "city1": "Albuquerque",
+      "city2": "Roswell",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Ashland-Redding-1",
+      "city1": "Ashland",
+      "city2": "Redding",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Ashland-Redding-2",
+      "city1": "Ashland",
+      "city2": "Redding",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Ashland-Redding-3",
+      "city1": "Ashland",
+      "city2": "Redding",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Bakersfield-Las_Vegas-1",
+      "city1": "Bakersfield",
+      "city2": "Las Vegas",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Bakersfield-Los_Angeles-1",
+      "city1": "Bakersfield",
+      "city2": "Los Angeles",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Bakersfield-Los_Angeles-2",
+      "city1": "Bakersfield",
+      "city2": "Los Angeles",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Bakersfield-Los_Angeles-3",
+      "city1": "Bakersfield",
+      "city2": "Los Angeles",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Bend-Ashland-1",
+      "city1": "Bend",
+      "city2": "Ashland",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Bend-Boise-1",
+      "city1": "Bend",
+      "city2": "Boise",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Bend-Boise-2",
+      "city1": "Bend",
+      "city2": "Boise",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Billings-Casper-1",
+      "city1": "Billings",
+      "city2": "Casper",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Billings-Casper-2",
+      "city1": "Billings",
+      "city2": "Casper",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Billings-Gillette-1",
+      "city1": "Billings",
+      "city2": "Gillette",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Boise-Idaho_Falls-1",
+      "city1": "Boise",
+      "city2": "Idaho Falls",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Boise-Idaho_Falls-2",
+      "city1": "Boise",
+      "city2": "Idaho Falls",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Boise-Winnemucca-1",
+      "city1": "Boise",
+      "city2": "Winnemucca",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Bozeman-Billings-1",
+      "city1": "Bozeman",
+      "city2": "Billings",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Bozeman-Billings-2",
+      "city1": "Bozeman",
+      "city2": "Billings",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Bozeman-Idaho_Falls-1",
+      "city1": "Bozeman",
+      "city2": "Idaho Falls",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Bozeman-Idaho_Falls-2",
+      "city1": "Bozeman",
+      "city2": "Idaho Falls",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Carson_City-Fresno-1",
+      "city1": "Carson City",
+      "city2": "Fresno",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Carson_City-Las_Vegas-1",
+      "city1": "Carson City",
+      "city2": "Las Vegas",
+      "length": 5,
+      "cost": "5B",
+      "tunnel": false
+    },
+    {
+      "id": "Carson_City-Las_Vegas-2",
+      "city1": "Carson City",
+      "city2": "Las Vegas",
+      "length": 5,
+      "cost": "5R",
+      "tunnel": false
+    },
+    {
+      "id": "Carson_City-Sacramento-1",
+      "city1": "Carson City",
+      "city2": "Sacramento",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Carson_City-Sacramento-2",
+      "city1": "Carson City",
+      "city2": "Sacramento",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Casper-Cheyenne-1",
+      "city1": "Casper",
+      "city2": "Cheyenne",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Casper-Cheyenne-2",
+      "city1": "Casper",
+      "city2": "Cheyenne",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Cheyenne-Denver-1",
+      "city1": "Cheyenne",
+      "city2": "Denver",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Cheyenne-Denver-2",
+      "city1": "Cheyenne",
+      "city2": "Denver",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Denver-Pueblo-1",
+      "city1": "Denver",
+      "city2": "Pueblo",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Denver-Pueblo-2",
+      "city1": "Denver",
+      "city2": "Pueblo",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Durango-Albuquerque-1",
+      "city1": "Durango",
+      "city2": "Albuquerque",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Durango-Pueblo-1",
+      "city1": "Durango",
+      "city2": "Pueblo",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Eugene-Ashland-1",
+      "city1": "Eugene",
+      "city2": "Ashland",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Eugene-Ashland-2",
+      "city1": "Eugene",
+      "city2": "Ashland",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Eugene-Ashland-3",
+      "city1": "Eugene",
+      "city2": "Ashland",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Eugene-Bend-1",
+      "city1": "Eugene",
+      "city2": "Bend",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Eugene-Bend-2",
+      "city1": "Eugene",
+      "city2": "Bend",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Flagstaff-Albuquerque-1",
+      "city1": "Flagstaff",
+      "city2": "Albuquerque",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Flagstaff-Albuquerque-2",
+      "city1": "Flagstaff",
+      "city2": "Albuquerque",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Flagstaff-Durango-1",
+      "city1": "Flagstaff",
+      "city2": "Durango",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Flagstaff-Phoenix-1",
+      "city1": "Flagstaff",
+      "city2": "Phoenix",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Flagstaff-Phoenix-2",
+      "city1": "Flagstaff",
+      "city2": "Phoenix",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Fresno-Bakersfield-1",
+      "city1": "Fresno",
+      "city2": "Bakersfield",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Fresno-Bakersfield-2",
+      "city1": "Fresno",
+      "city2": "Bakersfield",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Fresno-Bakersfield-3",
+      "city1": "Fresno",
+      "city2": "Bakersfield",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Gillette-Casper-1",
+      "city1": "Gillette",
+      "city2": "Casper",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Grand_Junction-Denver-1",
+      "city1": "Grand Junction",
+      "city2": "Denver",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Grand_Junction-Durango-1",
+      "city1": "Grand Junction",
+      "city2": "Durango",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Grand_Junction-Pueblo-1",
+      "city1": "Grand Junction",
+      "city2": "Pueblo",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Great_Falls-Billings-1",
+      "city1": "Great Falls",
+      "city2": "Billings",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Great_Falls-Helena-1",
+      "city1": "Great Falls",
+      "city2": "Helena",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Great_Falls-Wolf_Point-1",
+      "city1": "Great Falls",
+      "city2": "Wolf Point",
+      "length": 5,
+      "cost": "5O",
+      "tunnel": false
+    },
+    {
+      "id": "Green_River-Casper-1",
+      "city1": "Green River",
+      "city2": "Casper",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Green_River-Cheyenne-1",
+      "city1": "Green River",
+      "city2": "Cheyenne",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Green_River-Cheyenne-2",
+      "city1": "Green River",
+      "city2": "Cheyenne",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Bozeman-1",
+      "city1": "Helena",
+      "city2": "Bozeman",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Bozeman-2",
+      "city1": "Helena",
+      "city2": "Bozeman",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Idaho_Falls-1",
+      "city1": "Helena",
+      "city2": "Idaho Falls",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Idaho_Falls-Green_River-1",
+      "city1": "Idaho Falls",
+      "city2": "Green River",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Idaho_Falls-Salt_Lake_City-1",
+      "city1": "Idaho Falls",
+      "city2": "Salt Lake City",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Idaho_Falls-Salt_Lake_City-2",
+      "city1": "Idaho Falls",
+      "city2": "Salt Lake City",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Las_Vegas-Flagstaff-1",
+      "city1": "Las Vegas",
+      "city2": "Flagstaff",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Las_Vegas-Flagstaff-2",
+      "city1": "Las Vegas",
+      "city2": "Flagstaff",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Las_Vegas-St._George-1",
+      "city1": "Las Vegas",
+      "city2": "St. George",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Las_Vegas-St._George-2",
+      "city1": "Las Vegas",
+      "city2": "St. George",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-Las_Vegas-1",
+      "city1": "Los Angeles",
+      "city2": "Las Vegas",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-Las_Vegas-2",
+      "city1": "Los Angeles",
+      "city2": "Las Vegas",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-Phoenix-1",
+      "city1": "Los Angeles",
+      "city2": "Phoenix",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-Phoenix-2",
+      "city1": "Los Angeles",
+      "city2": "Phoenix",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-San_Diego-1",
+      "city1": "Los Angeles",
+      "city2": "San Diego",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-San_Diego-2",
+      "city1": "Los Angeles",
+      "city2": "San Diego",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-San_Diego-3",
+      "city1": "Los Angeles",
+      "city2": "San Diego",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Missoula-Boise-1",
+      "city1": "Missoula",
+      "city2": "Boise",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Missoula-Great_Falls-1",
+      "city1": "Missoula",
+      "city2": "Great Falls",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Missoula-Helena-1",
+      "city1": "Missoula",
+      "city2": "Helena",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Missoula-Helena-2",
+      "city1": "Missoula",
+      "city2": "Helena",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Phoenix-Albuquerque-1",
+      "city1": "Phoenix",
+      "city2": "Albuquerque",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Phoenix-Tucson-1",
+      "city1": "Phoenix",
+      "city2": "Tucson",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Phoenix-Tucson-2",
+      "city1": "Phoenix",
+      "city2": "Tucson",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-Bend-1",
+      "city1": "Portland",
+      "city2": "Bend",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-Bend-2",
+      "city1": "Portland",
+      "city2": "Bend",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-Eugene-1",
+      "city1": "Portland",
+      "city2": "Eugene",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-Eugene-2",
+      "city1": "Portland",
+      "city2": "Eugene",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-Eugene-3",
+      "city1": "Portland",
+      "city2": "Eugene",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Pueblo-Santa_Fe-1",
+      "city1": "Pueblo",
+      "city2": "Santa Fe",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Pueblo-Santa_Fe-2",
+      "city1": "Pueblo",
+      "city2": "Santa Fe",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Redding-Carson_City-1",
+      "city1": "Redding",
+      "city2": "Carson City",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Redding-Sacramento-1",
+      "city1": "Redding",
+      "city2": "Sacramento",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Redding-Sacramento-2",
+      "city1": "Redding",
+      "city2": "Sacramento",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Redding-Sacramento-3",
+      "city1": "Redding",
+      "city2": "Sacramento",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Redding-San_Francisco-1",
+      "city1": "Redding",
+      "city2": "San Francisco",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Redding-Winnemucca-1",
+      "city1": "Redding",
+      "city2": "Winnemucca",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Roswell-Las_Cruces-1",
+      "city1": "Roswell",
+      "city2": "Las Cruces",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Sacramento-Fresno-1",
+      "city1": "Sacramento",
+      "city2": "Fresno",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Sacramento-Fresno-2",
+      "city1": "Sacramento",
+      "city2": "Fresno",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Sacramento-Fresno-3",
+      "city1": "Sacramento",
+      "city2": "Fresno",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Sacramento-San_Francisco-1",
+      "city1": "Sacramento",
+      "city2": "San Francisco",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Sacramento-San_Francisco-2",
+      "city1": "Sacramento",
+      "city2": "San Francisco",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-Denver-1",
+      "city1": "Salt Lake City",
+      "city2": "Denver",
+      "length": 6,
+      "cost": "6G",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-Denver-2",
+      "city1": "Salt Lake City",
+      "city2": "Denver",
+      "length": 6,
+      "cost": "6U",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-Grand_Junction-1",
+      "city1": "Salt Lake City",
+      "city2": "Grand Junction",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-Green_River-1",
+      "city1": "Salt Lake City",
+      "city2": "Green River",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-Green_River-2",
+      "city1": "Salt Lake City",
+      "city2": "Green River",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-St._George-1",
+      "city1": "Salt Lake City",
+      "city2": "St. George",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-St._George-2",
+      "city1": "Salt Lake City",
+      "city2": "St. George",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "San_Diego-Phoenix-1",
+      "city1": "San Diego",
+      "city2": "Phoenix",
+      "length": 5,
+      "cost": "5O",
+      "tunnel": false
+    },
+    {
+      "id": "San_Diego-Phoenix-2",
+      "city1": "San Diego",
+      "city2": "Phoenix",
+      "length": 5,
+      "cost": "5P",
+      "tunnel": false
+    },
+    {
+      "id": "San_Diego-Tucson-1",
+      "city1": "San Diego",
+      "city2": "Tucson",
+      "length": 6,
+      "cost": "6G",
+      "tunnel": false
+    },
+    {
+      "id": "San_Francisco-Fresno-1",
+      "city1": "San Francisco",
+      "city2": "Fresno",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "San_Francisco-Fresno-2",
+      "city1": "San Francisco",
+      "city2": "Fresno",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "San_Francisco-Los_Angeles-1",
+      "city1": "San Francisco",
+      "city2": "Los Angeles",
+      "length": 7,
+      "cost": "3L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Santa_Fe-Albuquerque-1",
+      "city1": "Santa Fe",
+      "city2": "Albuquerque",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Santa_Fe-Albuquerque-2",
+      "city1": "Santa Fe",
+      "city2": "Albuquerque",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Santa_Fe-Roswell-1",
+      "city1": "Santa Fe",
+      "city2": "Roswell",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Boise-1",
+      "city1": "Seattle",
+      "city2": "Boise",
+      "length": 7,
+      "cost": "7X",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Boise-2",
+      "city1": "Seattle",
+      "city2": "Boise",
+      "length": 7,
+      "cost": "7X",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Portland-1",
+      "city1": "Seattle",
+      "city2": "Portland",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Portland-2",
+      "city1": "Seattle",
+      "city2": "Portland",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Portland-3",
+      "city1": "Seattle",
+      "city2": "Portland",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Spokane-1",
+      "city1": "Seattle",
+      "city2": "Spokane",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Spokane-2",
+      "city1": "Seattle",
+      "city2": "Spokane",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Spokane-3",
+      "city1": "Seattle",
+      "city2": "Spokane",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Spokane-Great_Falls-1",
+      "city1": "Spokane",
+      "city2": "Great Falls",
+      "length": 5,
+      "cost": "5R",
+      "tunnel": false
+    },
+    {
+      "id": "Spokane-Missoula-1",
+      "city1": "Spokane",
+      "city2": "Missoula",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Spokane-Missoula-2",
+      "city1": "Spokane",
+      "city2": "Missoula",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "St._George-Flagstaff-1",
+      "city1": "St. George",
+      "city2": "Flagstaff",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "St._George-Grand_Junction-1",
+      "city1": "St. George",
+      "city2": "Grand Junction",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Tucson-Albuquerque-1",
+      "city1": "Tucson",
+      "city2": "Albuquerque",
+      "length": 5,
+      "cost": "5U",
+      "tunnel": false
+    },
+    {
+      "id": "Tucson-Las_Cruces-1",
+      "city1": "Tucson",
+      "city2": "Las Cruces",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Winnemucca-Carson_City-1",
+      "city1": "Winnemucca",
+      "city2": "Carson City",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Winnemucca-Carson_City-2",
+      "city1": "Winnemucca",
+      "city2": "Carson City",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Winnemucca-Salt_Lake_City-1",
+      "city1": "Winnemucca",
+      "city2": "Salt Lake City",
+      "length": 5,
+      "cost": "5W",
+      "tunnel": false
+    },
+    {
+      "id": "Winnemucca-Salt_Lake_City-2",
+      "city1": "Winnemucca",
+      "city2": "Salt Lake City",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Wolf_Point-Billings-1",
+      "city1": "Wolf Point",
+      "city2": "Billings",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Wolf_Point-Gillette-1",
+      "city1": "Wolf Point",
+      "city2": "Gillette",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Bend",
+      "city2": "Los Angeles",
+      "value": 9
+    },
+    {
+      "id": "t002",
+      "city1": "Billings",
+      "city2": "Albuquerque",
+      "value": 12
+    },
+    {
+      "id": "t003",
+      "city1": "Billings",
+      "city2": "Durango",
+      "value": 11
+    },
+    {
+      "id": "t004",
+      "city1": "Boise",
+      "city2": "San Diego",
+      "value": 10
+    },
+    {
+      "id": "t005",
+      "city1": "Boise",
+      "city2": "Wolf Point",
+      "value": 11
+    },
+    {
+      "id": "t006",
+      "city1": "Carson City",
+      "city2": "Albuquerque",
+      "value": 12
+    },
+    {
+      "id": "t007",
+      "city1": "Casper",
+      "city2": "Albuquerque",
+      "value": 8
+    },
+    {
+      "id": "t008",
+      "city1": "Denver",
+      "city2": "Tucson",
+      "value": 10
+    },
+    {
+      "id": "t009",
+      "city1": "Eugene",
+      "city2": "San Francisco",
+      "value": 6
+    },
+    {
+      "id": "t010",
+      "city1": "Fresno",
+      "city2": "Phoenix",
+      "value": 8
+    },
+    {
+      "id": "t011",
+      "city1": "Great Falls",
+      "city2": "Phoenix",
+      "value": 14
+    },
+    {
+      "id": "t012",
+      "city1": "Green River",
+      "city2": "Santa Fe",
+      "value": 9
+    },
+    {
+      "id": "t013",
+      "city1": "Helena",
+      "city2": "Las Cruces",
+      "value": 15
+    },
+    {
+      "id": "t014",
+      "city1": "Helena",
+      "city2": "Salt Lake City",
+      "value": 6
+    },
+    {
+      "id": "t015",
+      "city1": "Idaho Falls",
+      "city2": "Bakersfield",
+      "value": 11
+    },
+    {
+      "id": "t016",
+      "city1": "Idaho Falls",
+      "city2": "Las Vegas",
+      "value": 8
+    },
+    {
+      "id": "t017",
+      "city1": "Las Vegas",
+      "city2": "Denver",
+      "value": 9
+    },
+    {
+      "id": "t018",
+      "city1": "Las Vegas",
+      "city2": "Tucson",
+      "value": 5
+    },
+    {
+      "id": "t019",
+      "city1": "Los Angeles",
+      "city2": "Denver",
+      "value": 12
+    },
+    {
+      "id": "t020",
+      "city1": "Los Angeles",
+      "city2": "Salt Lake City",
+      "value": 9
+    },
+    {
+      "id": "t021",
+      "city1": "Los Angeles",
+      "city2": "Santa Fe",
+      "value": 11
+    },
+    {
+      "id": "t022",
+      "city1": "Missoula",
+      "city2": "Cheyenne",
+      "value": 10
+    },
+    {
+      "id": "t023",
+      "city1": "Phoenix",
+      "city2": "Pueblo",
+      "value": 8
+    },
+    {
+      "id": "t024",
+      "city1": "Portland",
+      "city2": "Sacramento",
+      "value": 6
+    },
+    {
+      "id": "t025",
+      "city1": "Portland",
+      "city2": "Salt Lake City",
+      "value": 10
+    },
+    {
+      "id": "t026",
+      "city1": "Sacramento",
+      "city2": "Las Cruces",
+      "value": 15
+    },
+    {
+      "id": "t027",
+      "city1": "Salt Lake City",
+      "city2": "Cheyenne",
+      "value": 5
+    },
+    {
+      "id": "t028",
+      "city1": "Salt Lake City",
+      "city2": "Phoenix",
+      "value": 7
+    },
+    {
+      "id": "t029",
+      "city1": "San Diego",
+      "city2": "Albuquerque",
+      "value": 10
+    },
+    {
+      "id": "t030",
+      "city1": "San Diego",
+      "city2": "Flagstaff",
+      "value": 6
+    },
+    {
+      "id": "t031",
+      "city1": "San Francisco",
+      "city2": "Boise",
+      "value": 7
+    },
+    {
+      "id": "t032",
+      "city1": "San Francisco",
+      "city2": "Denver",
+      "value": 15
+    },
+    {
+      "id": "t033",
+      "city1": "Seattle",
+      "city2": "Denver",
+      "value": 17
+    },
+    {
+      "id": "t034",
+      "city1": "Seattle",
+      "city2": "Flagstaff",
+      "value": 16
+    },
+    {
+      "id": "t035",
+      "city1": "Seattle",
+      "city2": "Great Falls",
+      "value": 9
+    },
+    {
+      "id": "t036",
+      "city1": "Seattle",
+      "city2": "Los Angeles",
+      "value": 12
+    },
+    {
+      "id": "t037",
+      "city1": "Seattle",
+      "city2": "Roswell",
+      "value": 21
+    },
+    {
+      "id": "t038",
+      "city1": "Spokane",
+      "city2": "Albuquerque",
+      "value": 16
+    },
+    {
+      "id": "t039",
+      "city1": "Spokane",
+      "city2": "Phoenix",
+      "value": 16
+    },
+    {
+      "id": "t040",
+      "city1": "Spokane",
+      "city2": "Redding",
+      "value": 10
+    },
+    {
+      "id": "t041",
+      "city1": "St. George",
+      "city2": "Gillette",
+      "value": 8
+    },
+    {
+      "id": "t042",
+      "city1": "Winnemucca",
+      "city2": "Casper",
+      "value": 8
+    }
+  ]
+}

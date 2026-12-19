@@ -1,0 +1,1341 @@
+{
+  "schema_version": 1,
+  "id": "europe",
+  "meta": {
+    "name": "Europe",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": true
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Amsterdam",
+      "kind": "city"
+    },
+    {
+      "id": "Angora",
+      "kind": "city"
+    },
+    {
+      "id": "Athina",
+      "kind": "city"
+    },
+    {
+      "id": "Barcelona",
+      "kind": "city"
+    },
+    {
+      "id": "Berlin",
+      "kind": "city"
+    },
+    {
+      "id": "Brest",
+      "kind": "city"
+    },
+    {
+      "id": "Brindisi",
+      "kind": "city"
+    },
+    {
+      "id": "Bruxelles",
+      "kind": "city"
+    },
+    {
+      "id": "Bucuresti",
+      "kind": "city"
+    },
+    {
+      "id": "Budapest",
+      "kind": "city"
+    },
+    {
+      "id": "Cadiz",
+      "kind": "city"
+    },
+    {
+      "id": "Constantinople",
+      "kind": "city"
+    },
+    {
+      "id": "Danzig",
+      "kind": "city"
+    },
+    {
+      "id": "Dieppe",
+      "kind": "city"
+    },
+    {
+      "id": "Edinburgh",
+      "kind": "city"
+    },
+    {
+      "id": "Erzurum",
+      "kind": "city"
+    },
+    {
+      "id": "Essen",
+      "kind": "city"
+    },
+    {
+      "id": "Frankfurt",
+      "kind": "city"
+    },
+    {
+      "id": "Kharkov",
+      "kind": "city"
+    },
+    {
+      "id": "Kyiv",
+      "kind": "city"
+    },
+    {
+      "id": "København",
+      "kind": "city"
+    },
+    {
+      "id": "Lisboa",
+      "kind": "city"
+    },
+    {
+      "id": "London",
+      "kind": "city"
+    },
+    {
+      "id": "Madrid",
+      "kind": "city"
+    },
+    {
+      "id": "Marseille",
+      "kind": "city"
+    },
+    {
+      "id": "Moskva",
+      "kind": "city"
+    },
+    {
+      "id": "München",
+      "kind": "city"
+    },
+    {
+      "id": "Palermo",
+      "kind": "city"
+    },
+    {
+      "id": "Pamplona",
+      "kind": "city"
+    },
+    {
+      "id": "Paris",
+      "kind": "city"
+    },
+    {
+      "id": "Petrograd",
+      "kind": "city"
+    },
+    {
+      "id": "Riga",
+      "kind": "city"
+    },
+    {
+      "id": "Roma",
+      "kind": "city"
+    },
+    {
+      "id": "Rostov",
+      "kind": "city"
+    },
+    {
+      "id": "Sarajevo",
+      "kind": "city"
+    },
+    {
+      "id": "Sevastopol",
+      "kind": "city"
+    },
+    {
+      "id": "Smolensk",
+      "kind": "city"
+    },
+    {
+      "id": "Smyrna",
+      "kind": "city"
+    },
+    {
+      "id": "Sochi",
+      "kind": "city"
+    },
+    {
+      "id": "Sofia",
+      "kind": "city"
+    },
+    {
+      "id": "Stockholm",
+      "kind": "city"
+    },
+    {
+      "id": "Venezia",
+      "kind": "city"
+    },
+    {
+      "id": "Warszawa",
+      "kind": "city"
+    },
+    {
+      "id": "Wien",
+      "kind": "city"
+    },
+    {
+      "id": "Wilno",
+      "kind": "city"
+    },
+    {
+      "id": "Zagreb",
+      "kind": "city"
+    },
+    {
+      "id": "Zürich",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Amsterdam-Bruxelles-1",
+      "city1": "Amsterdam",
+      "city2": "Bruxelles",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Amsterdam-Essen-1",
+      "city1": "Amsterdam",
+      "city2": "Essen",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Amsterdam-Frankfurt-1",
+      "city1": "Amsterdam",
+      "city2": "Frankfurt",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Amsterdam-London-1",
+      "city1": "Amsterdam",
+      "city2": "London",
+      "length": 2,
+      "cost": "2L",
+      "tunnel": false
+    },
+    {
+      "id": "Angora-Constantinople-1",
+      "city1": "Angora",
+      "city2": "Constantinople",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": true
+    },
+    {
+      "id": "Angora-Erzurum-1",
+      "city1": "Angora",
+      "city2": "Erzurum",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Angora-Smyrna-1",
+      "city1": "Angora",
+      "city2": "Smyrna",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": true
+    },
+    {
+      "id": "Athina-Brindisi-1",
+      "city1": "Athina",
+      "city2": "Brindisi",
+      "length": 4,
+      "cost": "1L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Athina-Sarajevo-1",
+      "city1": "Athina",
+      "city2": "Sarajevo",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Athina-Smyrna-1",
+      "city1": "Athina",
+      "city2": "Smyrna",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Athina-Sofia-1",
+      "city1": "Athina",
+      "city2": "Sofia",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Barcelona-Madrid-1",
+      "city1": "Barcelona",
+      "city2": "Madrid",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Barcelona-Marseille-1",
+      "city1": "Barcelona",
+      "city2": "Marseille",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Barcelona-Pamplona-1",
+      "city1": "Barcelona",
+      "city2": "Pamplona",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": true
+    },
+    {
+      "id": "Berlin-Danzig-1",
+      "city1": "Berlin",
+      "city2": "Danzig",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Berlin-Essen-1",
+      "city1": "Berlin",
+      "city2": "Essen",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Berlin-Frankfurt-1",
+      "city1": "Berlin",
+      "city2": "Frankfurt",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Berlin-Frankfurt-2",
+      "city1": "Berlin",
+      "city2": "Frankfurt",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Berlin-Warszawa-1",
+      "city1": "Berlin",
+      "city2": "Warszawa",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Berlin-Warszawa-2",
+      "city1": "Berlin",
+      "city2": "Warszawa",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Berlin-Wien-1",
+      "city1": "Berlin",
+      "city2": "Wien",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Brest-Dieppe-1",
+      "city1": "Brest",
+      "city2": "Dieppe",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Brest-Pamplona-1",
+      "city1": "Brest",
+      "city2": "Pamplona",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Brest-Paris-1",
+      "city1": "Brest",
+      "city2": "Paris",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Brindisi-Palermo-1",
+      "city1": "Brindisi",
+      "city2": "Palermo",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Brindisi-Roma-1",
+      "city1": "Brindisi",
+      "city2": "Roma",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Bruxelles-Dieppe-1",
+      "city1": "Bruxelles",
+      "city2": "Dieppe",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Bruxelles-Frankfurt-1",
+      "city1": "Bruxelles",
+      "city2": "Frankfurt",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Bruxelles-Paris-1",
+      "city1": "Bruxelles",
+      "city2": "Paris",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Bruxelles-Paris-2",
+      "city1": "Bruxelles",
+      "city2": "Paris",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bucuresti-Budapest-1",
+      "city1": "Bucuresti",
+      "city2": "Budapest",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": true
+    },
+    {
+      "id": "Bucuresti-Constantinople-1",
+      "city1": "Bucuresti",
+      "city2": "Constantinople",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bucuresti-Kyiv-1",
+      "city1": "Bucuresti",
+      "city2": "Kyiv",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Bucuresti-Sevastopol-1",
+      "city1": "Bucuresti",
+      "city2": "Sevastopol",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Bucuresti-Sofia-1",
+      "city1": "Bucuresti",
+      "city2": "Sofia",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": true
+    },
+    {
+      "id": "Budapest-Kyiv-1",
+      "city1": "Budapest",
+      "city2": "Kyiv",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": true
+    },
+    {
+      "id": "Budapest-Sarajevo-1",
+      "city1": "Budapest",
+      "city2": "Sarajevo",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Budapest-Wien-1",
+      "city1": "Budapest",
+      "city2": "Wien",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Budapest-Wien-2",
+      "city1": "Budapest",
+      "city2": "Wien",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Budapest-Zagreb-1",
+      "city1": "Budapest",
+      "city2": "Zagreb",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Cadiz-Lisboa-1",
+      "city1": "Cadiz",
+      "city2": "Lisboa",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Cadiz-Madrid-1",
+      "city1": "Cadiz",
+      "city2": "Madrid",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Constantinople-Sevastopol-1",
+      "city1": "Constantinople",
+      "city2": "Sevastopol",
+      "length": 4,
+      "cost": "2L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Constantinople-Smyrna-1",
+      "city1": "Constantinople",
+      "city2": "Smyrna",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": true
+    },
+    {
+      "id": "Constantinople-Sofia-1",
+      "city1": "Constantinople",
+      "city2": "Sofia",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Danzig-Riga-1",
+      "city1": "Danzig",
+      "city2": "Riga",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Danzig-Warszawa-1",
+      "city1": "Danzig",
+      "city2": "Warszawa",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Dieppe-London-1",
+      "city1": "Dieppe",
+      "city2": "London",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Dieppe-London-2",
+      "city1": "Dieppe",
+      "city2": "London",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Dieppe-Paris-1",
+      "city1": "Dieppe",
+      "city2": "Paris",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Edinburgh-London-1",
+      "city1": "Edinburgh",
+      "city2": "London",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Edinburgh-London-2",
+      "city1": "Edinburgh",
+      "city2": "London",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Erzurum-Sevastopol-1",
+      "city1": "Erzurum",
+      "city2": "Sevastopol",
+      "length": 4,
+      "cost": "2L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Erzurum-Sochi-1",
+      "city1": "Erzurum",
+      "city2": "Sochi",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": true
+    },
+    {
+      "id": "Essen-Frankfurt-1",
+      "city1": "Essen",
+      "city2": "Frankfurt",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Essen-København-1",
+      "city1": "Essen",
+      "city2": "København",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Essen-København-2",
+      "city1": "Essen",
+      "city2": "København",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Frankfurt-München-1",
+      "city1": "Frankfurt",
+      "city2": "München",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Frankfurt-Paris-1",
+      "city1": "Frankfurt",
+      "city2": "Paris",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Frankfurt-Paris-2",
+      "city1": "Frankfurt",
+      "city2": "Paris",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Kharkov-Kyiv-1",
+      "city1": "Kharkov",
+      "city2": "Kyiv",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Kharkov-Moskva-1",
+      "city1": "Kharkov",
+      "city2": "Moskva",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Kharkov-Rostov-1",
+      "city1": "Kharkov",
+      "city2": "Rostov",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Kyiv-Smolensk-1",
+      "city1": "Kyiv",
+      "city2": "Smolensk",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Kyiv-Warszawa-1",
+      "city1": "Kyiv",
+      "city2": "Warszawa",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Kyiv-Wilno-1",
+      "city1": "Kyiv",
+      "city2": "Wilno",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "København-Stockholm-1",
+      "city1": "København",
+      "city2": "Stockholm",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "København-Stockholm-2",
+      "city1": "København",
+      "city2": "Stockholm",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Lisboa-Madrid-1",
+      "city1": "Lisboa",
+      "city2": "Madrid",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Madrid-Pamplona-1",
+      "city1": "Madrid",
+      "city2": "Pamplona",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": true
+    },
+    {
+      "id": "Madrid-Pamplona-2",
+      "city1": "Madrid",
+      "city2": "Pamplona",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": true
+    },
+    {
+      "id": "Marseille-Pamplona-1",
+      "city1": "Marseille",
+      "city2": "Pamplona",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "Marseille-Paris-1",
+      "city1": "Marseille",
+      "city2": "Paris",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Marseille-Roma-1",
+      "city1": "Marseille",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": true
+    },
+    {
+      "id": "Marseille-Zürich-1",
+      "city1": "Marseille",
+      "city2": "Zürich",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": true
+    },
+    {
+      "id": "Moskva-Petrograd-1",
+      "city1": "Moskva",
+      "city2": "Petrograd",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Moskva-Smolensk-1",
+      "city1": "Moskva",
+      "city2": "Smolensk",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "München-Venezia-1",
+      "city1": "München",
+      "city2": "Venezia",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": true
+    },
+    {
+      "id": "München-Wien-1",
+      "city1": "München",
+      "city2": "Wien",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "München-Zürich-1",
+      "city1": "München",
+      "city2": "Zürich",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": true
+    },
+    {
+      "id": "Palermo-Roma-1",
+      "city1": "Palermo",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "1L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Palermo-Smyrna-1",
+      "city1": "Palermo",
+      "city2": "Smyrna",
+      "length": 6,
+      "cost": "2L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Pamplona-Paris-1",
+      "city1": "Pamplona",
+      "city2": "Paris",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Pamplona-Paris-2",
+      "city1": "Pamplona",
+      "city2": "Paris",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Paris-Zürich-1",
+      "city1": "Paris",
+      "city2": "Zürich",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": true
+    },
+    {
+      "id": "Petrograd-Riga-1",
+      "city1": "Petrograd",
+      "city2": "Riga",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Petrograd-Stockholm-1",
+      "city1": "Petrograd",
+      "city2": "Stockholm",
+      "length": 8,
+      "cost": "8X",
+      "tunnel": true
+    },
+    {
+      "id": "Petrograd-Wilno-1",
+      "city1": "Petrograd",
+      "city2": "Wilno",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Riga-Wilno-1",
+      "city1": "Riga",
+      "city2": "Wilno",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Roma-Venezia-1",
+      "city1": "Roma",
+      "city2": "Venezia",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Rostov-Sevastopol-1",
+      "city1": "Rostov",
+      "city2": "Sevastopol",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Rostov-Sochi-1",
+      "city1": "Rostov",
+      "city2": "Sochi",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Sarajevo-Sofia-1",
+      "city1": "Sarajevo",
+      "city2": "Sofia",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": true
+    },
+    {
+      "id": "Sarajevo-Zagreb-1",
+      "city1": "Sarajevo",
+      "city2": "Zagreb",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Sevastopol-Sochi-1",
+      "city1": "Sevastopol",
+      "city2": "Sochi",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Smolensk-Wilno-1",
+      "city1": "Smolensk",
+      "city2": "Wilno",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Venezia-Zagreb-1",
+      "city1": "Venezia",
+      "city2": "Zagreb",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Venezia-Zürich-1",
+      "city1": "Venezia",
+      "city2": "Zürich",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": true
+    },
+    {
+      "id": "Warszawa-Wien-1",
+      "city1": "Warszawa",
+      "city2": "Wien",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Warszawa-Wilno-1",
+      "city1": "Warszawa",
+      "city2": "Wilno",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Wien-Zagreb-1",
+      "city1": "Wien",
+      "city2": "Zagreb",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Brest",
+      "city2": "Petrograd",
+      "value": 20
+    },
+    {
+      "id": "t002",
+      "city1": "Lisboa",
+      "city2": "Danzig",
+      "value": 20
+    },
+    {
+      "id": "t003",
+      "city1": "Palermo",
+      "city2": "Moskva",
+      "value": 20
+    },
+    {
+      "id": "t004",
+      "city1": "København",
+      "city2": "Erzurum",
+      "value": 21
+    },
+    {
+      "id": "t005",
+      "city1": "Edinburgh",
+      "city2": "Athina",
+      "value": 21
+    },
+    {
+      "id": "t006",
+      "city1": "Cadiz",
+      "city2": "Stockholm",
+      "value": 21
+    },
+    {
+      "id": "t007",
+      "city1": "Athina",
+      "city2": "Wilno",
+      "value": 11
+    },
+    {
+      "id": "t008",
+      "city1": "Frankfurt",
+      "city2": "Smolensk",
+      "value": 13
+    },
+    {
+      "id": "t009",
+      "city1": "Berlin",
+      "city2": "Moskva",
+      "value": 12
+    },
+    {
+      "id": "t010",
+      "city1": "Amsterdam",
+      "city2": "Wilno",
+      "value": 12
+    },
+    {
+      "id": "t011",
+      "city1": "Stockholm",
+      "city2": "Wien",
+      "value": 11
+    },
+    {
+      "id": "t012",
+      "city1": "Kyiv",
+      "city2": "Petrograd",
+      "value": 6
+    },
+    {
+      "id": "t013",
+      "city1": "Zagreb",
+      "city2": "Brindisi",
+      "value": 6
+    },
+    {
+      "id": "t014",
+      "city1": "Warszawa",
+      "city2": "Smolensk",
+      "value": 6
+    },
+    {
+      "id": "t015",
+      "city1": "Zürich",
+      "city2": "Brindisi",
+      "value": 6
+    },
+    {
+      "id": "t016",
+      "city1": "Zürich",
+      "city2": "Budapest",
+      "value": 6
+    },
+    {
+      "id": "t017",
+      "city1": "Paris",
+      "city2": "Edinburgh",
+      "value": 7
+    },
+    {
+      "id": "t018",
+      "city1": "Brest",
+      "city2": "Marseille",
+      "value": 7
+    },
+    {
+      "id": "t019",
+      "city1": "London",
+      "city2": "Berlin",
+      "value": 7
+    },
+    {
+      "id": "t020",
+      "city1": "Amsterdam",
+      "city2": "Pamplona",
+      "value": 7
+    },
+    {
+      "id": "t021",
+      "city1": "Paris",
+      "city2": "Zagreb",
+      "value": 7
+    },
+    {
+      "id": "t022",
+      "city1": "Barcelona",
+      "city2": "München",
+      "value": 8
+    },
+    {
+      "id": "t023",
+      "city1": "Marseille",
+      "city2": "Essen",
+      "value": 8
+    },
+    {
+      "id": "t024",
+      "city1": "Roma",
+      "city2": "Smyrna",
+      "value": 8
+    },
+    {
+      "id": "t025",
+      "city1": "Paris",
+      "city2": "Wien",
+      "value": 8
+    },
+    {
+      "id": "t026",
+      "city1": "Brest",
+      "city2": "Venezia",
+      "value": 8
+    },
+    {
+      "id": "t027",
+      "city1": "Barcelona",
+      "city2": "Bruxelles",
+      "value": 8
+    },
+    {
+      "id": "t028",
+      "city1": "Smolensk",
+      "city2": "Rostov",
+      "value": 8
+    },
+    {
+      "id": "t029",
+      "city1": "Madrid",
+      "city2": "Zürich",
+      "value": 8
+    },
+    {
+      "id": "t030",
+      "city1": "Palermo",
+      "city2": "Constantinople",
+      "value": 8
+    },
+    {
+      "id": "t031",
+      "city1": "Berlin",
+      "city2": "Bucuresti",
+      "value": 8
+    },
+    {
+      "id": "t032",
+      "city1": "Madrid",
+      "city2": "Dieppe",
+      "value": 8
+    },
+    {
+      "id": "t033",
+      "city1": "Sarajevo",
+      "city2": "Sevastopol",
+      "value": 8
+    },
+    {
+      "id": "t034",
+      "city1": "Kyiv",
+      "city2": "Sochi",
+      "value": 8
+    },
+    {
+      "id": "t035",
+      "city1": "Bruxelles",
+      "city2": "Danzig",
+      "value": 9
+    },
+    {
+      "id": "t036",
+      "city1": "Berlin",
+      "city2": "Roma",
+      "value": 9
+    },
+    {
+      "id": "t037",
+      "city1": "Riga",
+      "city2": "Bucuresti",
+      "value": 10
+    },
+    {
+      "id": "t038",
+      "city1": "Venezia",
+      "city2": "Constantinople",
+      "value": 10
+    },
+    {
+      "id": "t039",
+      "city1": "Angora",
+      "city2": "Kharkov",
+      "value": 10
+    },
+    {
+      "id": "t040",
+      "city1": "London",
+      "city2": "Wien",
+      "value": 10
+    },
+    {
+      "id": "t041",
+      "city1": "Essen",
+      "city2": "Kyiv",
+      "value": 10
+    },
+    {
+      "id": "t042",
+      "city1": "Frankfurt",
+      "city2": "København",
+      "value": 5
+    },
+    {
+      "id": "t043",
+      "city1": "Rostov",
+      "city2": "Erzurum",
+      "value": 5
+    },
+    {
+      "id": "t044",
+      "city1": "Athina",
+      "city2": "Angora",
+      "value": 5
+    },
+    {
+      "id": "t045",
+      "city1": "Budapest",
+      "city2": "Sofia",
+      "value": 5
+    },
+    {
+      "id": "t046",
+      "city1": "Sofia",
+      "city2": "Smyrna",
+      "value": 5
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+city1,city2,value
+Omaha,New Orleans,8
+Montreal,New Orleans,13
+Sault St. Marie,Oklahoma City,8
+Calgary,Salt Lake City,7
+Calgary,Phoenix,13
+Portland,Phoenix,11
+Toronto,Miami,10
+Denver,Pittsburgh,11
+Boston,Washington,4
+Montreal,Atlanta,9
+Montreal,Raleigh,7
+Denver,Saint Louis,6
+Denver,El Paso,4
+Winnipeg,Santa Fe,10
+Pittsburgh,New Orleans,8
+Winnipeg,Little Rock,11
+Vancouver,Portland,2
+Toronto,Charleston,6
+Vancouver,Duluth,13
+Vancouver,Santa Fe,13
+Duluth,El Paso,10
+Washington,Atlanta,4
+Salt Lake City,Kansas City,7
+Sault St. Marie,Nashville,8
+Kansas City,Boston,11
+Winnipeg,Omaha,6
+Calgary,Nashville,14
+Vancouver,Denver,11
+San Francisco,Atlanta,17
+Portland,Nashville,17
+San Francisco,Washington,21
+San Francisco,Sault St. Marie,17
+Phoenix,Boston,19
+Portland,Pittsburgh,19
+Vancouver,Montreal,20
+Seattle,Oklahoma City,14
+Los Angeles,Atlanta,15
+Portland,Houston,16
+Chicago,New York,5
+Boston,Miami,12
+Nashville,New York,6
+New York,Atlanta,6
+Chicago,Atlanta,5
+Kansas City,Houston,5
+Chicago,Santa Fe,9
+Houston,Washington,10
+Seattle,Los Angeles,9
+Montreal,Dallas,13
+Winnipeg,Houston,12
+Duluth,Houston,8
+Sault St. Marie,Miami,12
+Chicago,New Orleans,7
+Seattle,Las Vegas,10
+Los Angeles,Calgary,12
+Los Angeles,Oklahoma City,9
+Salt Lake City,Chicago,11
+Saint Louis,Miami,8
+Helena,Los Angeles,8
+Montreal,Chicago,7
+Dallas,New York,11
+Chicago,Boston,7
+New York,Miami,10
+Duluth,Dallas,7
+Los Angeles,Miami,19
+Las Vegas,New York,19
+Los Angeles,New York,20
+Los Angeles,Chicago,16
+Seattle,New York,20
+Las Vegas,Miami,21

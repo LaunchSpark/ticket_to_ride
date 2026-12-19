@@ -1,0 +1,1193 @@
+{
+  "schema_version": 1,
+  "id": "classic",
+  "meta": {
+    "name": "Classic",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": true
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Atlanta",
+      "kind": "city"
+    },
+    {
+      "id": "Boston",
+      "kind": "city"
+    },
+    {
+      "id": "Calgary",
+      "kind": "city"
+    },
+    {
+      "id": "Charleston",
+      "kind": "city"
+    },
+    {
+      "id": "Chicago",
+      "kind": "city"
+    },
+    {
+      "id": "Dallas",
+      "kind": "city"
+    },
+    {
+      "id": "Denver",
+      "kind": "city"
+    },
+    {
+      "id": "Duluth",
+      "kind": "city"
+    },
+    {
+      "id": "El Paso",
+      "kind": "city"
+    },
+    {
+      "id": "Helena",
+      "kind": "city"
+    },
+    {
+      "id": "Houston",
+      "kind": "city"
+    },
+    {
+      "id": "Kansas City",
+      "kind": "city"
+    },
+    {
+      "id": "Las Vegas",
+      "kind": "city"
+    },
+    {
+      "id": "Little Rock",
+      "kind": "city"
+    },
+    {
+      "id": "Los Angeles",
+      "kind": "city"
+    },
+    {
+      "id": "Miami",
+      "kind": "city"
+    },
+    {
+      "id": "Montreal",
+      "kind": "city"
+    },
+    {
+      "id": "Nashville",
+      "kind": "city"
+    },
+    {
+      "id": "New Orleans",
+      "kind": "city"
+    },
+    {
+      "id": "New York",
+      "kind": "city"
+    },
+    {
+      "id": "Oklahoma City",
+      "kind": "city"
+    },
+    {
+      "id": "Omaha",
+      "kind": "city"
+    },
+    {
+      "id": "Phoenix",
+      "kind": "city"
+    },
+    {
+      "id": "Pittsburgh",
+      "kind": "city"
+    },
+    {
+      "id": "Portland",
+      "kind": "city"
+    },
+    {
+      "id": "Raleigh",
+      "kind": "city"
+    },
+    {
+      "id": "Saint Louis",
+      "kind": "city"
+    },
+    {
+      "id": "Salt Lake City",
+      "kind": "city"
+    },
+    {
+      "id": "San Francisco",
+      "kind": "city"
+    },
+    {
+      "id": "Santa Fe",
+      "kind": "city"
+    },
+    {
+      "id": "Sault St. Marie",
+      "kind": "city"
+    },
+    {
+      "id": "Seattle",
+      "kind": "city"
+    },
+    {
+      "id": "Toronto",
+      "kind": "city"
+    },
+    {
+      "id": "Vancouver",
+      "kind": "city"
+    },
+    {
+      "id": "Washington",
+      "kind": "city"
+    },
+    {
+      "id": "Winnipeg",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Vancouver-Calgary-1",
+      "city1": "Vancouver",
+      "city2": "Calgary",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Vancouver-Seattle-1",
+      "city1": "Vancouver",
+      "city2": "Seattle",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Vancouver-Seattle-2",
+      "city1": "Vancouver",
+      "city2": "Seattle",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Calgary-1",
+      "city1": "Seattle",
+      "city2": "Calgary",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Helena-1",
+      "city1": "Seattle",
+      "city2": "Helena",
+      "length": 6,
+      "cost": "6Y",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Portland-1",
+      "city1": "Seattle",
+      "city2": "Portland",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Seattle-Portland-2",
+      "city1": "Seattle",
+      "city2": "Portland",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-Salt_Lake_City-1",
+      "city1": "Portland",
+      "city2": "Salt Lake City",
+      "length": 6,
+      "cost": "6U",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-San_Francisco-1",
+      "city1": "Portland",
+      "city2": "San Francisco",
+      "length": 5,
+      "cost": "5G",
+      "tunnel": false
+    },
+    {
+      "id": "Portland-San_Francisco-2",
+      "city1": "Portland",
+      "city2": "San Francisco",
+      "length": 5,
+      "cost": "5P",
+      "tunnel": false
+    },
+    {
+      "id": "San_Francisco-Salt_Lake_City-1",
+      "city1": "San Francisco",
+      "city2": "Salt Lake City",
+      "length": 5,
+      "cost": "5O",
+      "tunnel": false
+    },
+    {
+      "id": "San_Francisco-Salt_Lake_City-2",
+      "city1": "San Francisco",
+      "city2": "Salt Lake City",
+      "length": 5,
+      "cost": "5W",
+      "tunnel": false
+    },
+    {
+      "id": "San_Francisco-Los_Angeles-1",
+      "city1": "San Francisco",
+      "city2": "Los Angeles",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "San_Francisco-Los_Angeles-2",
+      "city1": "San Francisco",
+      "city2": "Los Angeles",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-Las_Vegas-1",
+      "city1": "Los Angeles",
+      "city2": "Las Vegas",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-Phoenix-1",
+      "city1": "Los Angeles",
+      "city2": "Phoenix",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Los_Angeles-El_Paso-1",
+      "city1": "Los Angeles",
+      "city2": "El Paso",
+      "length": 6,
+      "cost": "6B",
+      "tunnel": false
+    },
+    {
+      "id": "Calgary-Winnipeg-1",
+      "city1": "Calgary",
+      "city2": "Winnipeg",
+      "length": 6,
+      "cost": "6W",
+      "tunnel": false
+    },
+    {
+      "id": "Calgary-Helena-1",
+      "city1": "Calgary",
+      "city2": "Helena",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Winnipeg-1",
+      "city1": "Helena",
+      "city2": "Winnipeg",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Salt_Lake_City-1",
+      "city1": "Helena",
+      "city2": "Salt Lake City",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Denver-1",
+      "city1": "Helena",
+      "city2": "Denver",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Duluth-1",
+      "city1": "Helena",
+      "city2": "Duluth",
+      "length": 6,
+      "cost": "6O",
+      "tunnel": false
+    },
+    {
+      "id": "Helena-Omaha-1",
+      "city1": "Helena",
+      "city2": "Omaha",
+      "length": 5,
+      "cost": "5R",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-Denver-1",
+      "city1": "Salt Lake City",
+      "city2": "Denver",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Salt_Lake_City-Denver-2",
+      "city1": "Salt Lake City",
+      "city2": "Denver",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Las_Vegas-Salt_Lake_City-1",
+      "city1": "Las Vegas",
+      "city2": "Salt Lake City",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Phoenix-Denver-1",
+      "city1": "Phoenix",
+      "city2": "Denver",
+      "length": 5,
+      "cost": "5W",
+      "tunnel": false
+    },
+    {
+      "id": "Phoenix-Santa_Fe-1",
+      "city1": "Phoenix",
+      "city2": "Santa Fe",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Phoenix-El_Paso-1",
+      "city1": "Phoenix",
+      "city2": "El Paso",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Winnipeg-Sault_St._Marie-1",
+      "city1": "Winnipeg",
+      "city2": "Sault St. Marie",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Winnipeg-Duluth-1",
+      "city1": "Winnipeg",
+      "city2": "Duluth",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Sault_St._Marie-1",
+      "city1": "Duluth",
+      "city2": "Sault St. Marie",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Toronto-1",
+      "city1": "Duluth",
+      "city2": "Toronto",
+      "length": 6,
+      "cost": "6P",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Chicago-1",
+      "city1": "Duluth",
+      "city2": "Chicago",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Omaha-1",
+      "city1": "Duluth",
+      "city2": "Omaha",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Omaha-2",
+      "city1": "Duluth",
+      "city2": "Omaha",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Omaha-Chicago-1",
+      "city1": "Omaha",
+      "city2": "Chicago",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Omaha-Kansas_City-1",
+      "city1": "Omaha",
+      "city2": "Kansas City",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Omaha-Kansas_City-2",
+      "city1": "Omaha",
+      "city2": "Kansas City",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Kansas_City-Saint_Louis-1",
+      "city1": "Kansas City",
+      "city2": "Saint Louis",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Kansas_City-Saint_Louis-2",
+      "city1": "Kansas City",
+      "city2": "Saint Louis",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Kansas_City-Oklahoma_City-1",
+      "city1": "Kansas City",
+      "city2": "Oklahoma City",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Kansas_City-Oklahoma_City-2",
+      "city1": "Kansas City",
+      "city2": "Oklahoma City",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Oklahoma_City-Little_Rock-1",
+      "city1": "Oklahoma City",
+      "city2": "Little Rock",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Oklahoma_City-Dallas-1",
+      "city1": "Oklahoma City",
+      "city2": "Dallas",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Oklahoma_City-Dallas-2",
+      "city1": "Oklahoma City",
+      "city2": "Dallas",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Dallas-Little_Rock-1",
+      "city1": "Dallas",
+      "city2": "Little Rock",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Dallas-Houston-1",
+      "city1": "Dallas",
+      "city2": "Houston",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Dallas-Houston-2",
+      "city1": "Dallas",
+      "city2": "Houston",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Houston-New_Orleans-1",
+      "city1": "Houston",
+      "city2": "New Orleans",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "El_Paso-Houston-1",
+      "city1": "El Paso",
+      "city2": "Houston",
+      "length": 6,
+      "cost": "6G",
+      "tunnel": false
+    },
+    {
+      "id": "El_Paso-Dallas-1",
+      "city1": "El Paso",
+      "city2": "Dallas",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "El_Paso-Oklahoma_City-1",
+      "city1": "El Paso",
+      "city2": "Oklahoma City",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "El_Paso-Santa_Fe-1",
+      "city1": "El Paso",
+      "city2": "Santa Fe",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Santa_Fe-Oklahoma_City-1",
+      "city1": "Santa Fe",
+      "city2": "Oklahoma City",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Oklahoma_City-Denver-1",
+      "city1": "Oklahoma City",
+      "city2": "Denver",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "Santa_Fe-Denver-1",
+      "city1": "Santa Fe",
+      "city2": "Denver",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Denver-Kansas_City-1",
+      "city1": "Denver",
+      "city2": "Kansas City",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Denver-Kansas_City-2",
+      "city1": "Denver",
+      "city2": "Kansas City",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Denver-Omaha-1",
+      "city1": "Denver",
+      "city2": "Omaha",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "New_Orleans-Miami-1",
+      "city1": "New Orleans",
+      "city2": "Miami",
+      "length": 6,
+      "cost": "6R",
+      "tunnel": false
+    },
+    {
+      "id": "New_Orleans-Atlanta-1",
+      "city1": "New Orleans",
+      "city2": "Atlanta",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "New_Orleans-Atlanta-2",
+      "city1": "New Orleans",
+      "city2": "Atlanta",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "New_Orleans-Little_Rock-1",
+      "city1": "New Orleans",
+      "city2": "Little Rock",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Little_Rock-Nashville-1",
+      "city1": "Little Rock",
+      "city2": "Nashville",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Little_Rock-Saint_Louis-1",
+      "city1": "Little Rock",
+      "city2": "Saint Louis",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Saint_Louis-Nashville-1",
+      "city1": "Saint Louis",
+      "city2": "Nashville",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Saint_Louis-Pittsburgh-1",
+      "city1": "Saint Louis",
+      "city2": "Pittsburgh",
+      "length": 5,
+      "cost": "5G",
+      "tunnel": false
+    },
+    {
+      "id": "Saint_Louis-Chicago-1",
+      "city1": "Saint Louis",
+      "city2": "Chicago",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Saint_Louis-Chicago-2",
+      "city1": "Saint Louis",
+      "city2": "Chicago",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Chicago-Pittsburgh-1",
+      "city1": "Chicago",
+      "city2": "Pittsburgh",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Chicago-Pittsburgh-2",
+      "city1": "Chicago",
+      "city2": "Pittsburgh",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Chicago-Toronto-1",
+      "city1": "Chicago",
+      "city2": "Toronto",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Sault_St._Marie-Montreal-1",
+      "city1": "Sault St. Marie",
+      "city2": "Montreal",
+      "length": 5,
+      "cost": "5B",
+      "tunnel": false
+    },
+    {
+      "id": "Toronto-Montreal-1",
+      "city1": "Toronto",
+      "city2": "Montreal",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Sault_St._Marie-Toronto-1",
+      "city1": "Sault St. Marie",
+      "city2": "Toronto",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Toronto-Pittsburgh-1",
+      "city1": "Toronto",
+      "city2": "Pittsburgh",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Pittsburgh-New_York-1",
+      "city1": "Pittsburgh",
+      "city2": "New York",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Pittsburgh-New_York-2",
+      "city1": "Pittsburgh",
+      "city2": "New York",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Pittsburgh-Washington-1",
+      "city1": "Pittsburgh",
+      "city2": "Washington",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Pittsburgh-Raleigh-1",
+      "city1": "Pittsburgh",
+      "city2": "Raleigh",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Nashville-Raleigh-1",
+      "city1": "Nashville",
+      "city2": "Raleigh",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Nashville-Atlanta-1",
+      "city1": "Nashville",
+      "city2": "Atlanta",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Nashville-Pittsburgh-1",
+      "city1": "Nashville",
+      "city2": "Pittsburgh",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Atlanta-Miami-1",
+      "city1": "Atlanta",
+      "city2": "Miami",
+      "length": 5,
+      "cost": "5U",
+      "tunnel": false
+    },
+    {
+      "id": "Atlanta-Charleston-1",
+      "city1": "Atlanta",
+      "city2": "Charleston",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Atlanta-Raleigh-1",
+      "city1": "Atlanta",
+      "city2": "Raleigh",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Atlanta-Raleigh-2",
+      "city1": "Atlanta",
+      "city2": "Raleigh",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Charleston-Miami-1",
+      "city1": "Charleston",
+      "city2": "Miami",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Raleigh-Charleston-1",
+      "city1": "Raleigh",
+      "city2": "Charleston",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Raleigh-Washington-1",
+      "city1": "Raleigh",
+      "city2": "Washington",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Raleigh-Washington-2",
+      "city1": "Raleigh",
+      "city2": "Washington",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Washington-New_York-1",
+      "city1": "Washington",
+      "city2": "New York",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Washington-New_York-2",
+      "city1": "Washington",
+      "city2": "New York",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "New_York-Boston-1",
+      "city1": "New York",
+      "city2": "Boston",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "New_York-Boston-2",
+      "city1": "New York",
+      "city2": "Boston",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "New_York-Montreal-1",
+      "city1": "New York",
+      "city2": "Montreal",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Boston-Montreal-1",
+      "city1": "Boston",
+      "city2": "Montreal",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Boston-Montreal-2",
+      "city1": "Boston",
+      "city2": "Montreal",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Boston",
+      "city2": "Miami",
+      "value": 12
+    },
+    {
+      "id": "t002",
+      "city1": "Calgary",
+      "city2": "Phoenix",
+      "value": 13
+    },
+    {
+      "id": "t003",
+      "city1": "Calgary",
+      "city2": "Salt Lake City",
+      "value": 7
+    },
+    {
+      "id": "t004",
+      "city1": "Chicago",
+      "city2": "New Orleans",
+      "value": 7
+    },
+    {
+      "id": "t005",
+      "city1": "Chicago",
+      "city2": "Santa Fe",
+      "value": 9
+    },
+    {
+      "id": "t006",
+      "city1": "Dallas",
+      "city2": "New York",
+      "value": 11
+    },
+    {
+      "id": "t007",
+      "city1": "Denver",
+      "city2": "El Paso",
+      "value": 4
+    },
+    {
+      "id": "t008",
+      "city1": "Denver",
+      "city2": "Pittsburgh",
+      "value": 11
+    },
+    {
+      "id": "t009",
+      "city1": "Duluth",
+      "city2": "El Paso",
+      "value": 10
+    },
+    {
+      "id": "t010",
+      "city1": "Duluth",
+      "city2": "Houston",
+      "value": 8
+    },
+    {
+      "id": "t011",
+      "city1": "Helena",
+      "city2": "Los Angeles",
+      "value": 8
+    },
+    {
+      "id": "t012",
+      "city1": "Kansas City",
+      "city2": "Houston",
+      "value": 5
+    },
+    {
+      "id": "t013",
+      "city1": "Los Angeles",
+      "city2": "Chicago",
+      "value": 16
+    },
+    {
+      "id": "t014",
+      "city1": "Los Angeles",
+      "city2": "Miami",
+      "value": 20
+    },
+    {
+      "id": "t015",
+      "city1": "Los Angeles",
+      "city2": "New York",
+      "value": 21
+    },
+    {
+      "id": "t016",
+      "city1": "Montreal",
+      "city2": "Atlanta",
+      "value": 9
+    },
+    {
+      "id": "t017",
+      "city1": "Montreal",
+      "city2": "New Orleans",
+      "value": 13
+    },
+    {
+      "id": "t018",
+      "city1": "New York",
+      "city2": "Atlanta",
+      "value": 6
+    },
+    {
+      "id": "t019",
+      "city1": "Portland",
+      "city2": "Nashville",
+      "value": 17
+    },
+    {
+      "id": "t020",
+      "city1": "Portland",
+      "city2": "Phoenix",
+      "value": 11
+    },
+    {
+      "id": "t021",
+      "city1": "San Francisco",
+      "city2": "Atlanta",
+      "value": 17
+    },
+    {
+      "id": "t022",
+      "city1": "Sault St. Marie",
+      "city2": "Nashville",
+      "value": 8
+    },
+    {
+      "id": "t023",
+      "city1": "Sault St. Marie",
+      "city2": "Oklahoma City",
+      "value": 9
+    },
+    {
+      "id": "t024",
+      "city1": "Seattle",
+      "city2": "Los Angeles",
+      "value": 9
+    },
+    {
+      "id": "t025",
+      "city1": "Seattle",
+      "city2": "New York",
+      "value": 22
+    },
+    {
+      "id": "t026",
+      "city1": "Toronto",
+      "city2": "Miami",
+      "value": 10
+    },
+    {
+      "id": "t027",
+      "city1": "Vancouver",
+      "city2": "Montreal",
+      "value": 20
+    },
+    {
+      "id": "t028",
+      "city1": "Vancouver",
+      "city2": "Santa Fe",
+      "value": 13
+    },
+    {
+      "id": "t029",
+      "city1": "Winnipeg",
+      "city2": "Houston",
+      "value": 12
+    },
+    {
+      "id": "t030",
+      "city1": "Winnipeg",
+      "city2": "Little Rock",
+      "value": 11
+    }
+  ]
+}

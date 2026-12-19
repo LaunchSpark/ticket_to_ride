@@ -1,0 +1,1150 @@
+{
+  "schema_version": 1,
+  "id": "nordic_countries",
+  "meta": {
+    "name": "Nordic Countries",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21,
+      "9": 27
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Bergen",
+      "kind": "city"
+    },
+    {
+      "id": "Boden",
+      "kind": "city"
+    },
+    {
+      "id": "Göteborg",
+      "kind": "city"
+    },
+    {
+      "id": "Helsinki",
+      "kind": "city"
+    },
+    {
+      "id": "Honningsvåg",
+      "kind": "city"
+    },
+    {
+      "id": "Imatra",
+      "kind": "city"
+    },
+    {
+      "id": "Kajaani",
+      "kind": "city"
+    },
+    {
+      "id": "Karlskrona",
+      "kind": "city"
+    },
+    {
+      "id": "Kirkenes",
+      "kind": "city"
+    },
+    {
+      "id": "Kiruna",
+      "kind": "city"
+    },
+    {
+      "id": "Kristiansand",
+      "kind": "city"
+    },
+    {
+      "id": "Kuopio",
+      "kind": "city"
+    },
+    {
+      "id": "København",
+      "kind": "city"
+    },
+    {
+      "id": "Lahti",
+      "kind": "city"
+    },
+    {
+      "id": "Lieksa",
+      "kind": "city"
+    },
+    {
+      "id": "Lillehammer",
+      "kind": "city"
+    },
+    {
+      "id": "Mo i Rana",
+      "kind": "city"
+    },
+    {
+      "id": "Murmansk",
+      "kind": "city"
+    },
+    {
+      "id": "Narvik",
+      "kind": "city"
+    },
+    {
+      "id": "Norrköping",
+      "kind": "city"
+    },
+    {
+      "id": "Oslo",
+      "kind": "city"
+    },
+    {
+      "id": "Oulu",
+      "kind": "city"
+    },
+    {
+      "id": "Rovaniemi",
+      "kind": "city"
+    },
+    {
+      "id": "Stavanger",
+      "kind": "city"
+    },
+    {
+      "id": "Stockholm",
+      "kind": "city"
+    },
+    {
+      "id": "Sundsvall",
+      "kind": "city"
+    },
+    {
+      "id": "Tallinn",
+      "kind": "city"
+    },
+    {
+      "id": "Tampere",
+      "kind": "city"
+    },
+    {
+      "id": "Tornio",
+      "kind": "city"
+    },
+    {
+      "id": "Tromsø",
+      "kind": "city"
+    },
+    {
+      "id": "Trondheim",
+      "kind": "city"
+    },
+    {
+      "id": "Turku",
+      "kind": "city"
+    },
+    {
+      "id": "Umeå",
+      "kind": "city"
+    },
+    {
+      "id": "Vaasa",
+      "kind": "city"
+    },
+    {
+      "id": "Ålborg",
+      "kind": "city"
+    },
+    {
+      "id": "Åndalsnes",
+      "kind": "city"
+    },
+    {
+      "id": "Århus",
+      "kind": "city"
+    },
+    {
+      "id": "Örebro",
+      "kind": "city"
+    },
+    {
+      "id": "Östersund",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Bergen-Oslo-1",
+      "city1": "Bergen",
+      "city2": "Oslo",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": true
+    },
+    {
+      "id": "Bergen-Oslo-2",
+      "city1": "Bergen",
+      "city2": "Oslo",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": true
+    },
+    {
+      "id": "Bergen-Stavanger-1",
+      "city1": "Bergen",
+      "city2": "Stavanger",
+      "length": 2,
+      "cost": "1L+1P",
+      "tunnel": false
+    },
+    {
+      "id": "Boden-Umeå-1",
+      "city1": "Boden",
+      "city2": "Umeå",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Boden-Umeå-2",
+      "city1": "Boden",
+      "city2": "Umeå",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Göteborg-København-1",
+      "city1": "Göteborg",
+      "city2": "København",
+      "length": 2,
+      "cost": "1L+1B",
+      "tunnel": false
+    },
+    {
+      "id": "Göteborg-Norrköping-1",
+      "city1": "Göteborg",
+      "city2": "Norrköping",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Göteborg-Ålborg-1",
+      "city1": "Göteborg",
+      "city2": "Ålborg",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Helsinki-Tallinn-1",
+      "city1": "Helsinki",
+      "city2": "Tallinn",
+      "length": 2,
+      "cost": "1L+1P",
+      "tunnel": false
+    },
+    {
+      "id": "Honningsvåg-Kirkenes-1",
+      "city1": "Honningsvåg",
+      "city2": "Kirkenes",
+      "length": 2,
+      "cost": "1L+1G",
+      "tunnel": false
+    },
+    {
+      "id": "Honningsvåg-Tromsø-1",
+      "city1": "Honningsvåg",
+      "city2": "Tromsø",
+      "length": 4,
+      "cost": "2L+2P",
+      "tunnel": false
+    },
+    {
+      "id": "Imatra-Helsinki-1",
+      "city1": "Imatra",
+      "city2": "Helsinki",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Kajaani-Kuopio-1",
+      "city1": "Kajaani",
+      "city2": "Kuopio",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Kajaani-Lieksa-1",
+      "city1": "Kajaani",
+      "city2": "Lieksa",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Kirkenes-Murmansk-1",
+      "city1": "Kirkenes",
+      "city2": "Murmansk",
+      "length": 3,
+      "cost": "1L+2W",
+      "tunnel": false
+    },
+    {
+      "id": "Kirkenes-Rovaniemi-1",
+      "city1": "Kirkenes",
+      "city2": "Rovaniemi",
+      "length": 5,
+      "cost": "5U",
+      "tunnel": false
+    },
+    {
+      "id": "Kiruna-Boden-1",
+      "city1": "Kiruna",
+      "city2": "Boden",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Kiruna-Boden-2",
+      "city1": "Kiruna",
+      "city2": "Boden",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Kristiansand-Oslo-1",
+      "city1": "Kristiansand",
+      "city2": "Oslo",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Kristiansand-Ålborg-1",
+      "city1": "Kristiansand",
+      "city2": "Ålborg",
+      "length": 2,
+      "cost": "1L+1R",
+      "tunnel": false
+    },
+    {
+      "id": "Kuopio-Imatra-1",
+      "city1": "Kuopio",
+      "city2": "Imatra",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Kuopio-Lieksa-1",
+      "city1": "Kuopio",
+      "city2": "Lieksa",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "København-Karlskrona-1",
+      "city1": "København",
+      "city2": "Karlskrona",
+      "length": 2,
+      "cost": "1L+1G",
+      "tunnel": false
+    },
+    {
+      "id": "København-Karlskrona-2",
+      "city1": "København",
+      "city2": "Karlskrona",
+      "length": 2,
+      "cost": "1L+1U",
+      "tunnel": false
+    },
+    {
+      "id": "Lahti-Helsinki-1",
+      "city1": "Lahti",
+      "city2": "Helsinki",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Lahti-Imatra-1",
+      "city1": "Lahti",
+      "city2": "Imatra",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Lahti-Kuopio-1",
+      "city1": "Lahti",
+      "city2": "Kuopio",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Mo_i_Rana-Trondheim-1",
+      "city1": "Mo i Rana",
+      "city2": "Trondheim",
+      "length": 6,
+      "cost": "2L+4R",
+      "tunnel": false
+    },
+    {
+      "id": "Mo_i_Rana-Trondheim-2",
+      "city1": "Mo i Rana",
+      "city2": "Trondheim",
+      "length": 5,
+      "cost": "5G",
+      "tunnel": true
+    },
+    {
+      "id": "Murmansk-Lieksa-1",
+      "city1": "Murmansk",
+      "city2": "Lieksa",
+      "length": 9,
+      "cost": "9X",
+      "tunnel": false
+    },
+    {
+      "id": "Narvik-Kiruna-1",
+      "city1": "Narvik",
+      "city2": "Kiruna",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": true
+    },
+    {
+      "id": "Narvik-Kiruna-2",
+      "city1": "Narvik",
+      "city2": "Kiruna",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": true
+    },
+    {
+      "id": "Narvik-Mo_i_Rana-1",
+      "city1": "Narvik",
+      "city2": "Mo i Rana",
+      "length": 4,
+      "cost": "2L+2O",
+      "tunnel": false
+    },
+    {
+      "id": "Norrköping-Karlskrona-1",
+      "city1": "Norrköping",
+      "city2": "Karlskrona",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Norrköping-Karlskrona-2",
+      "city1": "Norrköping",
+      "city2": "Karlskrona",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Oslo-Göteborg-1",
+      "city1": "Oslo",
+      "city2": "Göteborg",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Oslo-Lillehammer-1",
+      "city1": "Oslo",
+      "city2": "Lillehammer",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": true
+    },
+    {
+      "id": "Oslo-Ålborg-1",
+      "city1": "Oslo",
+      "city2": "Ålborg",
+      "length": 3,
+      "cost": "1L+2W",
+      "tunnel": false
+    },
+    {
+      "id": "Oslo-Örebro-1",
+      "city1": "Oslo",
+      "city2": "Örebro",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Oslo-Örebro-2",
+      "city1": "Oslo",
+      "city2": "Örebro",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Oulu-Kajaani-1",
+      "city1": "Oulu",
+      "city2": "Kajaani",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Oulu-Kuopio-1",
+      "city1": "Oulu",
+      "city2": "Kuopio",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Oulu-Vaasa-1",
+      "city1": "Oulu",
+      "city2": "Vaasa",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Rovaniemi-Oulu-1",
+      "city1": "Rovaniemi",
+      "city2": "Oulu",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Rovaniemi-Tornio-1",
+      "city1": "Rovaniemi",
+      "city2": "Tornio",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Stavanger-Kristiansand-1",
+      "city1": "Stavanger",
+      "city2": "Kristiansand",
+      "length": 3,
+      "cost": "1L+2O",
+      "tunnel": false
+    },
+    {
+      "id": "Stavanger-Kristiansand-2",
+      "city1": "Stavanger",
+      "city2": "Kristiansand",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": true
+    },
+    {
+      "id": "Stockholm-Helsinki-1",
+      "city1": "Stockholm",
+      "city2": "Helsinki",
+      "length": 4,
+      "cost": "1L+3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Stockholm-Helsinki-2",
+      "city1": "Stockholm",
+      "city2": "Helsinki",
+      "length": 4,
+      "cost": "2L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Stockholm-Norrköping-1",
+      "city1": "Stockholm",
+      "city2": "Norrköping",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Stockholm-Norrköping-2",
+      "city1": "Stockholm",
+      "city2": "Norrköping",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Stockholm-Tallinn-1",
+      "city1": "Stockholm",
+      "city2": "Tallinn",
+      "length": 4,
+      "cost": "2L+2G",
+      "tunnel": false
+    },
+    {
+      "id": "Stockholm-Turku-1",
+      "city1": "Stockholm",
+      "city2": "Turku",
+      "length": 3,
+      "cost": "1L+2U",
+      "tunnel": false
+    },
+    {
+      "id": "Sundsvall-Stockholm-1",
+      "city1": "Sundsvall",
+      "city2": "Stockholm",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Sundsvall-Stockholm-2",
+      "city1": "Sundsvall",
+      "city2": "Stockholm",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Sundsvall-Örebro-1",
+      "city1": "Sundsvall",
+      "city2": "Örebro",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Tampere-Helsinki-1",
+      "city1": "Tampere",
+      "city2": "Helsinki",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Tampere-Lahti-1",
+      "city1": "Tampere",
+      "city2": "Lahti",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Tornio-Boden-1",
+      "city1": "Tornio",
+      "city2": "Boden",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Tornio-Oulu-1",
+      "city1": "Tornio",
+      "city2": "Oulu",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Tromsø-Narvik-1",
+      "city1": "Tromsø",
+      "city2": "Narvik",
+      "length": 3,
+      "cost": "1L+2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Trondheim-Lillehammer-1",
+      "city1": "Trondheim",
+      "city2": "Lillehammer",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": true
+    },
+    {
+      "id": "Trondheim-Åndalsnes-1",
+      "city1": "Trondheim",
+      "city2": "Åndalsnes",
+      "length": 2,
+      "cost": "1L+1W",
+      "tunnel": false
+    },
+    {
+      "id": "Trondheim-Östersund-1",
+      "city1": "Trondheim",
+      "city2": "Östersund",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": true
+    },
+    {
+      "id": "Turku-Helsinki-1",
+      "city1": "Turku",
+      "city2": "Helsinki",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Turku-Tampere-1",
+      "city1": "Turku",
+      "city2": "Tampere",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Umeå-Sundsvall-1",
+      "city1": "Umeå",
+      "city2": "Sundsvall",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Umeå-Sundsvall-2",
+      "city1": "Umeå",
+      "city2": "Sundsvall",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Umeå-Vaasa-1",
+      "city1": "Umeå",
+      "city2": "Vaasa",
+      "length": 1,
+      "cost": "1L",
+      "tunnel": false
+    },
+    {
+      "id": "Vaasa-Kuopio-1",
+      "city1": "Vaasa",
+      "city2": "Kuopio",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Vaasa-Sundsvall-1",
+      "city1": "Vaasa",
+      "city2": "Sundsvall",
+      "length": 3,
+      "cost": "1L+2U",
+      "tunnel": false
+    },
+    {
+      "id": "Vaasa-Tampere-1",
+      "city1": "Vaasa",
+      "city2": "Tampere",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Ålborg-Århus-1",
+      "city1": "Ålborg",
+      "city2": "Århus",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Åndalsnes-Bergen-1",
+      "city1": "Åndalsnes",
+      "city2": "Bergen",
+      "length": 5,
+      "cost": "2L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Åndalsnes-Lillehammer-1",
+      "city1": "Åndalsnes",
+      "city2": "Lillehammer",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": true
+    },
+    {
+      "id": "Århus-København-1",
+      "city1": "Århus",
+      "city2": "København",
+      "length": 1,
+      "cost": "1L",
+      "tunnel": false
+    },
+    {
+      "id": "Örebro-Göteborg-1",
+      "city1": "Örebro",
+      "city2": "Göteborg",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Örebro-Norrköping-1",
+      "city1": "Örebro",
+      "city2": "Norrköping",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Örebro-Stockholm-1",
+      "city1": "Örebro",
+      "city2": "Stockholm",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Örebro-Stockholm-2",
+      "city1": "Örebro",
+      "city2": "Stockholm",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Östersund-Sundsvall-1",
+      "city1": "Östersund",
+      "city2": "Sundsvall",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Ålborg",
+      "city2": "Norrköping",
+      "value": 5
+    },
+    {
+      "id": "t002",
+      "city1": "Ålborg",
+      "city2": "Umeå",
+      "value": 11
+    },
+    {
+      "id": "t003",
+      "city1": "Århus",
+      "city2": "Lillehammer",
+      "value": 6
+    },
+    {
+      "id": "t004",
+      "city1": "Bergen",
+      "city2": "Narvik",
+      "value": 16
+    },
+    {
+      "id": "t005",
+      "city1": "Bergen",
+      "city2": "København",
+      "value": 8
+    },
+    {
+      "id": "t006",
+      "city1": "Bergen",
+      "city2": "Trondheim",
+      "value": 7
+    },
+    {
+      "id": "t007",
+      "city1": "Bergen",
+      "city2": "Tornio",
+      "value": 17
+    },
+    {
+      "id": "t008",
+      "city1": "Göteborg",
+      "city2": "Åndalsnes",
+      "value": 6
+    },
+    {
+      "id": "t009",
+      "city1": "Göteborg",
+      "city2": "Oulu",
+      "value": 12
+    },
+    {
+      "id": "t010",
+      "city1": "Göteborg",
+      "city2": "Turku",
+      "value": 7
+    },
+    {
+      "id": "t011",
+      "city1": "Helsinki",
+      "city2": "Bergen",
+      "value": 12
+    },
+    {
+      "id": "t012",
+      "city1": "Helsinki",
+      "city2": "Kirkenes",
+      "value": 13
+    },
+    {
+      "id": "t013",
+      "city1": "Helsinki",
+      "city2": "Kiruna",
+      "value": 10
+    },
+    {
+      "id": "t014",
+      "city1": "Helsinki",
+      "city2": "København",
+      "value": 10
+    },
+    {
+      "id": "t015",
+      "city1": "Helsinki",
+      "city2": "Lieksa",
+      "value": 5
+    },
+    {
+      "id": "t016",
+      "city1": "Helsinki",
+      "city2": "Östersund",
+      "value": 8
+    },
+    {
+      "id": "t017",
+      "city1": "København",
+      "city2": "Murmansk",
+      "value": 24
+    },
+    {
+      "id": "t018",
+      "city1": "København",
+      "city2": "Narvik",
+      "value": 18
+    },
+    {
+      "id": "t019",
+      "city1": "København",
+      "city2": "Oulu",
+      "value": 14
+    },
+    {
+      "id": "t020",
+      "city1": "Kristiansand",
+      "city2": "Mo i Rana",
+      "value": 12
+    },
+    {
+      "id": "t021",
+      "city1": "Narvik",
+      "city2": "Murmansk",
+      "value": 12
+    },
+    {
+      "id": "t022",
+      "city1": "Narvik",
+      "city2": "Tallinn",
+      "value": 13
+    },
+    {
+      "id": "t023",
+      "city1": "Norrköping",
+      "city2": "Boden",
+      "value": 11
+    },
+    {
+      "id": "t024",
+      "city1": "Örebro",
+      "city2": "Kuopio",
+      "value": 10
+    },
+    {
+      "id": "t025",
+      "city1": "Oslo",
+      "city2": "Helsinki",
+      "value": 8
+    },
+    {
+      "id": "t026",
+      "city1": "Oslo",
+      "city2": "Honningsvåg",
+      "value": 21
+    },
+    {
+      "id": "t027",
+      "city1": "Oslo",
+      "city2": "København",
+      "value": 4
+    },
+    {
+      "id": "t028",
+      "city1": "Oslo",
+      "city2": "Mo i Rana",
+      "value": 10
+    },
+    {
+      "id": "t029",
+      "city1": "Oslo",
+      "city2": "Stavanger",
+      "value": 4
+    },
+    {
+      "id": "t030",
+      "city1": "Oslo",
+      "city2": "Stockholm",
+      "value": 4
+    },
+    {
+      "id": "t031",
+      "city1": "Oslo",
+      "city2": "Vaasa",
+      "value": 9
+    },
+    {
+      "id": "t032",
+      "city1": "Stavanger",
+      "city2": "Karlskrona",
+      "value": 8
+    },
+    {
+      "id": "t033",
+      "city1": "Stavanger",
+      "city2": "Rovaniemi",
+      "value": 18
+    },
+    {
+      "id": "t034",
+      "city1": "Stockholm",
+      "city2": "Bergen",
+      "value": 8
+    },
+    {
+      "id": "t035",
+      "city1": "Stockholm",
+      "city2": "Imatra",
+      "value": 7
+    },
+    {
+      "id": "t036",
+      "city1": "Stockholm",
+      "city2": "Kajaani",
+      "value": 10
+    },
+    {
+      "id": "t037",
+      "city1": "Stockholm",
+      "city2": "København",
+      "value": 6
+    },
+    {
+      "id": "t038",
+      "city1": "Stockholm",
+      "city2": "Tromsø",
+      "value": 17
+    },
+    {
+      "id": "t039",
+      "city1": "Stockholm",
+      "city2": "Umeå",
+      "value": 7
+    },
+    {
+      "id": "t040",
+      "city1": "Sundsvall",
+      "city2": "Lahti",
+      "value": 6
+    },
+    {
+      "id": "t041",
+      "city1": "Tampere",
+      "city2": "Boden",
+      "value": 6
+    },
+    {
+      "id": "t042",
+      "city1": "Tampere",
+      "city2": "Kristiansand",
+      "value": 10
+    },
+    {
+      "id": "t043",
+      "city1": "Tampere",
+      "city2": "Tallinn",
+      "value": 3
+    },
+    {
+      "id": "t044",
+      "city1": "Tromsø",
+      "city2": "Vaasa",
+      "value": 11
+    },
+    {
+      "id": "t045",
+      "city1": "Tornio",
+      "city2": "Imatra",
+      "value": 6
+    },
+    {
+      "id": "t046",
+      "city1": "Turku",
+      "city2": "Trondheim",
+      "value": 10
+    }
+  ]
+}

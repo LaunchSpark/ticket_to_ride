@@ -1,0 +1,51 @@
+city1,city2,value
+A Coruña,Madrid,11
+A Coruña,Pamplona,11
+A Coruña,Portimão,14
+Badajoz,Cuenca,6
+Barcelona,Alicante,6
+Bilbao,Alicante,8
+Bilbao,Francia,8
+Burgos,Ciudad Real,5
+Burgos,Cádiz,9
+Coimbra,Sevilla,5
+Coimbra,Valencia,9
+Cádiz,Palma,16
+Cádiz,Valencia,8
+Córdoba,Barcelona,11
+Córdoba,Francia,14
+Francia,Valencia,7
+Gijón,Sevilla,12
+León,Madrid,3
+León,Valencia,6
+Lisboa,Barcelona,14
+Lisboa,Bilbao,10
+Lisboa,Granada,7
+Lisboa,Madrid,8
+Lisboa,Palma,19
+Lisboa,Portimão,4
+Lisboa,Valencia,11
+Lleida,Palma,8
+Madrid,Almería,6
+Madrid,Barcelona,6
+Madrid,Francia,10
+Madrid,Sevilla,5
+Madrid,Valencia,3
+Murcia,Palma,10
+Pamplona,Albacete,6
+Pamplona,Madrid,6
+Pamplona,Málaga,12
+Pamplona,Palma,11
+Portimão,Pamplona,15
+Porto,Lisboa,3
+Porto,Palma,17
+Salamanca,Málaga,7
+Santander,Barcelona,7
+Sevilla,Almería,3
+Sevilla,Barcelona,12
+Sevilla,Valencia,7
+Sevilla,Zaragoza,9
+Valencia,Murcia,2
+Valladolid,Barcelona,7
+Valladolid,Granada,7
+Vigo,Barcelona,14

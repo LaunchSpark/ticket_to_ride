@@ -1,0 +1,1595 @@
+{
+  "schema_version": 1,
+  "id": "italy",
+  "meta": {
+    "name": "Italy",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Agrigento",
+      "kind": "city"
+    },
+    {
+      "id": "Ancona",
+      "kind": "city"
+    },
+    {
+      "id": "Austria (Bolzano)",
+      "kind": "country",
+      "country": "Austria"
+    },
+    {
+      "id": "Austria (Tarvisio)",
+      "kind": "country",
+      "country": "Austria"
+    },
+    {
+      "id": "Bari",
+      "kind": "city"
+    },
+    {
+      "id": "Bergamo",
+      "kind": "city"
+    },
+    {
+      "id": "Bologna",
+      "kind": "city"
+    },
+    {
+      "id": "Bolzano",
+      "kind": "city"
+    },
+    {
+      "id": "Cagliari",
+      "kind": "city"
+    },
+    {
+      "id": "Catania",
+      "kind": "city"
+    },
+    {
+      "id": "Cosenza",
+      "kind": "city"
+    },
+    {
+      "id": "Croazia",
+      "kind": "city"
+    },
+    {
+      "id": "Firenze",
+      "kind": "city"
+    },
+    {
+      "id": "Foggia",
+      "kind": "city"
+    },
+    {
+      "id": "Francia",
+      "kind": "city"
+    },
+    {
+      "id": "Genova",
+      "kind": "city"
+    },
+    {
+      "id": "Grosseto",
+      "kind": "city"
+    },
+    {
+      "id": "Lecce",
+      "kind": "city"
+    },
+    {
+      "id": "Messina",
+      "kind": "city"
+    },
+    {
+      "id": "Milano",
+      "kind": "city"
+    },
+    {
+      "id": "Monaco",
+      "kind": "city"
+    },
+    {
+      "id": "Napoli",
+      "kind": "city"
+    },
+    {
+      "id": "Olbia",
+      "kind": "city"
+    },
+    {
+      "id": "Palermo",
+      "kind": "city"
+    },
+    {
+      "id": "Parma",
+      "kind": "city"
+    },
+    {
+      "id": "Perugia",
+      "kind": "city"
+    },
+    {
+      "id": "Pescara",
+      "kind": "city"
+    },
+    {
+      "id": "Pisa",
+      "kind": "city"
+    },
+    {
+      "id": "Ravenna",
+      "kind": "city"
+    },
+    {
+      "id": "Roma",
+      "kind": "city"
+    },
+    {
+      "id": "Salerno",
+      "kind": "city"
+    },
+    {
+      "id": "Sassari",
+      "kind": "city"
+    },
+    {
+      "id": "Siracusa",
+      "kind": "city"
+    },
+    {
+      "id": "Svizzera",
+      "kind": "city"
+    },
+    {
+      "id": "Taranto",
+      "kind": "city"
+    },
+    {
+      "id": "Tarvisio",
+      "kind": "city"
+    },
+    {
+      "id": "Torino",
+      "kind": "city"
+    },
+    {
+      "id": "Trieste",
+      "kind": "city"
+    },
+    {
+      "id": "Venezia",
+      "kind": "city"
+    },
+    {
+      "id": "Verona",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Agrigento-Catania-1",
+      "city1": "Agrigento",
+      "city2": "Catania",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Agrigento-Palermo-1",
+      "city1": "Agrigento",
+      "city2": "Palermo",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Agrigento-Palermo-2",
+      "city1": "Agrigento",
+      "city2": "Palermo",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Agrigento-Siracusa-1",
+      "city1": "Agrigento",
+      "city2": "Siracusa",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Agrigento-Siracusa-2",
+      "city1": "Agrigento",
+      "city2": "Siracusa",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Croazia-1",
+      "city1": "Ancona",
+      "city2": "Croazia",
+      "length": 4,
+      "cost": "2L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Perugia-1",
+      "city1": "Ancona",
+      "city2": "Perugia",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Pescara-1",
+      "city1": "Ancona",
+      "city2": "Pescara",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Pescara-2",
+      "city1": "Ancona",
+      "city2": "Pescara",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Ravenna-1",
+      "city1": "Ancona",
+      "city2": "Ravenna",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Ravenna-2",
+      "city1": "Ancona",
+      "city2": "Ravenna",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Trieste-1",
+      "city1": "Ancona",
+      "city2": "Trieste",
+      "length": 5,
+      "cost": "3L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Ancona-Venezia-1",
+      "city1": "Ancona",
+      "city2": "Venezia",
+      "length": 5,
+      "cost": "3L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Austria-Bolzano-1",
+      "city1": "Austria (Bolzano)",
+      "city2": "Bolzano",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Austria-Tarvisio-1",
+      "city1": "Austria (Tarvisio)",
+      "city2": "Tarvisio",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Austria-Tarvisio-2",
+      "city1": "Austria (Tarvisio)",
+      "city2": "Tarvisio",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bari-Croazia-1",
+      "city1": "Bari",
+      "city2": "Croazia",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Bari-Foggia-1",
+      "city1": "Bari",
+      "city2": "Foggia",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Bari-Foggia-2",
+      "city1": "Bari",
+      "city2": "Foggia",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Bari-Lecce-1",
+      "city1": "Bari",
+      "city2": "Lecce",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Bari-Lecce-2",
+      "city1": "Bari",
+      "city2": "Lecce",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Bari-Taranto-1",
+      "city1": "Bari",
+      "city2": "Taranto",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Bari-Taranto-2",
+      "city1": "Bari",
+      "city2": "Taranto",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bergamo-Bolzano-1",
+      "city1": "Bergamo",
+      "city2": "Bolzano",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Bergamo-Milano-1",
+      "city1": "Bergamo",
+      "city2": "Milano",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Bergamo-Milano-2",
+      "city1": "Bergamo",
+      "city2": "Milano",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Bergamo-Parma-1",
+      "city1": "Bergamo",
+      "city2": "Parma",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Bergamo-Svizzera-1",
+      "city1": "Bergamo",
+      "city2": "Svizzera",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Bergamo-Verona-1",
+      "city1": "Bergamo",
+      "city2": "Verona",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Bergamo-Verona-2",
+      "city1": "Bergamo",
+      "city2": "Verona",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Bologna-Firenze-1",
+      "city1": "Bologna",
+      "city2": "Firenze",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Bologna-Parma-1",
+      "city1": "Bologna",
+      "city2": "Parma",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Bologna-Parma-2",
+      "city1": "Bologna",
+      "city2": "Parma",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Bologna-Ravenna-1",
+      "city1": "Bologna",
+      "city2": "Ravenna",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Bologna-Ravenna-2",
+      "city1": "Bologna",
+      "city2": "Ravenna",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Bologna-Verona-1",
+      "city1": "Bologna",
+      "city2": "Verona",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Bologna-Verona-2",
+      "city1": "Bologna",
+      "city2": "Verona",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bolzano-Svizzera-1",
+      "city1": "Bolzano",
+      "city2": "Svizzera",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Bolzano-Tarvisio-1",
+      "city1": "Bolzano",
+      "city2": "Tarvisio",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Bolzano-Venezia-1",
+      "city1": "Bolzano",
+      "city2": "Venezia",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bolzano-Verona-1",
+      "city1": "Bolzano",
+      "city2": "Verona",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Napoli-1",
+      "city1": "Cagliari",
+      "city2": "Napoli",
+      "length": 6,
+      "cost": "3L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Olbia-1",
+      "city1": "Cagliari",
+      "city2": "Olbia",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Olbia-2",
+      "city1": "Cagliari",
+      "city2": "Olbia",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Palermo-1",
+      "city1": "Cagliari",
+      "city2": "Palermo",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Palermo-2",
+      "city1": "Cagliari",
+      "city2": "Palermo",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Roma-1",
+      "city1": "Cagliari",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "2L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Sassari-1",
+      "city1": "Cagliari",
+      "city2": "Sassari",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Cagliari-Sassari-2",
+      "city1": "Cagliari",
+      "city2": "Sassari",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Catania-Messina-1",
+      "city1": "Catania",
+      "city2": "Messina",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Catania-Palermo-1",
+      "city1": "Catania",
+      "city2": "Palermo",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Catania-Siracusa-1",
+      "city1": "Catania",
+      "city2": "Siracusa",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Cosenza-Messina-1",
+      "city1": "Cosenza",
+      "city2": "Messina",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Cosenza-Messina-2",
+      "city1": "Cosenza",
+      "city2": "Messina",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Cosenza-Salerno-1",
+      "city1": "Cosenza",
+      "city2": "Salerno",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Cosenza-Salerno-2",
+      "city1": "Cosenza",
+      "city2": "Salerno",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Cosenza-Taranto-1",
+      "city1": "Cosenza",
+      "city2": "Taranto",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Cosenza-Taranto-2",
+      "city1": "Cosenza",
+      "city2": "Taranto",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Croazia-Trieste-1",
+      "city1": "Croazia",
+      "city2": "Trieste",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Croazia-Trieste-2",
+      "city1": "Croazia",
+      "city2": "Trieste",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Firenze-Grosseto-1",
+      "city1": "Firenze",
+      "city2": "Grosseto",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Firenze-Parma-1",
+      "city1": "Firenze",
+      "city2": "Parma",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Firenze-Perugia-1",
+      "city1": "Firenze",
+      "city2": "Perugia",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Firenze-Pisa-1",
+      "city1": "Firenze",
+      "city2": "Pisa",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Firenze-Pisa-2",
+      "city1": "Firenze",
+      "city2": "Pisa",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Firenze-Ravenna-1",
+      "city1": "Firenze",
+      "city2": "Ravenna",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Foggia-Napoli-1",
+      "city1": "Foggia",
+      "city2": "Napoli",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Foggia-Pescara-1",
+      "city1": "Foggia",
+      "city2": "Pescara",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Foggia-Pescara-2",
+      "city1": "Foggia",
+      "city2": "Pescara",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Foggia-Salerno-1",
+      "city1": "Foggia",
+      "city2": "Salerno",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Francia-Torino-1",
+      "city1": "Francia",
+      "city2": "Torino",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Francia-Torino-2",
+      "city1": "Francia",
+      "city2": "Torino",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Milano-1",
+      "city1": "Genova",
+      "city2": "Milano",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Milano-2",
+      "city1": "Genova",
+      "city2": "Milano",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Monaco-1",
+      "city1": "Genova",
+      "city2": "Monaco",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Olbia-1",
+      "city1": "Genova",
+      "city2": "Olbia",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Olbia-2",
+      "city1": "Genova",
+      "city2": "Olbia",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Parma-1",
+      "city1": "Genova",
+      "city2": "Parma",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Parma-2",
+      "city1": "Genova",
+      "city2": "Parma",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Pisa-1",
+      "city1": "Genova",
+      "city2": "Pisa",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Pisa-2",
+      "city1": "Genova",
+      "city2": "Pisa",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Torino-1",
+      "city1": "Genova",
+      "city2": "Torino",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Genova-Torino-2",
+      "city1": "Genova",
+      "city2": "Torino",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Grosseto-Perugia-1",
+      "city1": "Grosseto",
+      "city2": "Perugia",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Grosseto-Pisa-1",
+      "city1": "Grosseto",
+      "city2": "Pisa",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Grosseto-Pisa-2",
+      "city1": "Grosseto",
+      "city2": "Pisa",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Grosseto-Roma-1",
+      "city1": "Grosseto",
+      "city2": "Roma",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Grosseto-Roma-2",
+      "city1": "Grosseto",
+      "city2": "Roma",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Lecce-Taranto-1",
+      "city1": "Lecce",
+      "city2": "Taranto",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Lecce-Taranto-2",
+      "city1": "Lecce",
+      "city2": "Taranto",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Messina-Palermo-1",
+      "city1": "Messina",
+      "city2": "Palermo",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "Messina-Palermo-2",
+      "city1": "Messina",
+      "city2": "Palermo",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Messina-Salerno-1",
+      "city1": "Messina",
+      "city2": "Salerno",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Messina-Siracusa-1",
+      "city1": "Messina",
+      "city2": "Siracusa",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Messina-Siracusa-2",
+      "city1": "Messina",
+      "city2": "Siracusa",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Milano-Parma-1",
+      "city1": "Milano",
+      "city2": "Parma",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Milano-Svizzera-1",
+      "city1": "Milano",
+      "city2": "Svizzera",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Milano-Torino-1",
+      "city1": "Milano",
+      "city2": "Torino",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Milano-Torino-2",
+      "city1": "Milano",
+      "city2": "Torino",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Monaco-Torino-1",
+      "city1": "Monaco",
+      "city2": "Torino",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Palermo-1",
+      "city1": "Napoli",
+      "city2": "Palermo",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Palermo-2",
+      "city1": "Napoli",
+      "city2": "Palermo",
+      "length": 7,
+      "cost": "4L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Pescara-1",
+      "city1": "Napoli",
+      "city2": "Pescara",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Roma-1",
+      "city1": "Napoli",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Roma-2",
+      "city1": "Napoli",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Roma-3",
+      "city1": "Napoli",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Salerno-1",
+      "city1": "Napoli",
+      "city2": "Salerno",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Napoli-Salerno-2",
+      "city1": "Napoli",
+      "city2": "Salerno",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Olbia-Roma-1",
+      "city1": "Olbia",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "2L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Olbia-Roma-2",
+      "city1": "Olbia",
+      "city2": "Roma",
+      "length": 4,
+      "cost": "2L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Olbia-Sassari-1",
+      "city1": "Olbia",
+      "city2": "Sassari",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Olbia-Sassari-2",
+      "city1": "Olbia",
+      "city2": "Sassari",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Parma-Pisa-1",
+      "city1": "Parma",
+      "city2": "Pisa",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Perugia-Pescara-1",
+      "city1": "Perugia",
+      "city2": "Pescara",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Perugia-Ravenna-1",
+      "city1": "Perugia",
+      "city2": "Ravenna",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Perugia-Roma-1",
+      "city1": "Perugia",
+      "city2": "Roma",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Pescara-Roma-1",
+      "city1": "Pescara",
+      "city2": "Roma",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Ravenna-Venezia-1",
+      "city1": "Ravenna",
+      "city2": "Venezia",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Ravenna-Venezia-2",
+      "city1": "Ravenna",
+      "city2": "Venezia",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Salerno-Taranto-1",
+      "city1": "Salerno",
+      "city2": "Taranto",
+      "length": 5,
+      "cost": "5W",
+      "tunnel": false
+    },
+    {
+      "id": "Svizzera-Torino-1",
+      "city1": "Svizzera",
+      "city2": "Torino",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Tarvisio-Trieste-1",
+      "city1": "Tarvisio",
+      "city2": "Trieste",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Tarvisio-Venezia-1",
+      "city1": "Tarvisio",
+      "city2": "Venezia",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Tarvisio-Venezia-2",
+      "city1": "Tarvisio",
+      "city2": "Venezia",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Trieste-Venezia-1",
+      "city1": "Trieste",
+      "city2": "Venezia",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Trieste-Venezia-2",
+      "city1": "Trieste",
+      "city2": "Venezia",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Venezia-Verona-1",
+      "city1": "Venezia",
+      "city2": "Verona",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Venezia-Verona-2",
+      "city1": "Venezia",
+      "city2": "Verona",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Ancona",
+      "city2": "Bari",
+      "value": 9
+    },
+    {
+      "id": "t002",
+      "city1": "Ancona",
+      "city2": "Palermo",
+      "value": 16
+    },
+    {
+      "id": "t003",
+      "city1": "Bari",
+      "city2": "Palermo",
+      "value": 13
+    },
+    {
+      "id": "t004",
+      "city1": "Bergamo",
+      "city2": "Palermo",
+      "value": 25
+    },
+    {
+      "id": "t005",
+      "city1": "Bologna",
+      "city2": "Cagliari",
+      "value": 11
+    },
+    {
+      "id": "t006",
+      "city1": "Bologna",
+      "city2": "Catania",
+      "value": 22
+    },
+    {
+      "id": "t007",
+      "city1": "Bologna",
+      "city2": "Lecce",
+      "value": 16
+    },
+    {
+      "id": "t008",
+      "city1": "Bologna",
+      "city2": "Taranto",
+      "value": 14
+    },
+    {
+      "id": "t009",
+      "city1": "Bolzano",
+      "city2": "Croazia",
+      "value": 8
+    },
+    {
+      "id": "t010",
+      "city1": "Bolzano",
+      "city2": "Firenze",
+      "value": 6
+    },
+    {
+      "id": "t011",
+      "city1": "Firenze",
+      "city2": "Agrigento",
+      "value": 20
+    },
+    {
+      "id": "t012",
+      "city1": "Firenze",
+      "city2": "Foggia",
+      "value": 9
+    },
+    {
+      "id": "t013",
+      "city1": "Firenze",
+      "city2": "Roma",
+      "value": 5
+    },
+    {
+      "id": "t014",
+      "city1": "Francia",
+      "city2": {
+        "country": "Austria"
+      },
+      "value": 11
+    },
+    {
+      "id": "t015",
+      "city1": "Francia",
+      "city2": "Venezia",
+      "value": 10
+    },
+    {
+      "id": "t016",
+      "city1": "Genova",
+      "city2": "Cosenza",
+      "value": 18
+    },
+    {
+      "id": "t017",
+      "city1": "Genova",
+      "city2": "Pescara",
+      "value": 7
+    },
+    {
+      "id": "t018",
+      "city1": "Genova",
+      "city2": "Roma",
+      "value": 9
+    },
+    {
+      "id": "t019",
+      "city1": "Genova",
+      "city2": "Tarvisio",
+      "value": 10
+    },
+    {
+      "id": "t020",
+      "city1": "Grosseto",
+      "city2": "Croazia",
+      "value": 8
+    },
+    {
+      "id": "t021",
+      "city1": "Lecce",
+      "city2": "Agrigento",
+      "value": 15
+    },
+    {
+      "id": "t022",
+      "city1": "Milano",
+      "city2": "Bari",
+      "value": 17
+    },
+    {
+      "id": "t023",
+      "city1": "Milano",
+      "city2": "Bologna",
+      "value": 4
+    },
+    {
+      "id": "t024",
+      "city1": "Milano",
+      "city2": "Cagliari",
+      "value": 15
+    },
+    {
+      "id": "t025",
+      "city1": "Milano",
+      "city2": "Messina",
+      "value": 23
+    },
+    {
+      "id": "t026",
+      "city1": "Milano",
+      "city2": "Napoli",
+      "value": 14
+    },
+    {
+      "id": "t027",
+      "city1": "Milano",
+      "city2": "Trieste",
+      "value": 8
+    },
+    {
+      "id": "t028",
+      "city1": "Monaco",
+      "city2": "Napoli",
+      "value": 17
+    },
+    {
+      "id": "t029",
+      "city1": "Monaco",
+      "city2": "Ravenna",
+      "value": 9
+    },
+    {
+      "id": "t030",
+      "city1": "Napoli",
+      "city2": "Siracusa",
+      "value": 14
+    },
+    {
+      "id": "t031",
+      "city1": "Olbia",
+      "city2": "Napoli",
+      "value": 9
+    },
+    {
+      "id": "t032",
+      "city1": "Olbia",
+      "city2": "Palermo",
+      "value": 13
+    },
+    {
+      "id": "t033",
+      "city1": "Palermo",
+      "city2": "Siracusa",
+      "value": 5
+    },
+    {
+      "id": "t034",
+      "city1": "Parma",
+      "city2": "Olbia",
+      "value": 11
+    },
+    {
+      "id": "t035",
+      "city1": "Perugia",
+      "city2": "Napoli",
+      "value": 7
+    },
+    {
+      "id": "t036",
+      "city1": "Pisa",
+      "city2": "Napoli",
+      "value": 10
+    },
+    {
+      "id": "t037",
+      "city1": "Ravenna",
+      "city2": "Cosenza",
+      "value": 15
+    },
+    {
+      "id": "t038",
+      "city1": "Roma",
+      "city2": "Croazia",
+      "value": 10
+    },
+    {
+      "id": "t039",
+      "city1": "Roma",
+      "city2": "Palermo",
+      "value": 13
+    },
+    {
+      "id": "t040",
+      "city1": "Roma",
+      "city2": "Taranto",
+      "value": 10
+    },
+    {
+      "id": "t041",
+      "city1": "Sassari",
+      "city2": "Roma",
+      "value": 7
+    },
+    {
+      "id": "t042",
+      "city1": "Svizzera",
+      "city2": "Catania",
+      "value": 27
+    },
+    {
+      "id": "t043",
+      "city1": "Svizzera",
+      "city2": "Verona",
+      "value": 4
+    },
+    {
+      "id": "t044",
+      "city1": "Taranto",
+      "city2": "Catania",
+      "value": 10
+    },
+    {
+      "id": "t045",
+      "city1": "Tarvisio",
+      "city2": "Bologna",
+      "value": 6
+    },
+    {
+      "id": "t046",
+      "city1": "Torino",
+      "city2": {
+        "country": "Austria"
+      },
+      "value": 9
+    },
+    {
+      "id": "t047",
+      "city1": "Torino",
+      "city2": "Catania",
+      "value": 28
+    },
+    {
+      "id": "t048",
+      "city1": "Torino",
+      "city2": "Firenze",
+      "value": 7
+    },
+    {
+      "id": "t049",
+      "city1": "Torino",
+      "city2": "Pescara",
+      "value": 13
+    },
+    {
+      "id": "t050",
+      "city1": "Torino",
+      "city2": "Sassari",
+      "value": 14
+    },
+    {
+      "id": "t051",
+      "city1": "Trieste",
+      "city2": "Napoli",
+      "value": 13
+    },
+    {
+      "id": "t052",
+      "city1": "Venezia",
+      "city2": "Messina",
+      "value": 22
+    },
+    {
+      "id": "t053",
+      "city1": "Venezia",
+      "city2": "Pisa",
+      "value": 5
+    },
+    {
+      "id": "t054",
+      "city1": "Venezia",
+      "city2": "Roma",
+      "value": 8
+    },
+    {
+      "id": "t055",
+      "city1": "Verona",
+      "city2": "Grosseto",
+      "value": 5
+    },
+    {
+      "id": "t056",
+      "city1": "Verona",
+      "city2": "Salerno",
+      "value": 13
+    }
+  ]
+}

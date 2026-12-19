@@ -1,0 +1,58 @@
+city1,city2,value
+Al-Qahira,Sydney,19
+Athina,Manila,14
+Bangkok,Tokyo,6
+Buenos Aires,Manila,17
+Buenos Aires,Marseille,18
+Buenos Aires,Sydney,13
+Cape Town,Jakarta,13
+Caracas,Al-Qahira,13
+Caracas,Athina,12
+Casablanca,Honolulu,16
+Casablanca,Yakutsk,16
+Dar Es Salaam,Tokyo,15
+Djibouti,Lahore,7
+Edinburgh,Hong Kong,17
+Edinburgh,Luanda,10
+Edinburgh,Sydney,25
+Edinburgh,Tokyo,22
+Hamburg,Beijing,13
+Hamburg,Dar Es Salaam,8
+Hong Kong,Jakarta,5
+Jakarta,Sydney,7
+Lagos,Hong Kong,14
+Lagos,Tehran,10
+Lima,Jakarta,14
+Los Angeles,Dar Es Salaam,17
+Los Angeles,Hamburg,14
+Los Angeles,Jakarta,11
+Los Angeles,Rio de Janeiro,15
+Marseille,Al-Qahira,5
+Marseille,Beijing,14
+Marseille,Christchurch,23
+Marseille,Jakarta,18
+Mexico,Beijing,13
+Mexico,Mumbai,15
+Mexico,New York,11
+Miami,Buenos Aires,9
+Miami,Moskva,13
+Moskva,Hong Kong,13
+Moskva,Petropavlovsk,15
+Moskva,Toamasina,11
+Mumbai,Beijing,6
+New York,Cape Town,19
+New York,Marseille,10
+New York,Mumbai,19
+New York,Sydney,17
+New York,Tokyo,15
+Novosibirsk,Darwin,13
+Reykjavik,Mumbai,13
+Rio de Janeiro,Dar Es Salaam,11
+Rio de Janeiro,Hamburg,18
+Rio de Janeiro,Perth,17
+Rio de Janeiro,Tokyo,20
+Tokyo,Sydney,11
+Valparaiso,Rio de Janeiro,6
+Vancouver,Edinburgh,13
+Vancouver,Miami,9
+Winnipeg,Perth,14

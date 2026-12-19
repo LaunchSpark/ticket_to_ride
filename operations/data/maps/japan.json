@@ -1,0 +1,1497 @@
+{
+  "schema_version": 1,
+  "id": "japan",
+  "meta": {
+    "name": "Japan",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Akita",
+      "kind": "city"
+    },
+    {
+      "id": "Aomori",
+      "kind": "city"
+    },
+    {
+      "id": "Asakusa",
+      "kind": "city"
+    },
+    {
+      "id": "Fukushima",
+      "kind": "city"
+    },
+    {
+      "id": "Ginza",
+      "kind": "city"
+    },
+    {
+      "id": "Hakata",
+      "kind": "city"
+    },
+    {
+      "id": "Hakodate",
+      "kind": "city"
+    },
+    {
+      "id": "Hamamatsu",
+      "kind": "city"
+    },
+    {
+      "id": "Hiroshima",
+      "kind": "city"
+    },
+    {
+      "id": "Ikebukuro",
+      "kind": "city"
+    },
+    {
+      "id": "Ise",
+      "kind": "city"
+    },
+    {
+      "id": "Iwaki",
+      "kind": "city"
+    },
+    {
+      "id": "Kagoshima-Chuo",
+      "kind": "city"
+    },
+    {
+      "id": "Kanazawa",
+      "kind": "city"
+    },
+    {
+      "id": "Kita-Senju",
+      "kind": "city"
+    },
+    {
+      "id": "Kochi",
+      "kind": "city"
+    },
+    {
+      "id": "Kokura",
+      "kind": "city"
+    },
+    {
+      "id": "Kumamoto",
+      "kind": "city"
+    },
+    {
+      "id": "Kyoto",
+      "kind": "city"
+    },
+    {
+      "id": "Masuda",
+      "kind": "city"
+    },
+    {
+      "id": "Matsumoto",
+      "kind": "city"
+    },
+    {
+      "id": "Matsuyama",
+      "kind": "city"
+    },
+    {
+      "id": "Miyako",
+      "kind": "city"
+    },
+    {
+      "id": "Miyazaki",
+      "kind": "city"
+    },
+    {
+      "id": "Monzen-Nakacho",
+      "kind": "city"
+    },
+    {
+      "id": "Morioka",
+      "kind": "city"
+    },
+    {
+      "id": "Nagano",
+      "kind": "city"
+    },
+    {
+      "id": "Nagasaki",
+      "kind": "city"
+    },
+    {
+      "id": "Nagoya",
+      "kind": "city"
+    },
+    {
+      "id": "Narita",
+      "kind": "city"
+    },
+    {
+      "id": "Niigata",
+      "kind": "city"
+    },
+    {
+      "id": "Odawara",
+      "kind": "city"
+    },
+    {
+      "id": "Oita",
+      "kind": "city"
+    },
+    {
+      "id": "Okayama",
+      "kind": "city"
+    },
+    {
+      "id": "Osaka",
+      "kind": "city"
+    },
+    {
+      "id": "Sendai",
+      "kind": "city"
+    },
+    {
+      "id": "Shibuya",
+      "kind": "city"
+    },
+    {
+      "id": "Shinjo",
+      "kind": "city"
+    },
+    {
+      "id": "Shinjuku",
+      "kind": "city"
+    },
+    {
+      "id": "Suitengumae",
+      "kind": "city"
+    },
+    {
+      "id": "Takamatsu",
+      "kind": "city"
+    },
+    {
+      "id": "Takasaki",
+      "kind": "city"
+    },
+    {
+      "id": "Tokyo",
+      "kind": "city"
+    },
+    {
+      "id": "Tottori",
+      "kind": "city"
+    },
+    {
+      "id": "Tsuruga",
+      "kind": "city"
+    },
+    {
+      "id": "Ueno",
+      "kind": "city"
+    },
+    {
+      "id": "Utsunomiya",
+      "kind": "city"
+    },
+    {
+      "id": "Yotsuya",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Akita-Aomori-1",
+      "city1": "Akita",
+      "city2": "Aomori",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Akita-Morioka-1",
+      "city1": "Akita",
+      "city2": "Morioka",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Akita-Niigata-1",
+      "city1": "Akita",
+      "city2": "Niigata",
+      "length": 6,
+      "cost": "6O",
+      "tunnel": false
+    },
+    {
+      "id": "Akita-Shinjo-1",
+      "city1": "Akita",
+      "city2": "Shinjo",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Aomori-Hakodate-1",
+      "city1": "Aomori",
+      "city2": "Hakodate",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Aomori-Hakodate-2",
+      "city1": "Aomori",
+      "city2": "Hakodate",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Aomori-Miyako-1",
+      "city1": "Aomori",
+      "city2": "Miyako",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Aomori-Morioka-1",
+      "city1": "Aomori",
+      "city2": "Morioka",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Asakusa-Kita-Senju-1",
+      "city1": "Asakusa",
+      "city2": "Kita-Senju",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Asakusa-Kita-Senju-2",
+      "city1": "Asakusa",
+      "city2": "Kita-Senju",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Asakusa-Monzen-Nakacho-1",
+      "city1": "Asakusa",
+      "city2": "Monzen-Nakacho",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Asakusa-Suitengumae-1",
+      "city1": "Asakusa",
+      "city2": "Suitengumae",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Asakusa-Suitengumae-2",
+      "city1": "Asakusa",
+      "city2": "Suitengumae",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Fukushima-Iwaki-1",
+      "city1": "Fukushima",
+      "city2": "Iwaki",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Fukushima-Niigata-1",
+      "city1": "Fukushima",
+      "city2": "Niigata",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Fukushima-Sendai-1",
+      "city1": "Fukushima",
+      "city2": "Sendai",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Fukushima-Shinjo-1",
+      "city1": "Fukushima",
+      "city2": "Shinjo",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Fukushima-Utsunomiya-1",
+      "city1": "Fukushima",
+      "city2": "Utsunomiya",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Ginza-Monzen-Nakacho-1",
+      "city1": "Ginza",
+      "city2": "Monzen-Nakacho",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ginza-Suitengumae-1",
+      "city1": "Ginza",
+      "city2": "Suitengumae",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Ginza-Tokyo-1",
+      "city1": "Ginza",
+      "city2": "Tokyo",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Hakata-Kokura-1",
+      "city1": "Hakata",
+      "city2": "Kokura",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Hakata-Kumamoto-1",
+      "city1": "Hakata",
+      "city2": "Kumamoto",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Hakata-Nagasaki-1",
+      "city1": "Hakata",
+      "city2": "Nagasaki",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Hakata-Nagasaki-2",
+      "city1": "Hakata",
+      "city2": "Nagasaki",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Hamamatsu-Nagoya-1",
+      "city1": "Hamamatsu",
+      "city2": "Nagoya",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Hamamatsu-Odawara-1",
+      "city1": "Hamamatsu",
+      "city2": "Odawara",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Hiroshima-Kokura-1",
+      "city1": "Hiroshima",
+      "city2": "Kokura",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Hiroshima-Masuda-1",
+      "city1": "Hiroshima",
+      "city2": "Masuda",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Hiroshima-Masuda-2",
+      "city1": "Hiroshima",
+      "city2": "Masuda",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Hiroshima-Matsuyama-1",
+      "city1": "Hiroshima",
+      "city2": "Matsuyama",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Hiroshima-Matsuyama-2",
+      "city1": "Hiroshima",
+      "city2": "Matsuyama",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Hiroshima-Okayama-1",
+      "city1": "Hiroshima",
+      "city2": "Okayama",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Ikebukuro-Shinjuku-1",
+      "city1": "Ikebukuro",
+      "city2": "Shinjuku",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Ikebukuro-Shinjuku-2",
+      "city1": "Ikebukuro",
+      "city2": "Shinjuku",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Ikebukuro-Ueno-1",
+      "city1": "Ikebukuro",
+      "city2": "Ueno",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Ikebukuro-Ueno-2",
+      "city1": "Ikebukuro",
+      "city2": "Ueno",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ikebukuro-Yotsuya-1",
+      "city1": "Ikebukuro",
+      "city2": "Yotsuya",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Ise-Kyoto-1",
+      "city1": "Ise",
+      "city2": "Kyoto",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Ise-Nagoya-1",
+      "city1": "Ise",
+      "city2": "Nagoya",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Ise-Osaka-1",
+      "city1": "Ise",
+      "city2": "Osaka",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Iwaki-Narita-1",
+      "city1": "Iwaki",
+      "city2": "Narita",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Iwaki-Sendai-1",
+      "city1": "Iwaki",
+      "city2": "Sendai",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Kagoshima-Chuo-Kumamoto-1",
+      "city1": "Kagoshima-Chuo",
+      "city2": "Kumamoto",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Kagoshima-Chuo-Miyazaki-1",
+      "city1": "Kagoshima-Chuo",
+      "city2": "Miyazaki",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Kanazawa-Nagano-1",
+      "city1": "Kanazawa",
+      "city2": "Nagano",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Kanazawa-Nagoya-1",
+      "city1": "Kanazawa",
+      "city2": "Nagoya",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Kanazawa-Tsuruga-1",
+      "city1": "Kanazawa",
+      "city2": "Tsuruga",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Kita-Senju-Ueno-1",
+      "city1": "Kita-Senju",
+      "city2": "Ueno",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Kita-Senju-Ueno-2",
+      "city1": "Kita-Senju",
+      "city2": "Ueno",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Kochi-Matsuyama-1",
+      "city1": "Kochi",
+      "city2": "Matsuyama",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Kochi-Takamatsu-1",
+      "city1": "Kochi",
+      "city2": "Takamatsu",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Kokura-Masuda-1",
+      "city1": "Kokura",
+      "city2": "Masuda",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Kokura-Masuda-2",
+      "city1": "Kokura",
+      "city2": "Masuda",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Kokura-Matsuyama-1",
+      "city1": "Kokura",
+      "city2": "Matsuyama",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Kokura-Oita-1",
+      "city1": "Kokura",
+      "city2": "Oita",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Kokura-Oita-2",
+      "city1": "Kokura",
+      "city2": "Oita",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Kumamoto-Miyazaki-1",
+      "city1": "Kumamoto",
+      "city2": "Miyazaki",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Kumamoto-Nagasaki-1",
+      "city1": "Kumamoto",
+      "city2": "Nagasaki",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Kumamoto-Nagasaki-2",
+      "city1": "Kumamoto",
+      "city2": "Nagasaki",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Kumamoto-Oita-1",
+      "city1": "Kumamoto",
+      "city2": "Oita",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Kumamoto-Oita-2",
+      "city1": "Kumamoto",
+      "city2": "Oita",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Kyoto-Nagoya-1",
+      "city1": "Kyoto",
+      "city2": "Nagoya",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Kyoto-Osaka-1",
+      "city1": "Kyoto",
+      "city2": "Osaka",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Kyoto-Tottori-1",
+      "city1": "Kyoto",
+      "city2": "Tottori",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Kyoto-Tsuruga-1",
+      "city1": "Kyoto",
+      "city2": "Tsuruga",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Masuda-Tottori-1",
+      "city1": "Masuda",
+      "city2": "Tottori",
+      "length": 6,
+      "cost": "6B",
+      "tunnel": false
+    },
+    {
+      "id": "Matsumoto-Nagano-1",
+      "city1": "Matsumoto",
+      "city2": "Nagano",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Matsumoto-Nagoya-1",
+      "city1": "Matsumoto",
+      "city2": "Nagoya",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Matsumoto-Nagoya-2",
+      "city1": "Matsumoto",
+      "city2": "Nagoya",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Matsumoto-Odawara-1",
+      "city1": "Matsumoto",
+      "city2": "Odawara",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Matsumoto-Tokyo-1",
+      "city1": "Matsumoto",
+      "city2": "Tokyo",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Matsuyama-Takamatsu-1",
+      "city1": "Matsuyama",
+      "city2": "Takamatsu",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Miyako-Morioka-1",
+      "city1": "Miyako",
+      "city2": "Morioka",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Miyako-Sendai-1",
+      "city1": "Miyako",
+      "city2": "Sendai",
+      "length": 5,
+      "cost": "5P",
+      "tunnel": false
+    },
+    {
+      "id": "Miyazaki-Oita-1",
+      "city1": "Miyazaki",
+      "city2": "Oita",
+      "length": 5,
+      "cost": "5W",
+      "tunnel": false
+    },
+    {
+      "id": "Monzen-Nakacho-Suitengumae-1",
+      "city1": "Monzen-Nakacho",
+      "city2": "Suitengumae",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Monzen-Nakacho-Suitengumae-2",
+      "city1": "Monzen-Nakacho",
+      "city2": "Suitengumae",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Morioka-Sendai-1",
+      "city1": "Morioka",
+      "city2": "Sendai",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Morioka-Shinjo-1",
+      "city1": "Morioka",
+      "city2": "Shinjo",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Nagano-Niigata-1",
+      "city1": "Nagano",
+      "city2": "Niigata",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Nagano-Takasaki-1",
+      "city1": "Nagano",
+      "city2": "Takasaki",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Nagoya-Tsuruga-1",
+      "city1": "Nagoya",
+      "city2": "Tsuruga",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Narita-Tokyo-1",
+      "city1": "Narita",
+      "city2": "Tokyo",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Narita-Tokyo-2",
+      "city1": "Narita",
+      "city2": "Tokyo",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Narita-Utsunomiya-1",
+      "city1": "Narita",
+      "city2": "Utsunomiya",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Niigata-Shinjo-1",
+      "city1": "Niigata",
+      "city2": "Shinjo",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Niigata-Takasaki-1",
+      "city1": "Niigata",
+      "city2": "Takasaki",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Odawara-Tokyo-1",
+      "city1": "Odawara",
+      "city2": "Tokyo",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Okayama-Osaka-1",
+      "city1": "Okayama",
+      "city2": "Osaka",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Okayama-Takamatsu-1",
+      "city1": "Okayama",
+      "city2": "Takamatsu",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Okayama-Takamatsu-2",
+      "city1": "Okayama",
+      "city2": "Takamatsu",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Okayama-Tottori-1",
+      "city1": "Okayama",
+      "city2": "Tottori",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Osaka-Takamatsu-1",
+      "city1": "Osaka",
+      "city2": "Takamatsu",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Osaka-Tottori-1",
+      "city1": "Osaka",
+      "city2": "Tottori",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Sendai-Shinjo-1",
+      "city1": "Sendai",
+      "city2": "Shinjo",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Shibuya-Shinjuku-1",
+      "city1": "Shibuya",
+      "city2": "Shinjuku",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Shibuya-Shinjuku-2",
+      "city1": "Shibuya",
+      "city2": "Shinjuku",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Shibuya-Tokyo-1",
+      "city1": "Shibuya",
+      "city2": "Tokyo",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Shibuya-Tokyo-2",
+      "city1": "Shibuya",
+      "city2": "Tokyo",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Shibuya-Yotsuya-1",
+      "city1": "Shibuya",
+      "city2": "Yotsuya",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Shinjuku-Yotsuya-1",
+      "city1": "Shinjuku",
+      "city2": "Yotsuya",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Shinjuku-Yotsuya-2",
+      "city1": "Shinjuku",
+      "city2": "Yotsuya",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Suitengumae-Tokyo-1",
+      "city1": "Suitengumae",
+      "city2": "Tokyo",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Suitengumae-Tokyo-2",
+      "city1": "Suitengumae",
+      "city2": "Tokyo",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Suitengumae-Ueno-1",
+      "city1": "Suitengumae",
+      "city2": "Ueno",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Takasaki-Tokyo-1",
+      "city1": "Takasaki",
+      "city2": "Tokyo",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Takasaki-Utsunomiya-1",
+      "city1": "Takasaki",
+      "city2": "Utsunomiya",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Tokyo-Ueno-1",
+      "city1": "Tokyo",
+      "city2": "Ueno",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Tokyo-Ueno-2",
+      "city1": "Tokyo",
+      "city2": "Ueno",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Tokyo-Utsunomiya-1",
+      "city1": "Tokyo",
+      "city2": "Utsunomiya",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Tokyo-Yotsuya-1",
+      "city1": "Tokyo",
+      "city2": "Yotsuya",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Tokyo-Yotsuya-2",
+      "city1": "Tokyo",
+      "city2": "Yotsuya",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Tottori-Tsuruga-1",
+      "city1": "Tottori",
+      "city2": "Tsuruga",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Akita",
+      "city2": "Miyako",
+      "value": 2
+    },
+    {
+      "id": "t002",
+      "city1": "Ginza",
+      "city2": "Kita-Senju",
+      "value": 7
+    },
+    {
+      "id": "t003",
+      "city1": "Hakata",
+      "city2": "Ise",
+      "value": 14
+    },
+    {
+      "id": "t004",
+      "city1": "Hakata",
+      "city2": "Kanazawa",
+      "value": 8
+    },
+    {
+      "id": "t005",
+      "city1": "Hakata",
+      "city2": "Kochi",
+      "value": 8
+    },
+    {
+      "id": "t006",
+      "city1": "Hakata",
+      "city2": "Miyako",
+      "value": 19
+    },
+    {
+      "id": "t007",
+      "city1": "Hakata",
+      "city2": "Oita",
+      "value": 3
+    },
+    {
+      "id": "t008",
+      "city1": "Hakata",
+      "city2": "Tokyo",
+      "value": 10
+    },
+    {
+      "id": "t009",
+      "city1": "Hamamatsu",
+      "city2": "Utsunomiya",
+      "value": 3
+    },
+    {
+      "id": "t010",
+      "city1": "Hiroshima",
+      "city2": "Hakodate",
+      "value": 14
+    },
+    {
+      "id": "t011",
+      "city1": "Hiroshima",
+      "city2": "Osaka",
+      "value": 3
+    },
+    {
+      "id": "t012",
+      "city1": "Ikebukuro",
+      "city2": "Suitengumae",
+      "value": 7
+    },
+    {
+      "id": "t013",
+      "city1": "Ise",
+      "city2": "Tokyo",
+      "value": 6
+    },
+    {
+      "id": "t014",
+      "city1": "Kagoshima-Chuo",
+      "city2": "Kokura",
+      "value": 3
+    },
+    {
+      "id": "t015",
+      "city1": "Kagoshima-Chuo",
+      "city2": "Osaka",
+      "value": 8
+    },
+    {
+      "id": "t016",
+      "city1": "Kagoshima-Chuo",
+      "city2": "Tokyo",
+      "value": 13
+    },
+    {
+      "id": "t017",
+      "city1": "Kochi",
+      "city2": "Kyoto",
+      "value": 6
+    },
+    {
+      "id": "t018",
+      "city1": "Kokura",
+      "city2": "Tsuruga",
+      "value": 8
+    },
+    {
+      "id": "t019",
+      "city1": "Kumamoto",
+      "city2": "Takamatsu",
+      "value": 7
+    },
+    {
+      "id": "t020",
+      "city1": "Kyoto",
+      "city2": "Aomori",
+      "value": 9
+    },
+    {
+      "id": "t021",
+      "city1": "Kyoto",
+      "city2": "Ikebukuro",
+      "value": 12
+    },
+    {
+      "id": "t022",
+      "city1": "Kyoto",
+      "city2": "Narita",
+      "value": 6
+    },
+    {
+      "id": "t023",
+      "city1": "Kyoto",
+      "city2": "Niigata",
+      "value": 5
+    },
+    {
+      "id": "t024",
+      "city1": "Masuda",
+      "city2": "Kyoto",
+      "value": 5
+    },
+    {
+      "id": "t025",
+      "city1": "Masuda",
+      "city2": "Sendai",
+      "value": 16
+    },
+    {
+      "id": "t026",
+      "city1": "Matsumoto",
+      "city2": "Fukushima",
+      "value": 5
+    },
+    {
+      "id": "t027",
+      "city1": "Matsuyama",
+      "city2": "Nagoya",
+      "value": 6
+    },
+    {
+      "id": "t028",
+      "city1": "Miyazaki",
+      "city2": "Kyoto",
+      "value": 12
+    },
+    {
+      "id": "t029",
+      "city1": "Nagano",
+      "city2": "Suitengumae",
+      "value": 6
+    },
+    {
+      "id": "t030",
+      "city1": "Nagasaki",
+      "city2": "Miyazaki",
+      "value": 5
+    },
+    {
+      "id": "t031",
+      "city1": "Nagasaki",
+      "city2": "Nagoya",
+      "value": 10
+    },
+    {
+      "id": "t032",
+      "city1": "Nagasaki",
+      "city2": "Niigata",
+      "value": 16
+    },
+    {
+      "id": "t033",
+      "city1": "Nagoya",
+      "city2": "Iwaki",
+      "value": 8
+    },
+    {
+      "id": "t034",
+      "city1": "Nagoya",
+      "city2": "Shinjo",
+      "value": 7
+    },
+    {
+      "id": "t035",
+      "city1": "Nagoya",
+      "city2": "Shinjuku",
+      "value": 10
+    },
+    {
+      "id": "t036",
+      "city1": "Odawara",
+      "city2": "Narita",
+      "value": 1
+    },
+    {
+      "id": "t037",
+      "city1": "Okayama",
+      "city2": "Matsumoto",
+      "value": 6
+    },
+    {
+      "id": "t038",
+      "city1": "Osaka",
+      "city2": "Akita",
+      "value": 9
+    },
+    {
+      "id": "t039",
+      "city1": "Osaka",
+      "city2": "Fukushima",
+      "value": 7
+    },
+    {
+      "id": "t040",
+      "city1": "Osaka",
+      "city2": "Nagano",
+      "value": 3
+    },
+    {
+      "id": "t041",
+      "city1": "Osaka",
+      "city2": "Shibuya",
+      "value": 13
+    },
+    {
+      "id": "t042",
+      "city1": "Osaka",
+      "city2": "Tokyo",
+      "value": 5
+    },
+    {
+      "id": "t043",
+      "city1": "Sendai",
+      "city2": "Aomori",
+      "value": 4
+    },
+    {
+      "id": "t044",
+      "city1": "Shibuya",
+      "city2": "Ueno",
+      "value": 7
+    },
+    {
+      "id": "t045",
+      "city1": "Shinjuku",
+      "city2": "Asakusa",
+      "value": 10
+    },
+    {
+      "id": "t046",
+      "city1": "Shinjuku",
+      "city2": "Ikebukuro",
+      "value": 4
+    },
+    {
+      "id": "t047",
+      "city1": "Takasaki",
+      "city2": "Morioka",
+      "value": 5
+    },
+    {
+      "id": "t048",
+      "city1": "Tokyo",
+      "city2": "Asakusa",
+      "value": 6
+    },
+    {
+      "id": "t049",
+      "city1": "Tokyo",
+      "city2": "Hakodate",
+      "value": 8
+    },
+    {
+      "id": "t050",
+      "city1": "Tokyo",
+      "city2": "Sendai",
+      "value": 3
+    },
+    {
+      "id": "t051",
+      "city1": "Tokyo",
+      "city2": "Shinjuku",
+      "value": 4
+    },
+    {
+      "id": "t052",
+      "city1": "Tottori",
+      "city2": "Nagoya",
+      "value": 4
+    },
+    {
+      "id": "t053",
+      "city1": "Tottori",
+      "city2": "Tokyo",
+      "value": 9
+    },
+    {
+      "id": "t054",
+      "city1": "Yotsuya",
+      "city2": "Monzen-Nakacho",
+      "value": 7
+    }
+  ]
+}

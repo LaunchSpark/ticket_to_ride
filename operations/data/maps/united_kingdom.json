@@ -1,0 +1,1616 @@
+{
+  "schema_version": 1,
+  "id": "united_kingdom",
+  "meta": {
+    "name": "United Kingdom",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21,
+      "10": 40
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Aberdeen",
+      "kind": "city"
+    },
+    {
+      "id": "Aberystwyth",
+      "kind": "city"
+    },
+    {
+      "id": "Barrow",
+      "kind": "city"
+    },
+    {
+      "id": "Belfast",
+      "kind": "city"
+    },
+    {
+      "id": "Birmingham",
+      "kind": "city"
+    },
+    {
+      "id": "Brighton",
+      "kind": "city"
+    },
+    {
+      "id": "Bristol",
+      "kind": "city"
+    },
+    {
+      "id": "Cambridge",
+      "kind": "city"
+    },
+    {
+      "id": "Cardiff",
+      "kind": "city"
+    },
+    {
+      "id": "Carlisle",
+      "kind": "city"
+    },
+    {
+      "id": "Carmarthen",
+      "kind": "city"
+    },
+    {
+      "id": "Cork",
+      "kind": "city"
+    },
+    {
+      "id": "Dover",
+      "kind": "city"
+    },
+    {
+      "id": "Dublin",
+      "kind": "city"
+    },
+    {
+      "id": "Dundalk",
+      "kind": "city"
+    },
+    {
+      "id": "Dundee",
+      "kind": "city"
+    },
+    {
+      "id": "Edinburgh",
+      "kind": "city"
+    },
+    {
+      "id": "Fort William",
+      "kind": "city"
+    },
+    {
+      "id": "France (Dover)",
+      "kind": "country",
+      "country": "France"
+    },
+    {
+      "id": "France (Southampton)",
+      "kind": "country",
+      "country": "France"
+    },
+    {
+      "id": "Galway",
+      "kind": "city"
+    },
+    {
+      "id": "Glasgow",
+      "kind": "city"
+    },
+    {
+      "id": "Holyhead",
+      "kind": "city"
+    },
+    {
+      "id": "Hull",
+      "kind": "city"
+    },
+    {
+      "id": "Inverness",
+      "kind": "city"
+    },
+    {
+      "id": "Ipswich",
+      "kind": "city"
+    },
+    {
+      "id": "Leeds",
+      "kind": "city"
+    },
+    {
+      "id": "Limerick",
+      "kind": "city"
+    },
+    {
+      "id": "Liverpool",
+      "kind": "city"
+    },
+    {
+      "id": "Llandrindod Wells",
+      "kind": "city"
+    },
+    {
+      "id": "London",
+      "kind": "city"
+    },
+    {
+      "id": "Londonderry",
+      "kind": "city"
+    },
+    {
+      "id": "Manchester",
+      "kind": "city"
+    },
+    {
+      "id": "New York",
+      "kind": "city"
+    },
+    {
+      "id": "Newcastle",
+      "kind": "city"
+    },
+    {
+      "id": "Northampton",
+      "kind": "city"
+    },
+    {
+      "id": "Norwich",
+      "kind": "city"
+    },
+    {
+      "id": "Nottingham",
+      "kind": "city"
+    },
+    {
+      "id": "Penzance",
+      "kind": "city"
+    },
+    {
+      "id": "Plymouth",
+      "kind": "city"
+    },
+    {
+      "id": "Reading",
+      "kind": "city"
+    },
+    {
+      "id": "Rosslare",
+      "kind": "city"
+    },
+    {
+      "id": "Sligo",
+      "kind": "city"
+    },
+    {
+      "id": "Southampton",
+      "kind": "city"
+    },
+    {
+      "id": "Stornoway",
+      "kind": "city"
+    },
+    {
+      "id": "Stranraer",
+      "kind": "city"
+    },
+    {
+      "id": "Tullamore",
+      "kind": "city"
+    },
+    {
+      "id": "Ullapool",
+      "kind": "city"
+    },
+    {
+      "id": "Wick",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Aberdeen-Dundee-1",
+      "city1": "Aberdeen",
+      "city2": "Dundee",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Aberdeen-Edinburgh-1",
+      "city1": "Aberdeen",
+      "city2": "Edinburgh",
+      "length": 4,
+      "cost": "1L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Aberdeen-Inverness-1",
+      "city1": "Aberdeen",
+      "city2": "Inverness",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Aberdeen-Newcastle-1",
+      "city1": "Aberdeen",
+      "city2": "Newcastle",
+      "length": 6,
+      "cost": "1L+5X",
+      "tunnel": false
+    },
+    {
+      "id": "Aberdeen-Wick-1",
+      "city1": "Aberdeen",
+      "city2": "Wick",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Aberystwyth-Carmarthen-1",
+      "city1": "Aberystwyth",
+      "city2": "Carmarthen",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Aberystwyth-Holyhead-1",
+      "city1": "Aberystwyth",
+      "city2": "Holyhead",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Aberystwyth-Llandrindod_Wells-1",
+      "city1": "Aberystwyth",
+      "city2": "Llandrindod Wells",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Aberystwyth-Rosslare-1",
+      "city1": "Aberystwyth",
+      "city2": "Rosslare",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Barrow-Belfast-1",
+      "city1": "Barrow",
+      "city2": "Belfast",
+      "length": 4,
+      "cost": "1L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Barrow-Carlisle-1",
+      "city1": "Barrow",
+      "city2": "Carlisle",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Barrow-Leeds-1",
+      "city1": "Barrow",
+      "city2": "Leeds",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Barrow-Liverpool-1",
+      "city1": "Barrow",
+      "city2": "Liverpool",
+      "length": 1,
+      "cost": "1L",
+      "tunnel": false
+    },
+    {
+      "id": "Belfast-Dundalk-1",
+      "city1": "Belfast",
+      "city2": "Dundalk",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Belfast-Dundalk-2",
+      "city1": "Belfast",
+      "city2": "Dundalk",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Belfast-Londonderry-1",
+      "city1": "Belfast",
+      "city2": "Londonderry",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Belfast-Stranraer-1",
+      "city1": "Belfast",
+      "city2": "Stranraer",
+      "length": 1,
+      "cost": "1L",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Cardiff-1",
+      "city1": "Birmingham",
+      "city2": "Cardiff",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Cardiff-2",
+      "city1": "Birmingham",
+      "city2": "Cardiff",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Llandrindod_Wells-1",
+      "city1": "Birmingham",
+      "city2": "Llandrindod Wells",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Manchester-1",
+      "city1": "Birmingham",
+      "city2": "Manchester",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Manchester-2",
+      "city1": "Birmingham",
+      "city2": "Manchester",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Northampton-1",
+      "city1": "Birmingham",
+      "city2": "Northampton",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Northampton-2",
+      "city1": "Birmingham",
+      "city2": "Northampton",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Nottingham-1",
+      "city1": "Birmingham",
+      "city2": "Nottingham",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Birmingham-Reading-1",
+      "city1": "Birmingham",
+      "city2": "Reading",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Brighton-Dover-1",
+      "city1": "Brighton",
+      "city2": "Dover",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Brighton-London-1",
+      "city1": "Brighton",
+      "city2": "London",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Brighton-Southampton-1",
+      "city1": "Brighton",
+      "city2": "Southampton",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Bristol-Cardiff-1",
+      "city1": "Bristol",
+      "city2": "Cardiff",
+      "length": 1,
+      "cost": "1L",
+      "tunnel": false
+    },
+    {
+      "id": "Bristol-Plymouth-1",
+      "city1": "Bristol",
+      "city2": "Plymouth",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bristol-Reading-1",
+      "city1": "Bristol",
+      "city2": "Reading",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Bristol-Southampton-1",
+      "city1": "Bristol",
+      "city2": "Southampton",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Cambridge-Ipswich-1",
+      "city1": "Cambridge",
+      "city2": "Ipswich",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Cambridge-London-1",
+      "city1": "Cambridge",
+      "city2": "London",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Cambridge-London-2",
+      "city1": "Cambridge",
+      "city2": "London",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Cambridge-Northampton-1",
+      "city1": "Cambridge",
+      "city2": "Northampton",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Cambridge-Norwich-1",
+      "city1": "Cambridge",
+      "city2": "Norwich",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Cambridge-Nottingham-1",
+      "city1": "Cambridge",
+      "city2": "Nottingham",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Cardiff-Carmarthen-1",
+      "city1": "Cardiff",
+      "city2": "Carmarthen",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Cardiff-Llandrindod_Wells-1",
+      "city1": "Cardiff",
+      "city2": "Llandrindod Wells",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Cardiff-Penzance-1",
+      "city1": "Cardiff",
+      "city2": "Penzance",
+      "length": 5,
+      "cost": "1L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Carlisle-Edinburgh-1",
+      "city1": "Carlisle",
+      "city2": "Edinburgh",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Carlisle-Newcastle-1",
+      "city1": "Carlisle",
+      "city2": "Newcastle",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Carlisle-Stranraer-1",
+      "city1": "Carlisle",
+      "city2": "Stranraer",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Carmarthen-Rosslare-1",
+      "city1": "Carmarthen",
+      "city2": "Rosslare",
+      "length": 4,
+      "cost": "1L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Cork-Limerick-1",
+      "city1": "Cork",
+      "city2": "Limerick",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Cork-Penzance-1",
+      "city1": "Cork",
+      "city2": "Penzance",
+      "length": 6,
+      "cost": "2L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Cork-Rosslare-1",
+      "city1": "Cork",
+      "city2": "Rosslare",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Cork-Tullamore-1",
+      "city1": "Cork",
+      "city2": "Tullamore",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Dover-France-1",
+      "city1": "Dover",
+      "city2": "France (Dover)",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Dover-London-1",
+      "city1": "Dover",
+      "city2": "London",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Dublin-Dundalk-1",
+      "city1": "Dublin",
+      "city2": "Dundalk",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Dublin-Dundalk-2",
+      "city1": "Dublin",
+      "city2": "Dundalk",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Dublin-Holyhead-1",
+      "city1": "Dublin",
+      "city2": "Holyhead",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Dublin-Rosslare-1",
+      "city1": "Dublin",
+      "city2": "Rosslare",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Dublin-Rosslare-2",
+      "city1": "Dublin",
+      "city2": "Rosslare",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Dublin-Tullamore-1",
+      "city1": "Dublin",
+      "city2": "Tullamore",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Dublin-Tullamore-2",
+      "city1": "Dublin",
+      "city2": "Tullamore",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Dundalk-Holyhead-1",
+      "city1": "Dundalk",
+      "city2": "Holyhead",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Dundalk-Londonderry-1",
+      "city1": "Dundalk",
+      "city2": "Londonderry",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Dundalk-Sligo-1",
+      "city1": "Dundalk",
+      "city2": "Sligo",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Dundee-Edinburgh-1",
+      "city1": "Dundee",
+      "city2": "Edinburgh",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Dundee-Edinburgh-2",
+      "city1": "Dundee",
+      "city2": "Edinburgh",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Dundee-Fort_William-1",
+      "city1": "Dundee",
+      "city2": "Fort William",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Dundee-Inverness-1",
+      "city1": "Dundee",
+      "city2": "Inverness",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Edinburgh-Glasgow-1",
+      "city1": "Edinburgh",
+      "city2": "Glasgow",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Edinburgh-Glasgow-2",
+      "city1": "Edinburgh",
+      "city2": "Glasgow",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Edinburgh-Newcastle-1",
+      "city1": "Edinburgh",
+      "city2": "Newcastle",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Edinburgh-Newcastle-2",
+      "city1": "Edinburgh",
+      "city2": "Newcastle",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Edinburgh-Stranraer-1",
+      "city1": "Edinburgh",
+      "city2": "Stranraer",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Fort_William-Glasgow-1",
+      "city1": "Fort William",
+      "city2": "Glasgow",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Fort_William-Inverness-1",
+      "city1": "Fort William",
+      "city2": "Inverness",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Fort_William-Londonderry-1",
+      "city1": "Fort William",
+      "city2": "Londonderry",
+      "length": 5,
+      "cost": "1L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Fort_William-Stornoway-1",
+      "city1": "Fort William",
+      "city2": "Stornoway",
+      "length": 5,
+      "cost": "1L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Fort_William-Ullapool-1",
+      "city1": "Fort William",
+      "city2": "Ullapool",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "France-Southampton-1",
+      "city1": "France (Southampton)",
+      "city2": "Southampton",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "France-Southampton-2",
+      "city1": "France (Southampton)",
+      "city2": "Southampton",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Galway-Limerick-1",
+      "city1": "Galway",
+      "city2": "Limerick",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Galway-Sligo-1",
+      "city1": "Galway",
+      "city2": "Sligo",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Galway-Tullamore-1",
+      "city1": "Galway",
+      "city2": "Tullamore",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Galway-Tullamore-2",
+      "city1": "Galway",
+      "city2": "Tullamore",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Glasgow-Londonderry-1",
+      "city1": "Glasgow",
+      "city2": "Londonderry",
+      "length": 4,
+      "cost": "1L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Glasgow-Stranraer-1",
+      "city1": "Glasgow",
+      "city2": "Stranraer",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Holyhead-Liverpool-1",
+      "city1": "Holyhead",
+      "city2": "Liverpool",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Holyhead-Llandrindod_Wells-1",
+      "city1": "Holyhead",
+      "city2": "Llandrindod Wells",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Holyhead-Rosslare-1",
+      "city1": "Holyhead",
+      "city2": "Rosslare",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Hull-Leeds-1",
+      "city1": "Hull",
+      "city2": "Leeds",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Hull-Newcastle-1",
+      "city1": "Hull",
+      "city2": "Newcastle",
+      "length": 5,
+      "cost": "1L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Hull-Norwich-1",
+      "city1": "Hull",
+      "city2": "Norwich",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Hull-Nottingham-1",
+      "city1": "Hull",
+      "city2": "Nottingham",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Inverness-Ullapool-1",
+      "city1": "Inverness",
+      "city2": "Ullapool",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Inverness-Wick-1",
+      "city1": "Inverness",
+      "city2": "Wick",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Ipswich-London-1",
+      "city1": "Ipswich",
+      "city2": "London",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Ipswich-Norwich-1",
+      "city1": "Ipswich",
+      "city2": "Norwich",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Leeds-Liverpool-1",
+      "city1": "Leeds",
+      "city2": "Liverpool",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Leeds-Manchester-1",
+      "city1": "Leeds",
+      "city2": "Manchester",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Leeds-Manchester-2",
+      "city1": "Leeds",
+      "city2": "Manchester",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Leeds-Newcastle-1",
+      "city1": "Leeds",
+      "city2": "Newcastle",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Leeds-Newcastle-2",
+      "city1": "Leeds",
+      "city2": "Newcastle",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Leeds-Nottingham-1",
+      "city1": "Leeds",
+      "city2": "Nottingham",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Limerick-Tullamore-1",
+      "city1": "Limerick",
+      "city2": "Tullamore",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Liverpool-Manchester-1",
+      "city1": "Liverpool",
+      "city2": "Manchester",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Liverpool-Manchester-2",
+      "city1": "Liverpool",
+      "city2": "Manchester",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Llandrindod_Wells-Manchester-1",
+      "city1": "Llandrindod Wells",
+      "city2": "Manchester",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "London-Northampton-1",
+      "city1": "London",
+      "city2": "Northampton",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "London-Northampton-2",
+      "city1": "London",
+      "city2": "Northampton",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "London-Reading-1",
+      "city1": "London",
+      "city2": "Reading",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "London-Southampton-1",
+      "city1": "London",
+      "city2": "Southampton",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "London-Southampton-2",
+      "city1": "London",
+      "city2": "Southampton",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Londonderry-Sligo-1",
+      "city1": "Londonderry",
+      "city2": "Sligo",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Londonderry-Stranraer-1",
+      "city1": "Londonderry",
+      "city2": "Stranraer",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "New_York-Southampton-1",
+      "city1": "New York",
+      "city2": "Southampton",
+      "length": 10,
+      "cost": "3L+7X",
+      "tunnel": false
+    },
+    {
+      "id": "Northampton-Nottingham-1",
+      "city1": "Northampton",
+      "city2": "Nottingham",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Northampton-Reading-1",
+      "city1": "Northampton",
+      "city2": "Reading",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Norwich-Nottingham-1",
+      "city1": "Norwich",
+      "city2": "Nottingham",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Penzance-Plymouth-1",
+      "city1": "Penzance",
+      "city2": "Plymouth",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Penzance-Plymouth-2",
+      "city1": "Penzance",
+      "city2": "Plymouth",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Plymouth-Southampton-1",
+      "city1": "Plymouth",
+      "city2": "Southampton",
+      "length": 5,
+      "cost": "1L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Reading-Southampton-1",
+      "city1": "Reading",
+      "city2": "Southampton",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Rosslare-Tullamore-1",
+      "city1": "Rosslare",
+      "city2": "Tullamore",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Sligo-Tullamore-1",
+      "city1": "Sligo",
+      "city2": "Tullamore",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Stornoway-Ullapool-1",
+      "city1": "Stornoway",
+      "city2": "Ullapool",
+      "length": 1,
+      "cost": "1L",
+      "tunnel": false
+    },
+    {
+      "id": "Stornoway-Wick-1",
+      "city1": "Stornoway",
+      "city2": "Wick",
+      "length": 5,
+      "cost": "2L+3X",
+      "tunnel": false
+    },
+    {
+      "id": "Ullapool-Wick-1",
+      "city1": "Ullapool",
+      "city2": "Wick",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Aberdeen",
+      "city2": "Glasgow",
+      "value": 5
+    },
+    {
+      "id": "t002",
+      "city1": "Aberystwyth",
+      "city2": "Cardiff",
+      "value": 2
+    },
+    {
+      "id": "t003",
+      "city1": "Belfast",
+      "city2": "Dublin",
+      "value": 4
+    },
+    {
+      "id": "t004",
+      "city1": "Belfast",
+      "city2": "Manchester",
+      "value": 9
+    },
+    {
+      "id": "t005",
+      "city1": "Birmingham",
+      "city2": "Cambridge",
+      "value": 2
+    },
+    {
+      "id": "t006",
+      "city1": "Birmingham",
+      "city2": "London",
+      "value": 4
+    },
+    {
+      "id": "t007",
+      "city1": "Bristol",
+      "city2": "Southampton",
+      "value": 2
+    },
+    {
+      "id": "t008",
+      "city1": "Cambridge",
+      "city2": "London",
+      "value": 3
+    },
+    {
+      "id": "t009",
+      "city1": "Cardiff",
+      "city2": "London",
+      "value": 8
+    },
+    {
+      "id": "t010",
+      "city1": "Cardiff",
+      "city2": "Reading",
+      "value": 4
+    },
+    {
+      "id": "t011",
+      "city1": "Cork",
+      "city2": "Leeds",
+      "value": 13
+    },
+    {
+      "id": "t012",
+      "city1": "Dublin",
+      "city2": "Cork",
+      "value": 6
+    },
+    {
+      "id": "t013",
+      "city1": "Dublin",
+      "city2": "London",
+      "value": 15
+    },
+    {
+      "id": "t014",
+      "city1": "Dundalk",
+      "city2": "Carlisle",
+      "value": 7
+    },
+    {
+      "id": "t015",
+      "city1": "Edinburgh",
+      "city2": "Birmingham",
+      "value": 12
+    },
+    {
+      "id": "t016",
+      "city1": "Edinburgh",
+      "city2": "London",
+      "value": 15
+    },
+    {
+      "id": "t017",
+      "city1": "Fort William",
+      "city2": "Edinburgh",
+      "value": 3
+    },
+    {
+      "id": "t018",
+      "city1": "Galway",
+      "city2": "Barrow",
+      "value": 12
+    },
+    {
+      "id": "t019",
+      "city1": "Galway",
+      "city2": "Dublin",
+      "value": 5
+    },
+    {
+      "id": "t020",
+      "city1": "Glasgow",
+      "city2": "Dublin",
+      "value": 9
+    },
+    {
+      "id": "t021",
+      "city1": "Glasgow",
+      "city2": {
+        "country": "France"
+      },
+      "value": 19
+    },
+    {
+      "id": "t022",
+      "city1": "Glasgow",
+      "city2": "Manchester",
+      "value": 11
+    },
+    {
+      "id": "t023",
+      "city1": "Holyhead",
+      "city2": "Cardiff",
+      "value": 4
+    },
+    {
+      "id": "t024",
+      "city1": "Inverness",
+      "city2": "Belfast",
+      "value": 10
+    },
+    {
+      "id": "t025",
+      "city1": "Inverness",
+      "city2": "Leeds",
+      "value": 13
+    },
+    {
+      "id": "t026",
+      "city1": "Leeds",
+      "city2": {
+        "country": "France"
+      },
+      "value": 10
+    },
+    {
+      "id": "t027",
+      "city1": "Leeds",
+      "city2": "London",
+      "value": 6
+    },
+    {
+      "id": "t028",
+      "city1": "Leeds",
+      "city2": "Manchester",
+      "value": 1
+    },
+    {
+      "id": "t029",
+      "city1": "Limerick",
+      "city2": "Cardiff",
+      "value": 12
+    },
+    {
+      "id": "t030",
+      "city1": "Liverpool",
+      "city2": "Hull",
+      "value": 3
+    },
+    {
+      "id": "t031",
+      "city1": "Liverpool",
+      "city2": "Llandrindod Wells",
+      "value": 6
+    },
+    {
+      "id": "t032",
+      "city1": "Liverpool",
+      "city2": "Southampton",
+      "value": 6
+    },
+    {
+      "id": "t033",
+      "city1": "London",
+      "city2": "Brighton",
+      "value": 3
+    },
+    {
+      "id": "t034",
+      "city1": "London",
+      "city2": {
+        "country": "France"
+      },
+      "value": 7
+    },
+    {
+      "id": "t035",
+      "city1": "Londonderry",
+      "city2": "Birmingham",
+      "value": 15
+    },
+    {
+      "id": "t036",
+      "city1": "Londonderry",
+      "city2": "Dublin",
+      "value": 6
+    },
+    {
+      "id": "t037",
+      "city1": "Londonderry",
+      "city2": "Stranraer",
+      "value": 4
+    },
+    {
+      "id": "t038",
+      "city1": "Manchester",
+      "city2": "London",
+      "value": 6
+    },
+    {
+      "id": "t039",
+      "city1": "Manchester",
+      "city2": "Norwich",
+      "value": 6
+    },
+    {
+      "id": "t040",
+      "city1": "Manchester",
+      "city2": "Plymouth",
+      "value": 8
+    },
+    {
+      "id": "t041",
+      "city1": "Newcastle",
+      "city2": "Hull",
+      "value": 3
+    },
+    {
+      "id": "t042",
+      "city1": "Newcastle",
+      "city2": "Southampton",
+      "value": 7
+    },
+    {
+      "id": "t043",
+      "city1": "Northampton",
+      "city2": "Dover",
+      "value": 3
+    },
+    {
+      "id": "t044",
+      "city1": "Norwich",
+      "city2": "Ipswich",
+      "value": 1
+    },
+    {
+      "id": "t045",
+      "city1": "Nottingham",
+      "city2": "Ipswich",
+      "value": 3
+    },
+    {
+      "id": "t046",
+      "city1": "Penzance",
+      "city2": "London",
+      "value": 10
+    },
+    {
+      "id": "t047",
+      "city1": "Plymouth",
+      "city2": "Reading",
+      "value": 5
+    },
+    {
+      "id": "t048",
+      "city1": "Rosslare",
+      "city2": "Aberystwyth",
+      "value": 4
+    },
+    {
+      "id": "t049",
+      "city1": "Rosslare",
+      "city2": "Carmarthen",
+      "value": 6
+    },
+    {
+      "id": "t050",
+      "city1": "Sligo",
+      "city2": "Holyhead",
+      "value": 9
+    },
+    {
+      "id": "t051",
+      "city1": "Southampton",
+      "city2": "London",
+      "value": 4
+    },
+    {
+      "id": "t052",
+      "city1": "Stornoway",
+      "city2": "Aberdeen",
+      "value": 5
+    },
+    {
+      "id": "t053",
+      "city1": "Stornoway",
+      "city2": "Glasgow",
+      "value": 7
+    },
+    {
+      "id": "t054",
+      "city1": "Stranraer",
+      "city2": "Tullamore",
+      "value": 6
+    },
+    {
+      "id": "t055",
+      "city1": "Ullapool",
+      "city2": "Dundee",
+      "value": 4
+    },
+    {
+      "id": "t056",
+      "city1": "Wick",
+      "city2": "Dundee",
+      "value": 4
+    },
+    {
+      "id": "t057",
+      "city1": "Wick",
+      "city2": "Edinburgh",
+      "value": 5
+    }
+  ]
+}

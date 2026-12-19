@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "id": "london",
+  "meta": {
+    "name": "London",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Baker Street",
+      "kind": "city"
+    },
+    {
+      "id": "Big Ben",
+      "kind": "city"
+    },
+    {
+      "id": "Brick Lane",
+      "kind": "city"
+    },
+    {
+      "id": "British Museum",
+      "kind": "city"
+    },
+    {
+      "id": "Buckingham Palace",
+      "kind": "city"
+    },
+    {
+      "id": "Covent Garden",
+      "kind": "city"
+    },
+    {
+      "id": "Elephant & Castle",
+      "kind": "city"
+    },
+    {
+      "id": "Globe Theatre",
+      "kind": "city"
+    },
+    {
+      "id": "Hyde Park",
+      "kind": "city"
+    },
+    {
+      "id": "King's Cross",
+      "kind": "city"
+    },
+    {
+      "id": "Piccadilly Circus",
+      "kind": "city"
+    },
+    {
+      "id": "Regent's Park",
+      "kind": "city"
+    },
+    {
+      "id": "St. Paul's",
+      "kind": "city"
+    },
+    {
+      "id": "The Charterhouse",
+      "kind": "city"
+    },
+    {
+      "id": "Tower of London",
+      "kind": "city"
+    },
+    {
+      "id": "Trafalgar Square",
+      "kind": "city"
+    },
+    {
+      "id": "Waterloo",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Baker_Street-British_Museum-1",
+      "city1": "Baker Street",
+      "city2": "British Museum",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Baker_Street-Hyde_Park-1",
+      "city1": "Baker Street",
+      "city2": "Hyde Park",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Baker_Street-Piccadilly_Circus-1",
+      "city1": "Baker Street",
+      "city2": "Piccadilly Circus",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Baker_Street-Regent's_Park-1",
+      "city1": "Baker Street",
+      "city2": "Regent's Park",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Big_Ben-Buckingham_Palace-1",
+      "city1": "Big Ben",
+      "city2": "Buckingham Palace",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Big_Ben-Elephant_&_Castle-1",
+      "city1": "Big Ben",
+      "city2": "Elephant & Castle",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Big_Ben-Trafalgar_Square-1",
+      "city1": "Big Ben",
+      "city2": "Trafalgar Square",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Big_Ben-Waterloo-1",
+      "city1": "Big Ben",
+      "city2": "Waterloo",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Brick_Lane-St._Paul's-1",
+      "city1": "Brick Lane",
+      "city2": "St. Paul's",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Brick_Lane-The_Charterhouse-1",
+      "city1": "Brick Lane",
+      "city2": "The Charterhouse",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Brick_Lane-Tower_of_London-1",
+      "city1": "Brick Lane",
+      "city2": "Tower of London",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "British_Museum-Covent_Garden-1",
+      "city1": "British Museum",
+      "city2": "Covent Garden",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "British_Museum-Covent_Garden-2",
+      "city1": "British Museum",
+      "city2": "Covent Garden",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "British_Museum-King's_Cross-1",
+      "city1": "British Museum",
+      "city2": "King's Cross",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "British_Museum-Piccadilly_Circus-1",
+      "city1": "British Museum",
+      "city2": "Piccadilly Circus",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "British_Museum-Regent's_Park-1",
+      "city1": "British Museum",
+      "city2": "Regent's Park",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "British_Museum-The_Charterhouse-1",
+      "city1": "British Museum",
+      "city2": "The Charterhouse",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Buckingham_Palace-Hyde_Park-1",
+      "city1": "Buckingham Palace",
+      "city2": "Hyde Park",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Buckingham_Palace-Hyde_Park-2",
+      "city1": "Buckingham Palace",
+      "city2": "Hyde Park",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Buckingham_Palace-Piccadilly_Circus-1",
+      "city1": "Buckingham Palace",
+      "city2": "Piccadilly Circus",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Buckingham_Palace-Trafalgar_Square-1",
+      "city1": "Buckingham Palace",
+      "city2": "Trafalgar Square",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Covent_Garden-Piccadilly_Circus-1",
+      "city1": "Covent Garden",
+      "city2": "Piccadilly Circus",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Covent_Garden-Piccadilly_Circus-2",
+      "city1": "Covent Garden",
+      "city2": "Piccadilly Circus",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Covent_Garden-St._Paul's-1",
+      "city1": "Covent Garden",
+      "city2": "St. Paul's",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Covent_Garden-St._Paul's-2",
+      "city1": "Covent Garden",
+      "city2": "St. Paul's",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Covent_Garden-Trafalgar_Square-1",
+      "city1": "Covent Garden",
+      "city2": "Trafalgar Square",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Covent_Garden-Trafalgar_Square-2",
+      "city1": "Covent Garden",
+      "city2": "Trafalgar Square",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Elephant_&_Castle-Globe_Theatre-1",
+      "city1": "Elephant & Castle",
+      "city2": "Globe Theatre",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Elephant_&_Castle-Tower_of_London-1",
+      "city1": "Elephant & Castle",
+      "city2": "Tower of London",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Elephant_&_Castle-Waterloo-1",
+      "city1": "Elephant & Castle",
+      "city2": "Waterloo",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Globe_Theatre-St._Paul's-1",
+      "city1": "Globe Theatre",
+      "city2": "St. Paul's",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Globe_Theatre-St._Paul's-2",
+      "city1": "Globe Theatre",
+      "city2": "St. Paul's",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Globe_Theatre-Tower_of_London-1",
+      "city1": "Globe Theatre",
+      "city2": "Tower of London",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Globe_Theatre-Waterloo-1",
+      "city1": "Globe Theatre",
+      "city2": "Waterloo",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Hyde_Park-Piccadilly_Circus-1",
+      "city1": "Hyde Park",
+      "city2": "Piccadilly Circus",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Hyde_Park-Piccadilly_Circus-2",
+      "city1": "Hyde Park",
+      "city2": "Piccadilly Circus",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "King's_Cross-Regent's_Park-1",
+      "city1": "King's Cross",
+      "city2": "Regent's Park",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "King's_Cross-The_Charterhouse-1",
+      "city1": "King's Cross",
+      "city2": "The Charterhouse",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Piccadilly_Circus-Trafalgar_Square-1",
+      "city1": "Piccadilly Circus",
+      "city2": "Trafalgar Square",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Piccadilly_Circus-Trafalgar_Square-2",
+      "city1": "Piccadilly Circus",
+      "city2": "Trafalgar Square",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "St._Paul's-The_Charterhouse-1",
+      "city1": "St. Paul's",
+      "city2": "The Charterhouse",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "St._Paul's-Tower_of_London-1",
+      "city1": "St. Paul's",
+      "city2": "Tower of London",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "St._Paul's-Tower_of_London-2",
+      "city1": "St. Paul's",
+      "city2": "Tower of London",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Trafalgar_Square-Waterloo-1",
+      "city1": "Trafalgar Square",
+      "city2": "Waterloo",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "The Charterhouse",
+      "city2": "Big Ben",
+      "value": 5
+    },
+    {
+      "id": "t002",
+      "city1": "British Museum",
+      "city2": "Piccadilly Circus",
+      "value": 2
+    },
+    {
+      "id": "t003",
+      "city1": "Regent's Park",
+      "city2": "Elephant & Castle",
+      "value": 9
+    },
+    {
+      "id": "t004",
+      "city1": "Baker Street",
+      "city2": "Trafalgar Square",
+      "value": 5
+    },
+    {
+      "id": "t005",
+      "city1": "Trafalgar Square",
+      "city2": "Globe Theatre",
+      "value": 4
+    },
+    {
+      "id": "t006",
+      "city1": "Buckingham Palace",
+      "city2": "Elephant & Castle",
+      "value": 5
+    },
+    {
+      "id": "t007",
+      "city1": "Baker Street",
+      "city2": "Tower of London",
+      "value": 11
+    },
+    {
+      "id": "t008",
+      "city1": "Hyde Park",
+      "city2": "Covent Garden",
+      "value": 3
+    },
+    {
+      "id": "t009",
+      "city1": "Brick Lane",
+      "city2": "Buckingham Palace",
+      "value": 9
+    },
+    {
+      "id": "t010",
+      "city1": "King's Cross",
+      "city2": "Tower of London",
+      "value": 7
+    },
+    {
+      "id": "t011",
+      "city1": "British Museum",
+      "city2": "St. Paul's",
+      "value": 4
+    },
+    {
+      "id": "t012",
+      "city1": "Hyde Park",
+      "city2": "St. Paul's",
+      "value": 6
+    },
+    {
+      "id": "t013",
+      "city1": "Regent's Park",
+      "city2": "Piccadilly Circus",
+      "value": 5
+    },
+    {
+      "id": "t014",
+      "city1": "Piccadilly Circus",
+      "city2": "Waterloo",
+      "value": 3
+    },
+    {
+      "id": "t015",
+      "city1": "Big Ben",
+      "city2": "Tower of London",
+      "value": 6
+    },
+    {
+      "id": "t016",
+      "city1": "Covent Garden",
+      "city2": "Tower of London",
+      "value": 6
+    },
+    {
+      "id": "t017",
+      "city1": "King's Cross",
+      "city2": "Buckingham Palace",
+      "value": 6
+    },
+    {
+      "id": "t018",
+      "city1": "British Museum",
+      "city2": "Waterloo",
+      "value": 4
+    },
+    {
+      "id": "t019",
+      "city1": "Globe Theatre",
+      "city2": "Brick Lane",
+      "value": 4
+    },
+    {
+      "id": "t020",
+      "city1": "Trafalgar Square",
+      "city2": "St. Paul's",
+      "value": 4
+    }
+  ]
+}

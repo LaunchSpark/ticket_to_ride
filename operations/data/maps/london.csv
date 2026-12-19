@@ -1,0 +1,45 @@
+city1,city2,Distance,Color,Locomotives,Tunnel,Cost
+Baker Street,British Museum,4,O,0,false
+Baker Street,Hyde Park,4,B,0,false
+Baker Street,Piccadilly Circus,4,X,0,false
+Baker Street,Regent's Park,2,U,0,false
+Big Ben,Buckingham Palace,2,G,0,false
+Big Ben,Elephant & Castle,3,Y,0,false
+Big Ben,Trafalgar Square,1,X,0,false
+Big Ben,Waterloo,1,U,0,false
+Brick Lane,St. Paul's,3,O,0,false
+Brick Lane,The Charterhouse,3,G,0,false
+Brick Lane,Tower of London,3,U,0,false
+British Museum,Covent Garden,1,X,0,false
+British Museum,Covent Garden,1,X,0,false
+British Museum,King's Cross,2,B,0,false
+British Museum,Piccadilly Circus,2,X,0,false
+British Museum,Regent's Park,3,Y,0,false
+British Museum,The Charterhouse,4,U,0,false
+Buckingham Palace,Hyde Park,1,O,0,false
+Buckingham Palace,Hyde Park,1,Y,0,false
+Buckingham Palace,Piccadilly Circus,2,P,0,false
+Buckingham Palace,Trafalgar Square,2,X,0,false
+Covent Garden,Piccadilly Circus,1,G,0,false
+Covent Garden,Piccadilly Circus,1,Y,0,false
+Covent Garden,St. Paul's,3,X,0,false
+Covent Garden,St. Paul's,3,X,0,false
+Covent Garden,Trafalgar Square,1,B,0,false
+Covent Garden,Trafalgar Square,1,P,0,false
+Elephant & Castle,Globe Theatre,2,G,0,false
+Elephant & Castle,Tower of London,4,B,0,false
+Elephant & Castle,Waterloo,2,O,0,false
+Globe Theatre,St. Paul's,1,X,0,false
+Globe Theatre,St. Paul's,1,X,0,false
+Globe Theatre,Tower of London,3,X,0,false
+Globe Theatre,Waterloo,2,P,0,false
+Hyde Park,Piccadilly Circus,2,X,0,false
+Hyde Park,Piccadilly Circus,2,X,0,false
+King's Cross,Regent's Park,3,G,0,false
+King's Cross,The Charterhouse,3,P,0,false
+Piccadilly Circus,Trafalgar Square,1,O,0,false
+Piccadilly Circus,Trafalgar Square,1,U,0,false
+St. Paul's,The Charterhouse,1,B,0,false
+St. Paul's,Tower of London,3,P,0,false
+St. Paul's,Tower of London,3,Y,0,false
+Trafalgar Square,Waterloo,2,X,0,false

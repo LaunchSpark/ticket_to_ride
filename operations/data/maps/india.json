@@ -1,0 +1,1437 @@
+{
+  "schema_version": 1,
+  "id": "india",
+  "meta": {
+    "name": "India",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Agra",
+      "kind": "city"
+    },
+    {
+      "id": "Ahmadabad",
+      "kind": "city"
+    },
+    {
+      "id": "Ambala",
+      "kind": "city"
+    },
+    {
+      "id": "Bareilly",
+      "kind": "city"
+    },
+    {
+      "id": "Bezwada",
+      "kind": "city"
+    },
+    {
+      "id": "Bhatinda",
+      "kind": "city"
+    },
+    {
+      "id": "Bhopal",
+      "kind": "city"
+    },
+    {
+      "id": "Bilaspur",
+      "kind": "city"
+    },
+    {
+      "id": "Bombay",
+      "kind": "city"
+    },
+    {
+      "id": "Calcutta",
+      "kind": "city"
+    },
+    {
+      "id": "Calicut",
+      "kind": "city"
+    },
+    {
+      "id": "Chittagong",
+      "kind": "city"
+    },
+    {
+      "id": "Delhi",
+      "kind": "city"
+    },
+    {
+      "id": "Dhubri",
+      "kind": "city"
+    },
+    {
+      "id": "Erode",
+      "kind": "city"
+    },
+    {
+      "id": "Guntakal",
+      "kind": "city"
+    },
+    {
+      "id": "Indur",
+      "kind": "city"
+    },
+    {
+      "id": "Jacobabad",
+      "kind": "city"
+    },
+    {
+      "id": "Jaipur",
+      "kind": "city"
+    },
+    {
+      "id": "Jodhpur",
+      "kind": "city"
+    },
+    {
+      "id": "Jorhat",
+      "kind": "city"
+    },
+    {
+      "id": "Karachi",
+      "kind": "city"
+    },
+    {
+      "id": "Katni",
+      "kind": "city"
+    },
+    {
+      "id": "Khandwa",
+      "kind": "city"
+    },
+    {
+      "id": "Lahore",
+      "kind": "city"
+    },
+    {
+      "id": "Lucknow",
+      "kind": "city"
+    },
+    {
+      "id": "Madras",
+      "kind": "city"
+    },
+    {
+      "id": "Mangalore",
+      "kind": "city"
+    },
+    {
+      "id": "Manmad",
+      "kind": "city"
+    },
+    {
+      "id": "Mormugao",
+      "kind": "city"
+    },
+    {
+      "id": "Patna",
+      "kind": "city"
+    },
+    {
+      "id": "Peshawar",
+      "kind": "city"
+    },
+    {
+      "id": "Poona",
+      "kind": "city"
+    },
+    {
+      "id": "Quilon",
+      "kind": "city"
+    },
+    {
+      "id": "Raipur",
+      "kind": "city"
+    },
+    {
+      "id": "Ratlam",
+      "kind": "city"
+    },
+    {
+      "id": "Rohri",
+      "kind": "city"
+    },
+    {
+      "id": "Wadi",
+      "kind": "city"
+    },
+    {
+      "id": "Waltain",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Agra-Bhopal-1",
+      "city1": "Agra",
+      "city2": "Bhopal",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Bhopal-2",
+      "city1": "Agra",
+      "city2": "Bhopal",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Delhi-1",
+      "city1": "Agra",
+      "city2": "Delhi",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Jaipur-1",
+      "city1": "Agra",
+      "city2": "Jaipur",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Jaipur-2",
+      "city1": "Agra",
+      "city2": "Jaipur",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Katni-1",
+      "city1": "Agra",
+      "city2": "Katni",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Lucknow-1",
+      "city1": "Agra",
+      "city2": "Lucknow",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Ahmadabad-Bombay-1",
+      "city1": "Ahmadabad",
+      "city2": "Bombay",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Ahmadabad-Jodhpur-1",
+      "city1": "Ahmadabad",
+      "city2": "Jodhpur",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Ahmadabad-Jodhpur-2",
+      "city1": "Ahmadabad",
+      "city2": "Jodhpur",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Ahmadabad-Khandwa-1",
+      "city1": "Ahmadabad",
+      "city2": "Khandwa",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ahmadabad-Ratlam-1",
+      "city1": "Ahmadabad",
+      "city2": "Ratlam",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Ambala-Bareilly-1",
+      "city1": "Ambala",
+      "city2": "Bareilly",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Ambala-Bhatinda-1",
+      "city1": "Ambala",
+      "city2": "Bhatinda",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Ambala-Bhatinda-2",
+      "city1": "Ambala",
+      "city2": "Bhatinda",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ambala-Delhi-1",
+      "city1": "Ambala",
+      "city2": "Delhi",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Ambala-Delhi-2",
+      "city1": "Ambala",
+      "city2": "Delhi",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Ambala-Lahore-1",
+      "city1": "Ambala",
+      "city2": "Lahore",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Bareilly-Delhi-1",
+      "city1": "Bareilly",
+      "city2": "Delhi",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Bareilly-Lucknow-1",
+      "city1": "Bareilly",
+      "city2": "Lucknow",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Bareilly-Patna-1",
+      "city1": "Bareilly",
+      "city2": "Patna",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Bezwada-Guntakal-1",
+      "city1": "Bezwada",
+      "city2": "Guntakal",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Bezwada-Indur-1",
+      "city1": "Bezwada",
+      "city2": "Indur",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Bezwada-Indur-2",
+      "city1": "Bezwada",
+      "city2": "Indur",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bezwada-Madras-1",
+      "city1": "Bezwada",
+      "city2": "Madras",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Bezwada-Waltain-1",
+      "city1": "Bezwada",
+      "city2": "Waltain",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Bezwada-Waltain-2",
+      "city1": "Bezwada",
+      "city2": "Waltain",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Bhatinda-Delhi-1",
+      "city1": "Bhatinda",
+      "city2": "Delhi",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Bhatinda-Jodhpur-1",
+      "city1": "Bhatinda",
+      "city2": "Jodhpur",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Bhatinda-Lahore-1",
+      "city1": "Bhatinda",
+      "city2": "Lahore",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Bhatinda-Lahore-2",
+      "city1": "Bhatinda",
+      "city2": "Lahore",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Bhatinda-Rohri-1",
+      "city1": "Bhatinda",
+      "city2": "Rohri",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Bhopal-Bilaspur-1",
+      "city1": "Bhopal",
+      "city2": "Bilaspur",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Bhopal-Bilaspur-2",
+      "city1": "Bhopal",
+      "city2": "Bilaspur",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Bhopal-Khandwa-1",
+      "city1": "Bhopal",
+      "city2": "Khandwa",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Bhopal-Ratlam-1",
+      "city1": "Bhopal",
+      "city2": "Ratlam",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Bilaspur-Calcutta-1",
+      "city1": "Bilaspur",
+      "city2": "Calcutta",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bilaspur-Katni-1",
+      "city1": "Bilaspur",
+      "city2": "Katni",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Bilaspur-Katni-2",
+      "city1": "Bilaspur",
+      "city2": "Katni",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Bilaspur-Raipur-1",
+      "city1": "Bilaspur",
+      "city2": "Raipur",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Bilaspur-Raipur-2",
+      "city1": "Bilaspur",
+      "city2": "Raipur",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Calicut-1",
+      "city1": "Bombay",
+      "city2": "Calicut",
+      "length": 6,
+      "cost": "2L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Karachi-1",
+      "city1": "Bombay",
+      "city2": "Karachi",
+      "length": 6,
+      "cost": "2L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Karachi-2",
+      "city1": "Bombay",
+      "city2": "Karachi",
+      "length": 6,
+      "cost": "2L+4X",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Manmad-1",
+      "city1": "Bombay",
+      "city2": "Manmad",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Mormugao-1",
+      "city1": "Bombay",
+      "city2": "Mormugao",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Poona-1",
+      "city1": "Bombay",
+      "city2": "Poona",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Chittagong-1",
+      "city1": "Calcutta",
+      "city2": "Chittagong",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Chittagong-2",
+      "city1": "Calcutta",
+      "city2": "Chittagong",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Dhubri-1",
+      "city1": "Calcutta",
+      "city2": "Dhubri",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Dhubri-2",
+      "city1": "Calcutta",
+      "city2": "Dhubri",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Madras-1",
+      "city1": "Calcutta",
+      "city2": "Madras",
+      "length": 8,
+      "cost": "2L+6X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Patna-1",
+      "city1": "Calcutta",
+      "city2": "Patna",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Raipur-1",
+      "city1": "Calcutta",
+      "city2": "Raipur",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Waltain-1",
+      "city1": "Calcutta",
+      "city2": "Waltain",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "Calicut-Erode-1",
+      "city1": "Calicut",
+      "city2": "Erode",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Calicut-Erode-2",
+      "city1": "Calicut",
+      "city2": "Erode",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Calicut-Mangalore-1",
+      "city1": "Calicut",
+      "city2": "Mangalore",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Calicut-Mangalore-2",
+      "city1": "Calicut",
+      "city2": "Mangalore",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Calicut-Quilon-1",
+      "city1": "Calicut",
+      "city2": "Quilon",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Calicut-Quilon-2",
+      "city1": "Calicut",
+      "city2": "Quilon",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Chittagong-Dhubri-1",
+      "city1": "Chittagong",
+      "city2": "Dhubri",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Chittagong-Jorhat-1",
+      "city1": "Chittagong",
+      "city2": "Jorhat",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Delhi-Jaipur-1",
+      "city1": "Delhi",
+      "city2": "Jaipur",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Delhi-Lucknow-1",
+      "city1": "Delhi",
+      "city2": "Lucknow",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Dhubri-Jorhat-1",
+      "city1": "Dhubri",
+      "city2": "Jorhat",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Dhubri-Jorhat-2",
+      "city1": "Dhubri",
+      "city2": "Jorhat",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Dhubri-Patna-1",
+      "city1": "Dhubri",
+      "city2": "Patna",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Dhubri-Patna-2",
+      "city1": "Dhubri",
+      "city2": "Patna",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Erode-Madras-1",
+      "city1": "Erode",
+      "city2": "Madras",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Erode-Madras-2",
+      "city1": "Erode",
+      "city2": "Madras",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Erode-Quilon-1",
+      "city1": "Erode",
+      "city2": "Quilon",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Guntakal-Madras-1",
+      "city1": "Guntakal",
+      "city2": "Madras",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Guntakal-Mangalore-1",
+      "city1": "Guntakal",
+      "city2": "Mangalore",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Guntakal-Mormugao-1",
+      "city1": "Guntakal",
+      "city2": "Mormugao",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Guntakal-Wadi-1",
+      "city1": "Guntakal",
+      "city2": "Wadi",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Guntakal-Wadi-2",
+      "city1": "Guntakal",
+      "city2": "Wadi",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Indur-Manmad-1",
+      "city1": "Indur",
+      "city2": "Manmad",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Indur-Wadi-1",
+      "city1": "Indur",
+      "city2": "Wadi",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Jacobabad-Karachi-1",
+      "city1": "Jacobabad",
+      "city2": "Karachi",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Jacobabad-Lahore-1",
+      "city1": "Jacobabad",
+      "city2": "Lahore",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Jacobabad-Peshawar-1",
+      "city1": "Jacobabad",
+      "city2": "Peshawar",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Jacobabad-Peshawar-2",
+      "city1": "Jacobabad",
+      "city2": "Peshawar",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Jacobabad-Rohri-1",
+      "city1": "Jacobabad",
+      "city2": "Rohri",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Jacobabad-Rohri-2",
+      "city1": "Jacobabad",
+      "city2": "Rohri",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Jaipur-Jodhpur-1",
+      "city1": "Jaipur",
+      "city2": "Jodhpur",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Jaipur-Ratlam-1",
+      "city1": "Jaipur",
+      "city2": "Ratlam",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Jaipur-Ratlam-2",
+      "city1": "Jaipur",
+      "city2": "Ratlam",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Jodhpur-Karachi-1",
+      "city1": "Jodhpur",
+      "city2": "Karachi",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Karachi-Rohri-1",
+      "city1": "Karachi",
+      "city2": "Rohri",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Katni-Lucknow-1",
+      "city1": "Katni",
+      "city2": "Lucknow",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Katni-Lucknow-2",
+      "city1": "Katni",
+      "city2": "Lucknow",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Katni-Patna-1",
+      "city1": "Katni",
+      "city2": "Patna",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Katni-Patna-2",
+      "city1": "Katni",
+      "city2": "Patna",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Khandwa-Manmad-1",
+      "city1": "Khandwa",
+      "city2": "Manmad",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Khandwa-Raipur-1",
+      "city1": "Khandwa",
+      "city2": "Raipur",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": false
+    },
+    {
+      "id": "Khandwa-Ratlam-1",
+      "city1": "Khandwa",
+      "city2": "Ratlam",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Lahore-Peshawar-1",
+      "city1": "Lahore",
+      "city2": "Peshawar",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Lahore-Peshawar-2",
+      "city1": "Lahore",
+      "city2": "Peshawar",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Madras-Mangalore-1",
+      "city1": "Madras",
+      "city2": "Mangalore",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Madras-Waltain-1",
+      "city1": "Madras",
+      "city2": "Waltain",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Mangalore-Mormugao-1",
+      "city1": "Mangalore",
+      "city2": "Mormugao",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Manmad-Poona-1",
+      "city1": "Manmad",
+      "city2": "Poona",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Mormugao-Poona-1",
+      "city1": "Mormugao",
+      "city2": "Poona",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Mormugao-Wadi-1",
+      "city1": "Mormugao",
+      "city2": "Wadi",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Poona-Wadi-1",
+      "city1": "Poona",
+      "city2": "Wadi",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Raipur-Waltain-1",
+      "city1": "Raipur",
+      "city2": "Waltain",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Raipur-Waltain-2",
+      "city1": "Raipur",
+      "city2": "Waltain",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Agra",
+      "city2": "Jorhat",
+      "value": 8
+    },
+    {
+      "id": "t002",
+      "city1": "Ahmadabad",
+      "city2": "Calicut",
+      "value": 7
+    },
+    {
+      "id": "t003",
+      "city1": "Ambala",
+      "city2": "Mormugao",
+      "value": 10
+    },
+    {
+      "id": "t004",
+      "city1": "Ambala",
+      "city2": "Ratlam",
+      "value": 5
+    },
+    {
+      "id": "t005",
+      "city1": "Ambala",
+      "city2": "Waltain",
+      "value": 9
+    },
+    {
+      "id": "t006",
+      "city1": "Bareilly",
+      "city2": "Ahmadabad",
+      "value": 5
+    },
+    {
+      "id": "t007",
+      "city1": "Bareilly",
+      "city2": "Calcutta",
+      "value": 6
+    },
+    {
+      "id": "t008",
+      "city1": "Bareilly",
+      "city2": "Guntakal",
+      "value": 10
+    },
+    {
+      "id": "t009",
+      "city1": "Bhatinda",
+      "city2": "Bezwada",
+      "value": 13
+    },
+    {
+      "id": "t010",
+      "city1": "Bhatinda",
+      "city2": "Bilaspur",
+      "value": 7
+    },
+    {
+      "id": "t011",
+      "city1": "Bhatinda",
+      "city2": "Manmad",
+      "value": 9
+    },
+    {
+      "id": "t012",
+      "city1": "Bhopal",
+      "city2": "Calcutta",
+      "value": 6
+    },
+    {
+      "id": "t013",
+      "city1": "Bhopal",
+      "city2": "Mormugao",
+      "value": 5
+    },
+    {
+      "id": "t014",
+      "city1": "Bilaspur",
+      "city2": "Calicut",
+      "value": 10
+    },
+    {
+      "id": "t015",
+      "city1": "Bilaspur",
+      "city2": "Dhubri",
+      "value": 5
+    },
+    {
+      "id": "t016",
+      "city1": "Bombay",
+      "city2": "Bezwada",
+      "value": 5
+    },
+    {
+      "id": "t017",
+      "city1": "Bombay",
+      "city2": "Quilon",
+      "value": 6
+    },
+    {
+      "id": "t018",
+      "city1": "Calcutta",
+      "city2": "Erode",
+      "value": 9
+    },
+    {
+      "id": "t019",
+      "city1": "Calcutta",
+      "city2": "Indur",
+      "value": 8
+    },
+    {
+      "id": "t020",
+      "city1": "Chittagong",
+      "city2": "Wadi",
+      "value": 11
+    },
+    {
+      "id": "t021",
+      "city1": "Delhi",
+      "city2": "Calicut",
+      "value": 11
+    },
+    {
+      "id": "t022",
+      "city1": "Delhi",
+      "city2": "Chittagong",
+      "value": 9
+    },
+    {
+      "id": "t023",
+      "city1": "Delhi",
+      "city2": "Indur",
+      "value": 9
+    },
+    {
+      "id": "t024",
+      "city1": "Dhubri",
+      "city2": "Mangalore",
+      "value": 12
+    },
+    {
+      "id": "t025",
+      "city1": "Guntakal",
+      "city2": "Raipur",
+      "value": 7
+    },
+    {
+      "id": "t026",
+      "city1": "Jacobabad",
+      "city2": "Bombay",
+      "value": 10
+    },
+    {
+      "id": "t027",
+      "city1": "Jacobabad",
+      "city2": "Calcutta",
+      "value": 13
+    },
+    {
+      "id": "t028",
+      "city1": "Jacobabad",
+      "city2": "Ratlam",
+      "value": 9
+    },
+    {
+      "id": "t029",
+      "city1": "Jaipur",
+      "city2": "Patna",
+      "value": 5
+    },
+    {
+      "id": "t030",
+      "city1": "Jaipur",
+      "city2": "Poona",
+      "value": 5
+    },
+    {
+      "id": "t031",
+      "city1": "Jaipur",
+      "city2": "Raipur",
+      "value": 5
+    },
+    {
+      "id": "t032",
+      "city1": "Jodhpur",
+      "city2": "Guntakal",
+      "value": 9
+    },
+    {
+      "id": "t033",
+      "city1": "Jodhpur",
+      "city2": "Khandwa",
+      "value": 5
+    },
+    {
+      "id": "t034",
+      "city1": "Jodhpur",
+      "city2": "Lucknow",
+      "value": 5
+    },
+    {
+      "id": "t035",
+      "city1": "Jorhat",
+      "city2": "Bombay",
+      "value": 13
+    },
+    {
+      "id": "t036",
+      "city1": "Karachi",
+      "city2": "Ahmadabad",
+      "value": 6
+    },
+    {
+      "id": "t037",
+      "city1": "Karachi",
+      "city2": "Delhi",
+      "value": 7
+    },
+    {
+      "id": "t038",
+      "city1": "Karachi",
+      "city2": "Poona",
+      "value": 7
+    },
+    {
+      "id": "t039",
+      "city1": "Katni",
+      "city2": "Khandwa",
+      "value": 5
+    },
+    {
+      "id": "t040",
+      "city1": "Katni",
+      "city2": "Wadi",
+      "value": 8
+    },
+    {
+      "id": "t041",
+      "city1": "Katni",
+      "city2": "Waltain",
+      "value": 5
+    },
+    {
+      "id": "t042",
+      "city1": "Khandwa",
+      "city2": "Chittagong",
+      "value": 10
+    },
+    {
+      "id": "t043",
+      "city1": "Lahore",
+      "city2": "Delhi",
+      "value": 5
+    },
+    {
+      "id": "t044",
+      "city1": "Lahore",
+      "city2": "Dhubri",
+      "value": 12
+    },
+    {
+      "id": "t045",
+      "city1": "Lahore",
+      "city2": "Wadi",
+      "value": 13
+    },
+    {
+      "id": "t046",
+      "city1": "Lucknow",
+      "city2": "Bombay",
+      "value": 7
+    },
+    {
+      "id": "t047",
+      "city1": "Lucknow",
+      "city2": "Erode",
+      "value": 11
+    },
+    {
+      "id": "t048",
+      "city1": "Madras",
+      "city2": "Quilon",
+      "value": 6
+    },
+    {
+      "id": "t049",
+      "city1": "Manmad",
+      "city2": "Erode",
+      "value": 7
+    },
+    {
+      "id": "t050",
+      "city1": "Patna",
+      "city2": "Madras",
+      "value": 9
+    },
+    {
+      "id": "t051",
+      "city1": "Patna",
+      "city2": "Mormugao",
+      "value": 10
+    },
+    {
+      "id": "t052",
+      "city1": "Peshawar",
+      "city2": "Bhopal",
+      "value": 9
+    },
+    {
+      "id": "t053",
+      "city1": "Peshawar",
+      "city2": "Madras",
+      "value": 17
+    },
+    {
+      "id": "t054",
+      "city1": "Raipur",
+      "city2": "Manmad",
+      "value": 5
+    },
+    {
+      "id": "t055",
+      "city1": "Ratlam",
+      "city2": "Bezwada",
+      "value": 8
+    },
+    {
+      "id": "t056",
+      "city1": "Rohri",
+      "city2": "Agra",
+      "value": 7
+    },
+    {
+      "id": "t057",
+      "city1": "Rohri",
+      "city2": "Mangalore",
+      "value": 12
+    },
+    {
+      "id": "t058",
+      "city1": "Waltain",
+      "city2": "Mangalore",
+      "value": 6
+    }
+  ]
+}

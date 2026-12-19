@@ -1,0 +1,1305 @@
+{
+  "schema_version": 1,
+  "id": "switzerland",
+  "meta": {
+    "name": "Switzerland",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Baden",
+      "kind": "city"
+    },
+    {
+      "id": "Basel",
+      "kind": "city"
+    },
+    {
+      "id": "Bellinzona",
+      "kind": "city"
+    },
+    {
+      "id": "Bern",
+      "kind": "city"
+    },
+    {
+      "id": "Brig",
+      "kind": "city"
+    },
+    {
+      "id": "Brusio",
+      "kind": "city"
+    },
+    {
+      "id": "Chur",
+      "kind": "city"
+    },
+    {
+      "id": "Davos",
+      "kind": "city"
+    },
+    {
+      "id": "Delémont",
+      "kind": "city"
+    },
+    {
+      "id": "Deutschland (Basel)",
+      "kind": "country",
+      "country": "Deutschland"
+    },
+    {
+      "id": "Deutschland (Kreuzlingen)",
+      "kind": "country",
+      "country": "Deutschland"
+    },
+    {
+      "id": "Deutschland (Schaffhausen)",
+      "kind": "country",
+      "country": "Deutschland"
+    },
+    {
+      "id": "Deutschland (St.Gallen)",
+      "kind": "country",
+      "country": "Deutschland"
+    },
+    {
+      "id": "France (Delémont)",
+      "kind": "country",
+      "country": "France"
+    },
+    {
+      "id": "France (Genève)",
+      "kind": "country",
+      "country": "France"
+    },
+    {
+      "id": "France (La Chaux-de-fonds)",
+      "kind": "country",
+      "country": "France"
+    },
+    {
+      "id": "France (Martigny)",
+      "kind": "country",
+      "country": "France"
+    },
+    {
+      "id": "Fribourg",
+      "kind": "city"
+    },
+    {
+      "id": "Genève",
+      "kind": "city"
+    },
+    {
+      "id": "Interlaken",
+      "kind": "city"
+    },
+    {
+      "id": "Italia (Brig)",
+      "kind": "country",
+      "country": "Italia"
+    },
+    {
+      "id": "Italia (Brusio)",
+      "kind": "country",
+      "country": "Italia"
+    },
+    {
+      "id": "Italia (Davos)",
+      "kind": "country",
+      "country": "Italia"
+    },
+    {
+      "id": "Italia (Locarno)",
+      "kind": "country",
+      "country": "Italia"
+    },
+    {
+      "id": "Italia (Lugano)",
+      "kind": "country",
+      "country": "Italia"
+    },
+    {
+      "id": "Kreuzlingen",
+      "kind": "city"
+    },
+    {
+      "id": "La Chaux-de-fonds",
+      "kind": "city"
+    },
+    {
+      "id": "Lausanne",
+      "kind": "city"
+    },
+    {
+      "id": "Locarno",
+      "kind": "city"
+    },
+    {
+      "id": "Lugano",
+      "kind": "city"
+    },
+    {
+      "id": "Luzern",
+      "kind": "city"
+    },
+    {
+      "id": "Martigny",
+      "kind": "city"
+    },
+    {
+      "id": "Neuchâtel",
+      "kind": "city"
+    },
+    {
+      "id": "Olten",
+      "kind": "city"
+    },
+    {
+      "id": "Pfäffikon",
+      "kind": "city"
+    },
+    {
+      "id": "Sargans",
+      "kind": "city"
+    },
+    {
+      "id": "Schaffhausen",
+      "kind": "city"
+    },
+    {
+      "id": "Schwyz",
+      "kind": "city"
+    },
+    {
+      "id": "Sion",
+      "kind": "city"
+    },
+    {
+      "id": "Solothurn",
+      "kind": "city"
+    },
+    {
+      "id": "St.Gallen",
+      "kind": "city"
+    },
+    {
+      "id": "Vaduz",
+      "kind": "city"
+    },
+    {
+      "id": "Wassen",
+      "kind": "city"
+    },
+    {
+      "id": "Winterthur",
+      "kind": "city"
+    },
+    {
+      "id": "Yverdon",
+      "kind": "city"
+    },
+    {
+      "id": "Zug",
+      "kind": "city"
+    },
+    {
+      "id": "Zürich",
+      "kind": "city"
+    },
+    {
+      "id": "Österreich (Davos)",
+      "kind": "country",
+      "country": "Österreich"
+    },
+    {
+      "id": "Österreich (St.Gallen)",
+      "kind": "country",
+      "country": "Österreich"
+    },
+    {
+      "id": "Österreich (Vaduz)",
+      "kind": "country",
+      "country": "Österreich"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Baden-Zürich-1",
+      "city1": "Baden",
+      "city2": "Zürich",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Basel-Baden-1",
+      "city1": "Basel",
+      "city2": "Baden",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": true
+    },
+    {
+      "id": "Basel-Delémont-1",
+      "city1": "Basel",
+      "city2": "Delémont",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": true
+    },
+    {
+      "id": "Basel-Deutschland-1",
+      "city1": "Basel",
+      "city2": "Deutschland (Basel)",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": true
+    },
+    {
+      "id": "Basel-Olten-1",
+      "city1": "Basel",
+      "city2": "Olten",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": true
+    },
+    {
+      "id": "Bellinzona-Lugano-1",
+      "city1": "Bellinzona",
+      "city2": "Lugano",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": true
+    },
+    {
+      "id": "Bellinzona-Lugano-2",
+      "city1": "Bellinzona",
+      "city2": "Lugano",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": true
+    },
+    {
+      "id": "Bern-Interlaken-1",
+      "city1": "Bern",
+      "city2": "Interlaken",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Bern-Luzern-1",
+      "city1": "Bern",
+      "city2": "Luzern",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Bern-Luzern-2",
+      "city1": "Bern",
+      "city2": "Luzern",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Bern-Solothurn-1",
+      "city1": "Bern",
+      "city2": "Solothurn",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Brig-Interlaken-1",
+      "city1": "Brig",
+      "city2": "Interlaken",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": true
+    },
+    {
+      "id": "Brig-Italia-1",
+      "city1": "Brig",
+      "city2": "Italia (Brig)",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": true
+    },
+    {
+      "id": "Brig-Locarno-1",
+      "city1": "Brig",
+      "city2": "Locarno",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": true
+    },
+    {
+      "id": "Brig-Wassen-1",
+      "city1": "Brig",
+      "city2": "Wassen",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": true
+    },
+    {
+      "id": "Brusio-Italia-1",
+      "city1": "Brusio",
+      "city2": "Italia (Brusio)",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": true
+    },
+    {
+      "id": "Chur-Brusio-1",
+      "city1": "Chur",
+      "city2": "Brusio",
+      "length": 5,
+      "cost": "5X",
+      "tunnel": true
+    },
+    {
+      "id": "Chur-Davos-1",
+      "city1": "Chur",
+      "city2": "Davos",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": true
+    },
+    {
+      "id": "Chur-Wassen-1",
+      "city1": "Chur",
+      "city2": "Wassen",
+      "length": 5,
+      "cost": "5X",
+      "tunnel": true
+    },
+    {
+      "id": "Davos-Brusio-1",
+      "city1": "Davos",
+      "city2": "Brusio",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": true
+    },
+    {
+      "id": "Davos-Italia-1",
+      "city1": "Davos",
+      "city2": "Italia (Davos)",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": true
+    },
+    {
+      "id": "Davos-Österreich-1",
+      "city1": "Davos",
+      "city2": "Österreich (Davos)",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": true
+    },
+    {
+      "id": "Delémont-France-1",
+      "city1": "Delémont",
+      "city2": "France (Delémont)",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": true
+    },
+    {
+      "id": "Delémont-La_Chaux-de-fonds-1",
+      "city1": "Delémont",
+      "city2": "La Chaux-de-fonds",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": true
+    },
+    {
+      "id": "Delémont-Solothurn-1",
+      "city1": "Delémont",
+      "city2": "Solothurn",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": true
+    },
+    {
+      "id": "Fribourg-Bern-1",
+      "city1": "Fribourg",
+      "city2": "Bern",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Fribourg-Bern-2",
+      "city1": "Fribourg",
+      "city2": "Bern",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Genève-France-1",
+      "city1": "Genève",
+      "city2": "France (Genève)",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Genève-Lausanne-1",
+      "city1": "Genève",
+      "city2": "Lausanne",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Genève-Lausanne-2",
+      "city1": "Genève",
+      "city2": "Lausanne",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Interlaken-Luzern-1",
+      "city1": "Interlaken",
+      "city2": "Luzern",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Kreuzlingen-Deutschland-1",
+      "city1": "Kreuzlingen",
+      "city2": "Deutschland (Kreuzlingen)",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Kreuzlingen-Deutschland-2",
+      "city1": "Kreuzlingen",
+      "city2": "Deutschland (Kreuzlingen)",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Kreuzlingen-St.Gallen-1",
+      "city1": "Kreuzlingen",
+      "city2": "St.Gallen",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "La_Chaux-de-fonds-France-1",
+      "city1": "La Chaux-de-fonds",
+      "city2": "France (La Chaux-de-fonds)",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": true
+    },
+    {
+      "id": "La_Chaux-de-fonds-Neuchâtel-1",
+      "city1": "La Chaux-de-fonds",
+      "city2": "Neuchâtel",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": true
+    },
+    {
+      "id": "La_Chaux-de-fonds-Yverdon-1",
+      "city1": "La Chaux-de-fonds",
+      "city2": "Yverdon",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": true
+    },
+    {
+      "id": "Lausanne-Fribourg-1",
+      "city1": "Lausanne",
+      "city2": "Fribourg",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Lausanne-Fribourg-2",
+      "city1": "Lausanne",
+      "city2": "Fribourg",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Lausanne-Martigny-1",
+      "city1": "Lausanne",
+      "city2": "Martigny",
+      "length": 4,
+      "cost": "4O",
+      "tunnel": true
+    },
+    {
+      "id": "Locarno-Bellinzona-1",
+      "city1": "Locarno",
+      "city2": "Bellinzona",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": true
+    },
+    {
+      "id": "Locarno-Italia-1",
+      "city1": "Locarno",
+      "city2": "Italia (Locarno)",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": true
+    },
+    {
+      "id": "Locarno-Lugano-1",
+      "city1": "Locarno",
+      "city2": "Lugano",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": true
+    },
+    {
+      "id": "Lugano-Italia-1",
+      "city1": "Lugano",
+      "city2": "Italia (Lugano)",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": true
+    },
+    {
+      "id": "Luzern-Schwyz-1",
+      "city1": "Luzern",
+      "city2": "Schwyz",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Martigny-France-1",
+      "city1": "Martigny",
+      "city2": "France (Martigny)",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": true
+    },
+    {
+      "id": "Martigny-Sion-1",
+      "city1": "Martigny",
+      "city2": "Sion",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": true
+    },
+    {
+      "id": "Neuchâtel-Bern-1",
+      "city1": "Neuchâtel",
+      "city2": "Bern",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Neuchâtel-Lausanne-1",
+      "city1": "Neuchâtel",
+      "city2": "Lausanne",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Neuchâtel-Solothurn-1",
+      "city1": "Neuchâtel",
+      "city2": "Solothurn",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Neuchâtel-Yverdon-1",
+      "city1": "Neuchâtel",
+      "city2": "Yverdon",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Olten-Baden-1",
+      "city1": "Olten",
+      "city2": "Baden",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Olten-Luzern-1",
+      "city1": "Olten",
+      "city2": "Luzern",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Olten-Zürich-1",
+      "city1": "Olten",
+      "city2": "Zürich",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Pfäffikon-Sargans-1",
+      "city1": "Pfäffikon",
+      "city2": "Sargans",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": true
+    },
+    {
+      "id": "Pfäffikon-Schwyz-1",
+      "city1": "Pfäffikon",
+      "city2": "Schwyz",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Pfäffikon-St.Gallen-1",
+      "city1": "Pfäffikon",
+      "city2": "St.Gallen",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Sargans-Chur-1",
+      "city1": "Sargans",
+      "city2": "Chur",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": true
+    },
+    {
+      "id": "Sargans-Davos-1",
+      "city1": "Sargans",
+      "city2": "Davos",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": true
+    },
+    {
+      "id": "Schaffhausen-Deutschland-1",
+      "city1": "Schaffhausen",
+      "city2": "Deutschland (Schaffhausen)",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Schaffhausen-Kreuzlingen-1",
+      "city1": "Schaffhausen",
+      "city2": "Kreuzlingen",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Schaffhausen-Winterthur-1",
+      "city1": "Schaffhausen",
+      "city2": "Winterthur",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Schaffhausen-Winterthur-2",
+      "city1": "Schaffhausen",
+      "city2": "Winterthur",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Schaffhausen-Zürich-1",
+      "city1": "Schaffhausen",
+      "city2": "Zürich",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Schwyz-Wassen-1",
+      "city1": "Schwyz",
+      "city2": "Wassen",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": true
+    },
+    {
+      "id": "Schwyz-Wassen-2",
+      "city1": "Schwyz",
+      "city2": "Wassen",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": true
+    },
+    {
+      "id": "Sion-Brig-1",
+      "city1": "Sion",
+      "city2": "Brig",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": true
+    },
+    {
+      "id": "Solothurn-Olten-1",
+      "city1": "Solothurn",
+      "city2": "Olten",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "St.Gallen-Deutschland-1",
+      "city1": "St.Gallen",
+      "city2": "Deutschland (St.Gallen)",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "St.Gallen-Vaduz-1",
+      "city1": "St.Gallen",
+      "city2": "Vaduz",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": true
+    },
+    {
+      "id": "St.Gallen-Österreich-1",
+      "city1": "St.Gallen",
+      "city2": "Österreich (St.Gallen)",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": true
+    },
+    {
+      "id": "Vaduz-Sargans-1",
+      "city1": "Vaduz",
+      "city2": "Sargans",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": true
+    },
+    {
+      "id": "Vaduz-Österreich-1",
+      "city1": "Vaduz",
+      "city2": "Österreich (Vaduz)",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": true
+    },
+    {
+      "id": "Wassen-Bellinzona-1",
+      "city1": "Wassen",
+      "city2": "Bellinzona",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": true
+    },
+    {
+      "id": "Wassen-Bellinzona-2",
+      "city1": "Wassen",
+      "city2": "Bellinzona",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": true
+    },
+    {
+      "id": "Winterthur-Kreuzlingen-1",
+      "city1": "Winterthur",
+      "city2": "Kreuzlingen",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Winterthur-St.Gallen-1",
+      "city1": "Winterthur",
+      "city2": "St.Gallen",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Winterthur-Zürich-1",
+      "city1": "Winterthur",
+      "city2": "Zürich",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Winterthur-Zürich-2",
+      "city1": "Winterthur",
+      "city2": "Zürich",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Yverdon-Genève-1",
+      "city1": "Yverdon",
+      "city2": "Genève",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Zug-Luzern-1",
+      "city1": "Zug",
+      "city2": "Luzern",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Zug-Luzern-2",
+      "city1": "Zug",
+      "city2": "Luzern",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Zug-Schwyz-1",
+      "city1": "Zug",
+      "city2": "Schwyz",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Zug-Schwyz-2",
+      "city1": "Zug",
+      "city2": "Schwyz",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Zürich-Pfäffikon-1",
+      "city1": "Zürich",
+      "city2": "Pfäffikon",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Zürich-St.Gallen-1",
+      "city1": "Zürich",
+      "city2": "St.Gallen",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Zürich-Zug-1",
+      "city1": "Zürich",
+      "city2": "Zug",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Zürich-Zug-2",
+      "city1": "Zürich",
+      "city2": "Zug",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Basel",
+      "city2": "Bern",
+      "value": 5
+    },
+    {
+      "id": "t002",
+      "city1": "Basel",
+      "city2": "Brig",
+      "value": 10
+    },
+    {
+      "id": "t003",
+      "city1": "Basel",
+      "city2": "Genève",
+      "value": 13
+    },
+    {
+      "id": "t004",
+      "city1": "Basel",
+      "city2": "St.Gallen",
+      "value": 8
+    },
+    {
+      "id": "t005",
+      "city1": "Basel",
+      "city2": "Zürich",
+      "value": 4
+    },
+    {
+      "id": "t006",
+      "city1": "Bern",
+      "city2": "Chur",
+      "value": 10
+    },
+    {
+      "id": "t007",
+      "city1": "Bern",
+      "city2": "Genève",
+      "value": 8
+    },
+    {
+      "id": "t008",
+      "city1": "Bern",
+      "city2": "La Chaux-de-fonds",
+      "value": 3
+    },
+    {
+      "id": "t009",
+      "city1": "Bern",
+      "city2": "Lugano",
+      "value": 12
+    },
+    {
+      "id": "t010",
+      "city1": "Bern",
+      "city2": "Schwyz",
+      "value": 5
+    },
+    {
+      "id": "t011",
+      "city1": "Bern",
+      "city2": "Zürich",
+      "value": 6
+    },
+    {
+      "id": "t012",
+      "city1": "Brusio",
+      "city2": "St.Gallen",
+      "value": 9
+    },
+    {
+      "id": "t013",
+      "city1": "Brusio",
+      "city2": "Zürich",
+      "value": 11
+    },
+    {
+      "id": "t014",
+      "city1": "Chur",
+      "city2": "Lugano",
+      "value": 10
+    },
+    {
+      "id": "t015",
+      "city1": "Fribourg",
+      "city2": "Luzern",
+      "value": 5
+    },
+    {
+      "id": "t016",
+      "city1": "Genève",
+      "city2": "Sion",
+      "value": 10
+    },
+    {
+      "id": "t017",
+      "city1": "Genève",
+      "city2": "Zürich",
+      "value": 14
+    },
+    {
+      "id": "t018",
+      "city1": "Interlaken",
+      "city2": "Lausanne",
+      "value": 7
+    },
+    {
+      "id": "t019",
+      "city1": "Interlaken",
+      "city2": "Winterthur",
+      "value": 7
+    },
+    {
+      "id": "t020",
+      "city1": "Kreuzlingen",
+      "city2": "Zürich",
+      "value": 3
+    },
+    {
+      "id": "t021",
+      "city1": "La Chaux-de-fonds",
+      "city2": "Luzern",
+      "value": 7
+    },
+    {
+      "id": "t022",
+      "city1": "La Chaux-de-fonds",
+      "city2": "Zürich",
+      "value": 8
+    },
+    {
+      "id": "t023",
+      "city1": "Lausanne",
+      "city2": "Luzern",
+      "value": 8
+    },
+    {
+      "id": "t024",
+      "city1": "Lausanne",
+      "city2": "St.Gallen",
+      "value": 13
+    },
+    {
+      "id": "t025",
+      "city1": "Lugano",
+      "city2": "Zürich",
+      "value": 9
+    },
+    {
+      "id": "t026",
+      "city1": "Luzern",
+      "city2": "Vaduz",
+      "value": 6
+    },
+    {
+      "id": "t027",
+      "city1": "Luzern",
+      "city2": "Zürich",
+      "value": 2
+    },
+    {
+      "id": "t028",
+      "city1": "Martigny",
+      "city2": "Schaffhausen",
+      "value": 15
+    },
+    {
+      "id": "t029",
+      "city1": "Neuchâtel",
+      "city2": "Winterthur",
+      "value": 9
+    },
+    {
+      "id": "t030",
+      "city1": "Olten",
+      "city2": "Schaffhausen",
+      "value": 5
+    },
+    {
+      "id": "t031",
+      "city1": "Schaffhausen",
+      "city2": "St.Gallen",
+      "value": 4
+    },
+    {
+      "id": "t032",
+      "city1": "Schaffhausen",
+      "city2": "Zug",
+      "value": 3
+    },
+    {
+      "id": "t033",
+      "city1": "Schwyz",
+      "city2": "Winterthur",
+      "value": 3
+    },
+    {
+      "id": "t034",
+      "city1": "Vaduz",
+      "city2": "Zürich",
+      "value": 6
+    },
+    {
+      "id": "t035",
+      "city1": "Bern",
+      "city2": {
+        "country": "Österreich"
+      },
+      "value": 11
+    },
+    {
+      "id": "t036",
+      "city1": "Chur",
+      "city2": {
+        "country": "France"
+      },
+      "value": 12
+    },
+    {
+      "id": "t037",
+      "city1": "Lugano",
+      "city2": {
+        "country": "France"
+      },
+      "value": 14
+    },
+    {
+      "id": "t038",
+      "city1": "Zürich",
+      "city2": {
+        "country": "Italia"
+      },
+      "value": 11
+    },
+    {
+      "id": "t039",
+      "city1": {
+        "country": "Deutschland"
+      },
+      "city2": {
+        "country": "Italia"
+      },
+      "value": 13
+    },
+    {
+      "id": "t040",
+      "city1": {
+        "country": "Deutschland"
+      },
+      "city2": {
+        "country": "Italia"
+      },
+      "value": 13
+    },
+    {
+      "id": "t041",
+      "city1": {
+        "country": "France"
+      },
+      "city2": {
+        "country": "Österreich"
+      },
+      "value": 14
+    },
+    {
+      "id": "t042",
+      "city1": {
+        "country": "France"
+      },
+      "city2": {
+        "country": "Österreich"
+      },
+      "value": 14
+    },
+    {
+      "id": "t043",
+      "city1": {
+        "country": "Italia"
+      },
+      "city2": {
+        "country": "Deutschland"
+      },
+      "value": 13
+    },
+    {
+      "id": "t044",
+      "city1": {
+        "country": "Italia"
+      },
+      "city2": {
+        "country": "Deutschland"
+      },
+      "value": 13
+    },
+    {
+      "id": "t045",
+      "city1": {
+        "country": "Österreich"
+      },
+      "city2": {
+        "country": "France"
+      },
+      "value": 14
+    },
+    {
+      "id": "t046",
+      "city1": {
+        "country": "Österreich"
+      },
+      "city2": {
+        "country": "France"
+      },
+      "value": 14
+    }
+  ]
+}

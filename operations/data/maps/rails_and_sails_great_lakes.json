@@ -1,0 +1,1428 @@
+{
+  "schema_version": 1,
+  "id": "rails_and_sails_great_lakes",
+  "meta": {
+    "name": "Rails And Sails Great Lakes",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21,
+      "9": 27
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Albany",
+      "kind": "city"
+    },
+    {
+      "id": "Bay City",
+      "kind": "city"
+    },
+    {
+      "id": "Buffalo",
+      "kind": "city"
+    },
+    {
+      "id": "Cedar Rapids",
+      "kind": "city"
+    },
+    {
+      "id": "Chicago",
+      "kind": "city"
+    },
+    {
+      "id": "Cleveland",
+      "kind": "city"
+    },
+    {
+      "id": "Detroit",
+      "kind": "city"
+    },
+    {
+      "id": "Duluth",
+      "kind": "city"
+    },
+    {
+      "id": "Eau Claire",
+      "kind": "city"
+    },
+    {
+      "id": "Erie",
+      "kind": "city"
+    },
+    {
+      "id": "Green Bay",
+      "kind": "city"
+    },
+    {
+      "id": "Kingston",
+      "kind": "city"
+    },
+    {
+      "id": "Lake Huron Junction",
+      "kind": "city"
+    },
+    {
+      "id": "Lake Superior Junction",
+      "kind": "city"
+    },
+    {
+      "id": "Madison",
+      "kind": "city"
+    },
+    {
+      "id": "Marathon",
+      "kind": "city"
+    },
+    {
+      "id": "Marquette",
+      "kind": "city"
+    },
+    {
+      "id": "Milwaukee",
+      "kind": "city"
+    },
+    {
+      "id": "Montreal",
+      "kind": "city"
+    },
+    {
+      "id": "Muskegon",
+      "kind": "city"
+    },
+    {
+      "id": "New York",
+      "kind": "city"
+    },
+    {
+      "id": "Ottawa",
+      "kind": "city"
+    },
+    {
+      "id": "Perry Sound",
+      "kind": "city"
+    },
+    {
+      "id": "Port Elgin",
+      "kind": "city"
+    },
+    {
+      "id": "Rouyn-Noranda",
+      "kind": "city"
+    },
+    {
+      "id": "Sault Ste. Marie",
+      "kind": "city"
+    },
+    {
+      "id": "Scranton",
+      "kind": "city"
+    },
+    {
+      "id": "South Baymouth",
+      "kind": "city"
+    },
+    {
+      "id": "South Bend",
+      "kind": "city"
+    },
+    {
+      "id": "Sudbury",
+      "kind": "city"
+    },
+    {
+      "id": "Syracuse",
+      "kind": "city"
+    },
+    {
+      "id": "Thunder Bay",
+      "kind": "city"
+    },
+    {
+      "id": "Timmins",
+      "kind": "city"
+    },
+    {
+      "id": "Toledo",
+      "kind": "city"
+    },
+    {
+      "id": "Toronto",
+      "kind": "city"
+    },
+    {
+      "id": "Traverse City",
+      "kind": "city"
+    },
+    {
+      "id": "Wausau",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Albany-New_York-1",
+      "city1": "Albany",
+      "city2": "New York",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Albany-New_York-2",
+      "city1": "Albany",
+      "city2": "New York",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Bay_City-Detroit-1",
+      "city1": "Bay City",
+      "city2": "Detroit",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Bay_City-Lake_Huron_Junction-1",
+      "city1": "Bay City",
+      "city2": "Lake Huron Junction",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Buffalo-Detroit-1",
+      "city1": "Buffalo",
+      "city2": "Detroit",
+      "length": 6,
+      "cost": "6P",
+      "tunnel": false
+    },
+    {
+      "id": "Buffalo-Detroit-2",
+      "city1": "Buffalo",
+      "city2": "Detroit",
+      "length": 6,
+      "cost": "6W",
+      "tunnel": false
+    },
+    {
+      "id": "Buffalo-Erie-1",
+      "city1": "Buffalo",
+      "city2": "Erie",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Buffalo-Scranton-1",
+      "city1": "Buffalo",
+      "city2": "Scranton",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Buffalo-Syracuse-1",
+      "city1": "Buffalo",
+      "city2": "Syracuse",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Buffalo-Syracuse-2",
+      "city1": "Buffalo",
+      "city2": "Syracuse",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Cedar_Rapids-Chicago-1",
+      "city1": "Cedar Rapids",
+      "city2": "Chicago",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Cedar_Rapids-Chicago-2",
+      "city1": "Cedar Rapids",
+      "city2": "Chicago",
+      "length": 5,
+      "cost": "5R",
+      "tunnel": false
+    },
+    {
+      "id": "Chicago-South_Bend-1",
+      "city1": "Chicago",
+      "city2": "South Bend",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Chicago-South_Bend-2",
+      "city1": "Chicago",
+      "city2": "South Bend",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Cleveland-New_York-1",
+      "city1": "Cleveland",
+      "city2": "New York",
+      "length": 9,
+      "cost": "9X",
+      "tunnel": false
+    },
+    {
+      "id": "Detroit-Cleveland-1",
+      "city1": "Detroit",
+      "city2": "Cleveland",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Detroit-South_Bend-1",
+      "city1": "Detroit",
+      "city2": "South Bend",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Detroit-Toledo-1",
+      "city1": "Detroit",
+      "city2": "Toledo",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Detroit-Toledo-2",
+      "city1": "Detroit",
+      "city2": "Toledo",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Detroit-Lake_Huron_Junction-1",
+      "city1": "Detroit",
+      "city2": "Lake Huron Junction",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Detroit-Lake_Huron_Junction-2",
+      "city1": "Detroit",
+      "city2": "Lake Huron Junction",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Eau_Claire-1",
+      "city1": "Duluth",
+      "city2": "Eau Claire",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Marquette-1",
+      "city1": "Duluth",
+      "city2": "Marquette",
+      "length": 6,
+      "cost": "6R",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Thunder_Bay-1",
+      "city1": "Duluth",
+      "city2": "Thunder Bay",
+      "length": 5,
+      "cost": "5X",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Thunder_Bay-2",
+      "city1": "Duluth",
+      "city2": "Thunder Bay",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Wausau-1",
+      "city1": "Duluth",
+      "city2": "Wausau",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Lake_Superior_Junction-1",
+      "city1": "Duluth",
+      "city2": "Lake Superior Junction",
+      "length": 5,
+      "cost": "5P",
+      "tunnel": false
+    },
+    {
+      "id": "Duluth-Lake_Superior_Junction-2",
+      "city1": "Duluth",
+      "city2": "Lake Superior Junction",
+      "length": 5,
+      "cost": "5B",
+      "tunnel": false
+    },
+    {
+      "id": "Eau_Claire-Cedar_Rapids-1",
+      "city1": "Eau Claire",
+      "city2": "Cedar Rapids",
+      "length": 5,
+      "cost": "5P",
+      "tunnel": false
+    },
+    {
+      "id": "Eau_Claire-Madison-1",
+      "city1": "Eau Claire",
+      "city2": "Madison",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Eau_Claire-Wausau-1",
+      "city1": "Eau Claire",
+      "city2": "Wausau",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Erie-Cleveland-1",
+      "city1": "Erie",
+      "city2": "Cleveland",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Erie-Cleveland-2",
+      "city1": "Erie",
+      "city2": "Cleveland",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Erie-Scranton-1",
+      "city1": "Erie",
+      "city2": "Scranton",
+      "length": 6,
+      "cost": "6Y",
+      "tunnel": false
+    },
+    {
+      "id": "Erie-Scranton-2",
+      "city1": "Erie",
+      "city2": "Scranton",
+      "length": 6,
+      "cost": "6P",
+      "tunnel": false
+    },
+    {
+      "id": "Green_Bay-Milwaukee-1",
+      "city1": "Green Bay",
+      "city2": "Milwaukee",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Green_Bay-Milwaukee-2",
+      "city1": "Green Bay",
+      "city2": "Milwaukee",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Green_Bay-Sault_Ste._Marie-1",
+      "city1": "Green Bay",
+      "city2": "Sault Ste. Marie",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Green_Bay-Sault_Ste._Marie-2",
+      "city1": "Green Bay",
+      "city2": "Sault Ste. Marie",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Green_Bay-Traverse_City-1",
+      "city1": "Green Bay",
+      "city2": "Traverse City",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Kingston-Buffalo-1",
+      "city1": "Kingston",
+      "city2": "Buffalo",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Kingston-Montreal-1",
+      "city1": "Kingston",
+      "city2": "Montreal",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Kingston-Montreal-2",
+      "city1": "Kingston",
+      "city2": "Montreal",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Kingston-Syracuse-1",
+      "city1": "Kingston",
+      "city2": "Syracuse",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Madison-Cedar_Rapids-1",
+      "city1": "Madison",
+      "city2": "Cedar Rapids",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Madison-Chicago-1",
+      "city1": "Madison",
+      "city2": "Chicago",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Marathon-Sault_Ste._Marie-1",
+      "city1": "Marathon",
+      "city2": "Sault Ste. Marie",
+      "length": 4,
+      "cost": "4X",
+      "tunnel": false
+    },
+    {
+      "id": "Marathon-Timmins-1",
+      "city1": "Marathon",
+      "city2": "Timmins",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Marathon-Lake_Superior_Junction-1",
+      "city1": "Marathon",
+      "city2": "Lake Superior Junction",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Marquette-Sault_Ste._Marie-1",
+      "city1": "Marquette",
+      "city2": "Sault Ste. Marie",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Marquette-Wausau-1",
+      "city1": "Marquette",
+      "city2": "Wausau",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Milwaukee-Chicago-1",
+      "city1": "Milwaukee",
+      "city2": "Chicago",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Milwaukee-Chicago-2",
+      "city1": "Milwaukee",
+      "city2": "Chicago",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Milwaukee-Madison-1",
+      "city1": "Milwaukee",
+      "city2": "Madison",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Montreal-Albany-1",
+      "city1": "Montreal",
+      "city2": "Albany",
+      "length": 5,
+      "cost": "5W",
+      "tunnel": false
+    },
+    {
+      "id": "Montreal-Albany-2",
+      "city1": "Montreal",
+      "city2": "Albany",
+      "length": 5,
+      "cost": "5G",
+      "tunnel": false
+    },
+    {
+      "id": "Muskegon-Chicago-1",
+      "city1": "Muskegon",
+      "city2": "Chicago",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Muskegon-Milwaukee-1",
+      "city1": "Muskegon",
+      "city2": "Milwaukee",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Muskegon-South_Bend-1",
+      "city1": "Muskegon",
+      "city2": "South Bend",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ottawa-Kingston-1",
+      "city1": "Ottawa",
+      "city2": "Kingston",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Ottawa-Montreal-1",
+      "city1": "Ottawa",
+      "city2": "Montreal",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Ottawa-Montreal-2",
+      "city1": "Ottawa",
+      "city2": "Montreal",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Perry_Sound-Toronto-1",
+      "city1": "Perry Sound",
+      "city2": "Toronto",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Port_Elgin-Perry_Sound-1",
+      "city1": "Port Elgin",
+      "city2": "Perry Sound",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Port_Elgin-Toronto-1",
+      "city1": "Port Elgin",
+      "city2": "Toronto",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Port_Elgin-Lake_Huron_Junction-1",
+      "city1": "Port Elgin",
+      "city2": "Lake Huron Junction",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Rouyn-Noranda-Montreal-1",
+      "city1": "Rouyn-Noranda",
+      "city2": "Montreal",
+      "length": 8,
+      "cost": "8X",
+      "tunnel": false
+    },
+    {
+      "id": "Rouyn-Noranda-Ottawa-1",
+      "city1": "Rouyn-Noranda",
+      "city2": "Ottawa",
+      "length": 7,
+      "cost": "7R",
+      "tunnel": false
+    },
+    {
+      "id": "Rouyn-Noranda-Sudbury-1",
+      "city1": "Rouyn-Noranda",
+      "city2": "Sudbury",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Sault_Ste._Marie-South_Baymouth-1",
+      "city1": "Sault Ste. Marie",
+      "city2": "South Baymouth",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Sault_Ste._Marie-Lake_Huron_Junction-1",
+      "city1": "Sault Ste. Marie",
+      "city2": "Lake Huron Junction",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Sault_Ste._Marie-Lake_Huron_Junction-2",
+      "city1": "Sault Ste. Marie",
+      "city2": "Lake Huron Junction",
+      "length": 4,
+      "cost": "4Y",
+      "tunnel": false
+    },
+    {
+      "id": "Scranton-New_York-1",
+      "city1": "Scranton",
+      "city2": "New York",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Scranton-New_York-2",
+      "city1": "Scranton",
+      "city2": "New York",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "South_Baymouth-Perry_Sound-1",
+      "city1": "South Baymouth",
+      "city2": "Perry Sound",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "South_Baymouth-Port_Elgin-1",
+      "city1": "South Baymouth",
+      "city2": "Port Elgin",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "South_Baymouth-Lake_Huron_Junction-1",
+      "city1": "South Baymouth",
+      "city2": "Lake Huron Junction",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Sudbury-Ottawa-1",
+      "city1": "Sudbury",
+      "city2": "Ottawa",
+      "length": 7,
+      "cost": "7B",
+      "tunnel": false
+    },
+    {
+      "id": "Sudbury-Ottawa-2",
+      "city1": "Sudbury",
+      "city2": "Ottawa",
+      "length": 7,
+      "cost": "7G",
+      "tunnel": false
+    },
+    {
+      "id": "Sudbury-Perry_Sound-1",
+      "city1": "Sudbury",
+      "city2": "Perry Sound",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Sudbury-South_Baymouth-1",
+      "city1": "Sudbury",
+      "city2": "South Baymouth",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Syracuse-Albany-1",
+      "city1": "Syracuse",
+      "city2": "Albany",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Syracuse-Albany-2",
+      "city1": "Syracuse",
+      "city2": "Albany",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Syracuse-Scranton-1",
+      "city1": "Syracuse",
+      "city2": "Scranton",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Syracuse-Scranton-2",
+      "city1": "Syracuse",
+      "city2": "Scranton",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Thunder_Bay-Marathon-1",
+      "city1": "Thunder Bay",
+      "city2": "Marathon",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Thunder_Bay-Lake_Superior_Junction-1",
+      "city1": "Thunder Bay",
+      "city2": "Lake Superior Junction",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Thunder_Bay-Lake_Superior_Junction-2",
+      "city1": "Thunder Bay",
+      "city2": "Lake Superior Junction",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Timmins-Rouyn-Noranda-1",
+      "city1": "Timmins",
+      "city2": "Rouyn-Noranda",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Timmins-Sudbury-1",
+      "city1": "Timmins",
+      "city2": "Sudbury",
+      "length": 4,
+      "cost": "4R",
+      "tunnel": false
+    },
+    {
+      "id": "Timmins-Sudbury-2",
+      "city1": "Timmins",
+      "city2": "Sudbury",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Toledo-Cleveland-1",
+      "city1": "Toledo",
+      "city2": "Cleveland",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Toledo-Cleveland-2",
+      "city1": "Toledo",
+      "city2": "Cleveland",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Toledo-South_Bend-1",
+      "city1": "Toledo",
+      "city2": "South Bend",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Toledo-South_Bend-2",
+      "city1": "Toledo",
+      "city2": "South Bend",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Toronto-Buffalo-1",
+      "city1": "Toronto",
+      "city2": "Buffalo",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Toronto-Buffalo-2",
+      "city1": "Toronto",
+      "city2": "Buffalo",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Toronto-Detroit-1",
+      "city1": "Toronto",
+      "city2": "Detroit",
+      "length": 5,
+      "cost": "5R",
+      "tunnel": false
+    },
+    {
+      "id": "Toronto-Kingston-1",
+      "city1": "Toronto",
+      "city2": "Kingston",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Toronto-Kingston-2",
+      "city1": "Toronto",
+      "city2": "Kingston",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Traverse_City-Bay_City-1",
+      "city1": "Traverse City",
+      "city2": "Bay City",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Traverse_City-Muskegon-1",
+      "city1": "Traverse City",
+      "city2": "Muskegon",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Traverse_City-Muskegon-2",
+      "city1": "Traverse City",
+      "city2": "Muskegon",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Traverse_City-Sault_Ste._Marie-1",
+      "city1": "Traverse City",
+      "city2": "Sault Ste. Marie",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Wausau-Green_Bay-1",
+      "city1": "Wausau",
+      "city2": "Green Bay",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Wausau-Madison-1",
+      "city1": "Wausau",
+      "city2": "Madison",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Wausau-Milwaukee-1",
+      "city1": "Wausau",
+      "city2": "Milwaukee",
+      "length": 4,
+      "cost": "4B",
+      "tunnel": false
+    },
+    {
+      "id": "Lake_Superior_Junction-Marquette-1",
+      "city1": "Lake Superior Junction",
+      "city2": "Marquette",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Lake_Superior_Junction-Sault_Ste._Marie-1",
+      "city1": "Lake Superior Junction",
+      "city2": "Sault Ste. Marie",
+      "length": 5,
+      "cost": "5G",
+      "tunnel": false
+    },
+    {
+      "id": "Lake_Superior_Junction-Sault_Ste._Marie-2",
+      "city1": "Lake Superior Junction",
+      "city2": "Sault Ste. Marie",
+      "length": 5,
+      "cost": "5R",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Bay City",
+      "city2": "Scranton",
+      "value": 9
+    },
+    {
+      "id": "t002",
+      "city1": "Buffalo",
+      "city2": "Albany",
+      "value": 4
+    },
+    {
+      "id": "t003",
+      "city1": "Cedar Rapids",
+      "city2": "Albany",
+      "value": 16
+    },
+    {
+      "id": "t004",
+      "city1": "Cedar Rapids",
+      "city2": "Cleveland",
+      "value": 11
+    },
+    {
+      "id": "t005",
+      "city1": "Cedar Rapids",
+      "city2": "Sault Ste. Marie",
+      "value": 10
+    },
+    {
+      "id": "t006",
+      "city1": "Cedar Rapids",
+      "city2": "Wausau",
+      "value": 7
+    },
+    {
+      "id": "t007",
+      "city1": "Chicago",
+      "city2": "Detroit",
+      "value": 6
+    },
+    {
+      "id": "t008",
+      "city1": "Chicago",
+      "city2": "Montreal",
+      "value": 16
+    },
+    {
+      "id": "t009",
+      "city1": "Chicago",
+      "city2": "New York",
+      "value": 15
+    },
+    {
+      "id": "t010",
+      "city1": "Chicago",
+      "city2": "Timmins",
+      "value": 15
+    },
+    {
+      "id": "t011",
+      "city1": "Chicago",
+      "city2": "Toronto",
+      "value": 11
+    },
+    {
+      "id": "t012",
+      "city1": "Cleveland",
+      "city2": "Ottawa",
+      "value": 7
+    },
+    {
+      "id": "t013",
+      "city1": "Cleveland",
+      "city2": "Toronto",
+      "value": 4
+    },
+    {
+      "id": "t014",
+      "city1": "Detroit",
+      "city2": "Montreal",
+      "value": 11
+    },
+    {
+      "id": "t015",
+      "city1": "Detroit",
+      "city2": "New York",
+      "value": 12
+    },
+    {
+      "id": "t016",
+      "city1": "Duluth",
+      "city2": "Chicago",
+      "value": 10
+    },
+    {
+      "id": "t017",
+      "city1": "Duluth",
+      "city2": "Detroit",
+      "value": 12
+    },
+    {
+      "id": "t018",
+      "city1": "Duluth",
+      "city2": "Montreal",
+      "value": 19
+    },
+    {
+      "id": "t019",
+      "city1": "Duluth",
+      "city2": "New York",
+      "value": 24
+    },
+    {
+      "id": "t020",
+      "city1": "Duluth",
+      "city2": "Rouyn-Noranda",
+      "value": 14
+    },
+    {
+      "id": "t021",
+      "city1": "Duluth",
+      "city2": "Traverse City",
+      "value": 7
+    },
+    {
+      "id": "t022",
+      "city1": "Eau Claire",
+      "city2": "Green Bay",
+      "value": 3
+    },
+    {
+      "id": "t023",
+      "city1": "Eau Claire",
+      "city2": "Toledo",
+      "value": 12
+    },
+    {
+      "id": "t024",
+      "city1": "Erie",
+      "city2": "Kingston",
+      "value": 4
+    },
+    {
+      "id": "t025",
+      "city1": "Green Bay",
+      "city2": "Chicago",
+      "value": 5
+    },
+    {
+      "id": "t026",
+      "city1": "Green Bay",
+      "city2": "Timmins",
+      "value": 13
+    },
+    {
+      "id": "t027",
+      "city1": "Green Bay",
+      "city2": "Toronto",
+      "value": 9
+    },
+    {
+      "id": "t028",
+      "city1": "Madison",
+      "city2": "Ottawa",
+      "value": 18
+    },
+    {
+      "id": "t029",
+      "city1": "Madison",
+      "city2": "Port Elgin",
+      "value": 10
+    },
+    {
+      "id": "t030",
+      "city1": "Marathon",
+      "city2": "Cleveland",
+      "value": 10
+    },
+    {
+      "id": "t031",
+      "city1": "Marathon",
+      "city2": "South Bend",
+      "value": 11
+    },
+    {
+      "id": "t032",
+      "city1": "Marquette",
+      "city2": "Albany",
+      "value": 10
+    },
+    {
+      "id": "t033",
+      "city1": "Marquette",
+      "city2": "Buffalo",
+      "value": 8
+    },
+    {
+      "id": "t034",
+      "city1": "Milwaukee",
+      "city2": "Erie",
+      "value": 7
+    },
+    {
+      "id": "t035",
+      "city1": "Milwaukee",
+      "city2": "Marquette",
+      "value": 8
+    },
+    {
+      "id": "t036",
+      "city1": "Milwaukee",
+      "city2": "Perry Sound",
+      "value": 8
+    },
+    {
+      "id": "t037",
+      "city1": "Montreal",
+      "city2": "New York",
+      "value": 9
+    },
+    {
+      "id": "t038",
+      "city1": "Muskegon",
+      "city2": "Bay City",
+      "value": 6
+    },
+    {
+      "id": "t039",
+      "city1": "Muskegon",
+      "city2": "Buffalo",
+      "value": 9
+    },
+    {
+      "id": "t040",
+      "city1": "Perry Sound",
+      "city2": "Rouyn-Noranda",
+      "value": 6
+    },
+    {
+      "id": "t041",
+      "city1": "Port Elgin",
+      "city2": "Kingston",
+      "value": 5
+    },
+    {
+      "id": "t042",
+      "city1": "Sault Ste. Marie",
+      "city2": "Montreal",
+      "value": 13
+    },
+    {
+      "id": "t043",
+      "city1": "Sault Ste. Marie",
+      "city2": "Sudbury",
+      "value": 4
+    },
+    {
+      "id": "t044",
+      "city1": "Sault Ste. Marie",
+      "city2": "Syracuse",
+      "value": 8
+    },
+    {
+      "id": "t045",
+      "city1": "South Baymouth",
+      "city2": "Detroit",
+      "value": 4
+    },
+    {
+      "id": "t046",
+      "city1": "South Bend",
+      "city2": "Syracuse",
+      "value": 9
+    },
+    {
+      "id": "t047",
+      "city1": "Sudbury",
+      "city2": "New York",
+      "value": 12
+    },
+    {
+      "id": "t048",
+      "city1": "Syracuse",
+      "city2": "Montreal",
+      "value": 5
+    },
+    {
+      "id": "t049",
+      "city1": "Syracuse",
+      "city2": "New York",
+      "value": 5
+    },
+    {
+      "id": "t050",
+      "city1": "Thunder Bay",
+      "city2": "Ottawa",
+      "value": 17
+    },
+    {
+      "id": "t051",
+      "city1": "Thunder Bay",
+      "city2": "Toronto",
+      "value": 9
+    },
+    {
+      "id": "t052",
+      "city1": "Toledo",
+      "city2": "Scranton",
+      "value": 8
+    },
+    {
+      "id": "t053",
+      "city1": "Toronto",
+      "city2": "Ottawa",
+      "value": 5
+    },
+    {
+      "id": "t054",
+      "city1": "Traverse City",
+      "city2": "Toledo",
+      "value": 6
+    },
+    {
+      "id": "t055",
+      "city1": "Wausau",
+      "city2": "Sudbury",
+      "value": 10
+    }
+  ]
+}

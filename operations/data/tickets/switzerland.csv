@@ -1,0 +1,47 @@
+city1,city2,value
+Basel,Bern,5
+Basel,Brig,10
+Basel,Genève,13
+Basel,St.Gallen,8
+Basel,Zürich,4
+Bern,Chur,10
+Bern,Genève,8
+Bern,La Chaux-de-fonds,3
+Bern,Lugano,12
+Bern,Schwyz,5
+Bern,Zürich,6
+Brusio,St.Gallen,9
+Brusio,Zürich,11
+Chur,Lugano,10
+Fribourg,Luzern,5
+Genève,Sion,10
+Genève,Zürich,14
+Interlaken,Lausanne,7
+Interlaken,Winterthur,7
+Kreuzlingen,Zürich,3
+La Chaux-de-fonds,Luzern,7
+La Chaux-de-fonds,Zürich,8
+Lausanne,Luzern,8
+Lausanne,St.Gallen,13
+Lugano,Zürich,9
+Luzern,Vaduz,6
+Luzern,Zürich,2
+Martigny,Schaffhausen,15
+Neuchâtel,Winterthur,9
+Olten,Schaffhausen,5
+Schaffhausen,St.Gallen,4
+Schaffhausen,Zug,3
+Schwyz,Winterthur,3
+Vaduz,Zürich,6
+Bern,Österreich,11
+Chur,France,12
+Lugano,France,14
+Zürich,Italia,11
+Deutschland,Italia,13
+Deutschland,Italia,13
+France,Österreich,14
+France,Österreich,14
+Italia,Deutschland,13
+Italia,Deutschland,13
+Österreich,France,14
+Österreich,France,14
