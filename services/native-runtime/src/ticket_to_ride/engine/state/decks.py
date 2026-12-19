@@ -103,13 +103,14 @@ class TrainCardDeck:
             self._discard_pile.extend(cards)
 
     def _refill_face_up_slot(self):
-        """Fill the market to five cards, then enforce the mulligan rule.
+        """Fill the market to ``market_size``, then enforce the mulligan rule.
 
         The locomotive check runs only once the market is fully dealt, as in
         the rules. A mulligan discards the whole market and deals a fresh
-        one, repeating while the market still shows three locomotives —
-        unless the cards in circulation can no longer produce a legal
-        market, in which case the locomotives stay face up.
+        one, repeating while the market still shows at least
+        ``mulligan_at_locomotives`` locomotives — unless the cards in
+        circulation can no longer produce a legal market, in which case the
+        locomotives stay face up.
         """
         self._deal_market()
         while self._too_many_locomotives() and self._mulligan_can_help():
@@ -129,11 +130,17 @@ class TrainCardDeck:
             self._face_up.append(self._deck.pop())
 
     def _reshuffle_discard(self):
-        """Shuffle the discard pile into the deck, keeping any remaining cards."""
+        """Shuffle the discard pile and slide it under the draw pile.
+
+        Cards still in the draw pile stay on top in their current order, so
+        they are always drawn before any recycled discard. (Draws pop from
+        the end of ``_deck``, so "under" is the front of the list.)
+        """
         if not self._discard_pile:
             return
-        self._deck.extend(self._discard_pile)
-        self._rng.shuffle(self._deck)
+        recycled = self._discard_pile[:]
+        self._rng.shuffle(recycled)
+        self._deck[:0] = recycled
         self._discard_pile.clear()
 
     def _too_many_locomotives(self) -> bool:
