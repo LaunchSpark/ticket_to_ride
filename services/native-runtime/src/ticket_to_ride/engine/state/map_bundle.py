@@ -381,6 +381,25 @@ def _check_open_lanes(bundle: MapBundle, problems: list[str]) -> None:
             )
 
 
+def _check_passengers(
+    bundle: MapBundle,
+    node_by_id: dict[str, NodeSpec],
+    problems: list[str],
+) -> None:
+    config = bundle.rules.modules.get("passengers")
+    if config is None:
+        return
+    for city in sorted(config.city_slots):
+        if city not in node_by_id:
+            problems.append(f"passengers: unknown city {city!r}")
+    need = sum(config.city_slots.values())
+    have = sum(config.colors.values())
+    if need > have:
+        problems.append(
+            f"passengers: city_slots need {need} passengers but colors hold {have}"
+        )
+
+
 def validate_bundle(bundle: MapBundle) -> None:
     """Validate cross-field semantic invariants on a parsed MapBundle."""
     problems: list[str] = []
@@ -389,6 +408,7 @@ def validate_bundle(bundle: MapBundle) -> None:
     _check_connectivity(bundle, node_by_id, problems)
     _check_countries_and_tickets(bundle, node_by_id, problems)
     _check_open_lanes(bundle, problems)
+    _check_passengers(bundle, node_by_id, problems)
     if problems:
         raise MapBundleError("\n".join(problems))
 

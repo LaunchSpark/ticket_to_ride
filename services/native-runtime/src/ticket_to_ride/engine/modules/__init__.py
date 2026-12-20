@@ -17,6 +17,7 @@ if TYPE_CHECKING:
 
 MODULE_CLASSES: dict[str, str] = {
     "tunnels": "ticket_to_ride.engine.modules.tunnels:TunnelsModule",
+    "passengers": "ticket_to_ride.engine.modules.passengers:PassengersModule",
 }
 
 
