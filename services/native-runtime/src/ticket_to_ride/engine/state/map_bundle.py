@@ -78,13 +78,23 @@ class EndgameRules(BaseModel):
 
 
 class TicketRules(BaseModel):
-    """Destination ticket deal and keep counts."""
+    """Destination ticket deal and keep counts.
+
+    `deal` is the mid-game draw size; `initial_deal` is the setup offer size
+    and falls back to `deal` when unset.
+    """
 
     model_config = _STRICT_CONFIG
 
     deal: int = 3
+    initial_deal: int | None = None
     initial_keep: int = 2
     draw_keep: int = 1
+
+    @property
+    def setup_deal(self) -> int:
+        """Number of tickets offered to each player at setup."""
+        return self.deal if self.initial_deal is None else self.initial_deal
 
 
 class Rules(BaseModel):
@@ -120,9 +130,13 @@ class Rules(BaseModel):
         return self.open_lanes.get(player_count)
 
     def fingerprint(self) -> str:
-        """Return a 12-char hex digest of the canonicalized rules JSON."""
+        """Return a 12-char hex digest of the canonicalized rules JSON.
+
+        Unset optional fields (None) are excluded, so adding an optional rule
+        field never changes the fingerprint of bundles that don't use it.
+        """
         canonical = json.dumps(
-            json.loads(self.model_dump_json()),
+            json.loads(self.model_dump_json(exclude_none=True)),
             sort_keys=True,
             separators=(",", ":"),
         )

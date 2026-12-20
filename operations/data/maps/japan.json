@@ -45,7 +45,8 @@
       }
     },
     "tickets": {
-      "deal": 4,
+      "deal": 3,
+      "initial_deal": 4,
       "initial_keep": 2,
       "draw_keep": 1
     },
