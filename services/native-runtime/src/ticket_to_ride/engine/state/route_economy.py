@@ -50,6 +50,9 @@ LOW_LOCO_MAX_LENGTH = 7
 
 
 def _deck_shape(counts: Mapping[str, int]) -> tuple[float, float, float, int, int]:
+    for n in counts.values():
+        if isinstance(n, bool) or not isinstance(n, int) or n < 0:
+            raise ValueError("train deck counts must be non-negative integers")
     colors = [n for c, n in counts.items() if c != "L" and n > 0]
     if not colors:
         raise ValueError("train deck has no colored cards")

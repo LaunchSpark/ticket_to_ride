@@ -28,7 +28,7 @@ sensible route values.
 `C` = expected turns to collect one colored route's cards from an empty hand
 (competent policy: matching face-up cards, face-up locomotives when one sure
 wild beats a blind pair) + 1 claim turn. Fitted on the classic table
-(RMSE 0.20 on lengths 1-6). Classic deck prediction for 7-10: 20, 26, 33, 40
+(RMSE 0.20 on lengths 1-6). Classic deck prediction for 7-10: 20, 26, 33, 41
 (published 18, 21, 27, 40 -- not used in the fit).
 
 `python score_model.py --counts R=12,...,L=14` or `--map bundle.json [--simulate]`.

@@ -37,6 +37,7 @@ import game_sweep as gs  # noqa: E402  (sets up paths)
 from game_sweep import DECKS, TrackedExampleBot, load_sweep_bundle  # noqa: E402
 from notebook_harness.game_runner import initialize_game  # noqa: E402
 from ticket_to_ride.engine.state.costs import parse_cost  # noqa: E402
+from ticket_to_ride.engine.state.route_economy import max_route_length  # noqa: E402
 
 
 class ForcedBot(TrackedExampleBot):
@@ -149,6 +150,35 @@ def play_forced(task: dict) -> dict:
     return row
 
 
+def build_tasks(
+    decks,
+    lengths,
+    modes,
+    gen_maps: int,
+    games_per_cell: int,
+    players: int,
+    base_seed: int = 900000,
+) -> tuple[list[dict], int]:
+    """Build forced-route tasks, skipping lengths above each deck's cap.
+
+    Docs: docs/research/route-scoring-economy.md#long-route-limits
+    """
+    tasks, skipped, seed = [], 0, base_seed
+    for deck in decks:
+        cap = max_route_length(DECKS[deck].counts())
+        for length in lengths:
+            for mode in modes:
+                for g in range(gen_maps):
+                    for _ in range(games_per_cell):
+                        seed += 1
+                        if length > cap:
+                            skipped += 1
+                            continue
+                        tasks.append({"deck": deck, "length": length, "mode": mode,
+                                      "map": f"gen:{1000 + g}", "seed": seed, "players": players})
+    return tasks, skipped
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
@@ -163,16 +193,15 @@ def main():
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    tasks, seed = [], 900000
-    for deck in args.decks.split(","):
-        for length in map(int, args.lengths.split(",")):
-            for mode in args.modes.split(","):
-                for g in range(args.gen_maps):
-                    for _ in range(args.games_per_cell):
-                        seed += 1
-                        tasks.append({"deck": deck, "length": length, "mode": mode,
-                                      "map": f"gen:{1000 + g}", "seed": seed, "players": args.players})
-    print(f"{len(tasks)} games on {args.workers} workers", flush=True)
+    tasks, skipped = build_tasks(
+        args.decks.split(","),
+        list(map(int, args.lengths.split(","))),
+        args.modes.split(","),
+        args.gen_maps,
+        args.games_per_cell,
+        args.players,
+    )
+    print(f"{len(tasks)} games on {args.workers} workers (skipped={skipped})", flush=True)
     t0, errors = time.time(), 0
     with open(out / "attempts.jsonl", "w") as fh, mp.Pool(args.workers) as pool:
         for i, row in enumerate(pool.imap_unordered(play_forced, tasks, chunksize=4), 1):
@@ -181,7 +210,7 @@ def main():
             fh.write(json.dumps(row) + "\n")
             if i % 1000 == 0:
                 print(f"  {i}/{len(tasks)}  {i / (time.time() - t0):.1f} games/s  errors={errors}", flush=True)
-    print(f"done in {time.time() - t0:.0f}s, errors={errors}")
+    print(f"done in {time.time() - t0:.0f}s, errors={errors}, skipped={skipped}")
 
 
 if __name__ == "__main__":

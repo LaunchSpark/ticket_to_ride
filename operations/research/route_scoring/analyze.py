@@ -117,8 +117,11 @@ def player_stats(players):
     return {k: sum(p[k] for p in players) / n for k in keys} | {"n": n}
 
 
-def generated_route_counts(deck_colors: dict[str, int], n_maps=40):
-    """How many routes of each (length, kind) a generated map offers.
+def generated_route_counts(deck_counts: dict[str, dict[str, int]], n_maps=40):
+    """How many routes of each (length, kind) a generated map offers per deck.
+
+    Uses each deck's real counts (including locomotives) so the generator's
+    ``max_route_length`` cap matches ``game_sweep.py``.
 
     Docs: docs/research/route-scoring-economy.md#long-route-limits
     """
@@ -135,16 +138,22 @@ def generated_route_counts(deck_colors: dict[str, int], n_maps=40):
         raise ImportError("Could not load operations/tools/generate_map.py")
     gen_map = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen_map)
+    from ticket_to_ride.engine.state.route_economy import max_route_length
 
-    out = {}
-    for k in sorted(set(deck_colors.values())):
-        totals = defaultdict(int)
-        counts = {c: 12 for c in gen_map.ALL_COLORS[:k]} | {"L": 14}
-        for g in range(n_maps):
-            bundle = gen_map.generate_bundle(1000 + g, deck_counts=counts)
-            for r in bundle["routes"]:
-                totals[f"{r['length']}|{'grey' if r['cost'].endswith('X') else 'colored'}"] += 1
-        out[k] = {key: v / n_maps for key, v in totals.items()}
+    cache: dict[tuple[tuple[str, ...], int], dict[str, float]] = {}
+    out: dict[str, dict[str, float]] = {}
+    for deck, counts in deck_counts.items():
+        colors = tuple(c for c in gen_map.ALL_COLORS if counts.get(c, 0) > 0)
+        cap = max_route_length(counts)
+        cache_key = (colors, cap)
+        if cache_key not in cache:
+            totals: dict[str, int] = defaultdict(int)
+            for g in range(n_maps):
+                bundle = gen_map.generate_bundle(1000 + g, deck_counts=counts)
+                for r in bundle["routes"]:
+                    totals[f"{r['length']}|{'grey' if r['cost'].endswith('X') else 'colored'}"] += 1
+            cache[cache_key] = {key: v / n_maps for key, v in totals.items()}
+        out[deck] = dict(cache[cache_key])
     return out
 
 
@@ -163,10 +172,10 @@ def ingame_analysis():
         for g in games:
             by_deck_games[g["task"]["deck"]] += 1
         iso = json.loads((RES / "iso.json").read_text())
-        offered = generated_route_counts({d: v["colors"] for d, v in iso.items()})
+        offered = generated_route_counts({d: v["deck"] for d, v in iso.items()})
         for deck in by_deck_players:
             stats = claim_stats(by_deck_claims[deck])
-            per_map = offered[iso[deck]["colors"]]
+            per_map = offered[deck]
             for key, s in stats.items():
                 s["claims_per_game"] = s["n"] / by_deck_games[deck]
                 s["offered"] = per_map.get(key, 0)

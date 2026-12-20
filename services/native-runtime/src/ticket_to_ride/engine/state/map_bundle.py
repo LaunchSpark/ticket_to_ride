@@ -125,8 +125,8 @@ class Rules(BaseModel):
         train = decks.get("train") if isinstance(decks, Mapping) else None
         if isinstance(train, DeckSpec):
             counts = train.counts
-        elif isinstance(train, Mapping) and "counts" in train:
-            counts = train["counts"]
+        elif isinstance(train, Mapping):
+            counts = DeckSpec.model_validate(train, strict=True).counts
         else:
             counts = CLASSIC_DECK_COUNTS
 
@@ -176,7 +176,13 @@ class Rules(BaseModel):
         return self.open_lanes.get(player_count)
 
     def fingerprint(self) -> str:
-        """Return a 12-char hex digest of the canonicalized rules JSON."""
+        """Return a 12-char hex digest of the canonicalized rules JSON.
+
+        Omits ``score_table_source`` when ``"explicit"`` so pre-existing maps
+        keep their original fingerprints for replay compatibility.
+
+        Docs: docs/research/route-scoring-economy.md#score-formula
+        """
         payload = json.loads(self.model_dump_json())
         if payload.get("score_table_source") == "explicit":
             payload.pop("score_table_source", None)

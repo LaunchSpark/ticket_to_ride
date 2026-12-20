@@ -119,6 +119,38 @@ class RouteScoringResearchTests(unittest.TestCase):
         self.assertEqual(TrainCardDeck.COLOR_COUNTS, _IMPORT_COLOR_COUNTS)
         self.assertEqual(Game.SCORE_TABLE, _IMPORT_SCORE_TABLE)
 
+    def test_force_sweep_skips_lengths_beyond_deck_cap(self):
+        tasks, skipped = self.fs.build_tasks(
+            ["classic", "loco0"], [4, 6, 8, 10], ["dedicated"], 2, 1, 3
+        )
+        self.assertEqual(skipped, 4)
+        self.assertEqual(len(tasks), 12)
+        self.assertEqual(
+            [t["length"] for t in tasks if t["deck"] == "loco0"], [4, 4, 6, 6]
+        )
+        self.assertEqual(
+            [t["length"] for t in tasks if t["deck"] == "classic"],
+            [4, 4, 6, 6, 8, 8, 10, 10],
+        )
+
+    def test_analyze_generated_route_counts_uses_deck_counts(self):
+        analyze = _load_research_module("analyze")
+        offered = analyze.generated_route_counts(
+            {
+                "classic": self.gs.DECKS["classic"].counts(),
+                "loco0": self.gs.DECKS["loco0"].counts(),
+            },
+            n_maps=4,
+        )
+        self.assertEqual(set(offered.keys()), {"classic", "loco0"})
+        loco0_lengths = {int(k.split("|")[0]) for k in offered["loco0"]}
+        classic_lengths = {int(k.split("|")[0]) for k in offered["classic"]}
+        self.assertLessEqual(max(loco0_lengths), 7)
+        self.assertGreater(max(classic_lengths), 7)
+        for counts in offered.values():
+            for avg in counts.values():
+                self.assertGreater(avg, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

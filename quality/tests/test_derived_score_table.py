@@ -78,8 +78,28 @@ class DerivedScoreTableTests(unittest.TestCase):
             {"id": "A-B-long", "city1": "A", "city2": "B", "length": 11, "cost": "11X"}
         )
         bundle = MapBundle.model_validate(raw)
-        with self.assertRaisesRegex(MapBundleError, "length 11"):
+        with self.assertRaisesRegex(MapBundleError, r"A-B-long.*length 11"):
             validate_bundle(bundle)
+
+    def test_derived_rejects_malformed_train_counts(self) -> None:
+        for counts in ("bad", None, {"R": "12"}):
+            with self.subTest(counts=counts):
+                with self.assertRaises(ValidationError):
+                    Rules.model_validate(
+                        {"score_table": "derived-v1", "decks": {"train": {"counts": counts}}}
+                    )
+
+    def test_derived_rejects_negative_or_bool_counts(self) -> None:
+        for counts in (
+            {"R": 12, "L": -12},
+            {"R": 12, "B": -5, "L": 14},
+            {"R": 12, "L": True},
+        ):
+            with self.subTest(counts=counts):
+                with self.assertRaises(ValidationError):
+                    Rules.model_validate(
+                        {"score_table": "derived-v1", "decks": {"train": {"counts": counts}}}
+                    )
 
     def test_all_official_maps_stay_explicit(self) -> None:
         maps = available_maps()

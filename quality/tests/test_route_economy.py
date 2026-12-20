@@ -64,11 +64,27 @@ class RouteEconomyTests(unittest.TestCase):
         self.assertEqual(max_route_length(FIVE), max_route_length(with_zeros))
 
     def test_rejects_deck_without_colors(self):
-        for deck in ({"L": 14}, {}):
+        for deck in ({"L": 14}, {}, {"R": 0, "L": 0}):
             with self.assertRaisesRegex(ValueError, "no colored cards"):
                 derive_score_table(deck)
             with self.assertRaisesRegex(ValueError, "no colored cards"):
                 max_route_length(deck)
+
+    def test_rejects_negative_or_bool_counts(self):
+        for deck in (
+            {"R": 12, "L": -12},
+            {"R": 12, "B": -5, "L": 14},
+            {"R": 12, "L": True},
+        ):
+            with self.subTest(deck=deck):
+                with self.assertRaisesRegex(
+                    ValueError, "train deck counts must be non-negative integers"
+                ):
+                    derive_score_table(deck)
+                with self.assertRaisesRegex(
+                    ValueError, "train deck counts must be non-negative integers"
+                ):
+                    max_route_length(deck)
 
     def test_max_route_length(self):
         self.assertEqual(max_route_length(CLASSIC), 10)
