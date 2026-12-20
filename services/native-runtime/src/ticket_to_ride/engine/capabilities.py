@@ -13,6 +13,10 @@ class UnsupportedCapabilityError(ValueError):
 def missing_capabilities(bot: object, bundle: MapBundle) -> frozenset[str]:
     """Return required capabilities of ``bundle`` missing from ``bot``."""
     raw_supported = getattr(bot, "SUPPORTED_MODULES", frozenset())
+    if isinstance(raw_supported, str):
+        raise TypeError(
+            "SUPPORTED_MODULES must be an iterable of module names, not a bare str"
+        )
     supported = frozenset(raw_supported or ())
     return bundle.required_capabilities() - supported
 

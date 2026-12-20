@@ -53,8 +53,8 @@ class DeckSpec(BaseModel):
     model_config = _STRICT_CONFIG
 
     counts: dict[str, int] = Field(default_factory=lambda: dict(CLASSIC_DECK_COUNTS))
-    market_size: int = 5
-    mulligan_at_locomotives: int = 3
+    market_size: int = Field(default=5, ge=1)
+    mulligan_at_locomotives: int = Field(default=3, ge=1)
 
 
 class EndgameBonus(BaseModel):

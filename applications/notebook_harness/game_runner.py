@@ -126,7 +126,11 @@ class HarnessGame:
         the action log with the game's seed (and cached per step)."""
         game = self._market_games.get(step_index)
         if game is None:
-            game = replay_to_turn(record_of(self.game), step_index)
+            game = replay_to_turn(
+                record_of(self.game),
+                step_index,
+                bundle=self.game.context.bundle,
+            )
             self._market_games[step_index] = game
         return game
 

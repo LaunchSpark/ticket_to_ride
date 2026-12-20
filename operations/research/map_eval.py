@@ -105,9 +105,10 @@ def _gini(values) -> float:
     return (2 * cumulative) / (n * total) - (n + 1) / n
 
 
-def structural_profile(map_name: str) -> dict:
+def structural_profile(map_name: str, bundle: 'MapBundle | None' = None) -> dict:
     """Loop-1 descriptors: pure functions of the map + ticket files."""
-    map_graph = MapGraph(player_count=2, map_name=map_name)
+    resolved_bundle = bundle if bundle is not None else load_bundle(map_name)
+    map_graph = MapGraph(player_count=2, map_name=map_name, bundle=resolved_bundle)
     adjacency = _simple_adjacency(map_graph)
     cities = sorted(adjacency)
 
@@ -144,7 +145,7 @@ def structural_profile(map_name: str) -> dict:
 
     # tickets measured against the empty board
     culled = map_graph.culled_map_for("__probe__")
-    tickets = load_tickets(map_name)
+    tickets = load_tickets(resolved_bundle)
     ticket_distances = [
         culled.cheapest_connection(t.city1, t.city2) for t in tickets
     ]
@@ -322,7 +323,7 @@ def map_profile(
         "rules_fingerprint": resolved_bundle.rules.fingerprint(),
         "modules": sorted(resolved_bundle.rules.modules),
         "verified": resolved_bundle.meta.verified,
-        "structural": structural_profile(map_name),
+        "structural": structural_profile(map_name, bundle=resolved_bundle),
         "gameplay": gauntlet_profile(
             map_name,
             games,

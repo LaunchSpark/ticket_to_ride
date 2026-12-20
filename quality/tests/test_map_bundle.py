@@ -104,6 +104,32 @@ class MapBundleSchemaTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             MapBundle.model_validate(raw_bundle(rules={"unknown_rule": 1}))
 
+    def test_deck_spec_requires_positive_market_and_mulligan_threshold(self):
+        for field in ("market_size", "mulligan_at_locomotives"):
+            for bad_value in (0, -1):
+                with self.subTest(field=field, bad_value=bad_value):
+                    with self.assertRaises(ValidationError):
+                        MapBundle.model_validate(
+                            raw_bundle(
+                                rules={
+                                    "decks": {
+                                        "train": {
+                                            "counts": {"R": 10, "L": 2},
+                                            field: bad_value,
+                                        }
+                                    }
+                                }
+                            )
+                        )
+
+    def test_all_disk_map_bundles_load_and_validate(self):
+        maps = available_maps()
+        self.assertEqual(len(maps), 19)
+        for map_name in maps:
+            with self.subTest(map_name=map_name):
+                bundle = load_bundle(map_name)
+                validate_bundle(bundle)
+
     def test_fingerprint_changes_with_rules(self):
         self.assertNotEqual(Rules().fingerprint(), Rules(pieces={"train": 40}).fingerprint())
         self.assertEqual(Rules().fingerprint(), Rules().fingerprint())

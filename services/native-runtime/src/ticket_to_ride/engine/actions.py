@@ -74,8 +74,8 @@ def legal_turn_actions(player) -> List[Action]:
 
     Rules as written: a blind draw needs at least one card across the draw
     and discard piles (the deck reshuffles the moment it empties), face-up
-    cards are takeable whenever the market has any, tickets need a 3-card
-    offer.
+    cards are takeable whenever the market has any, and drawing tickets needs
+    at least ``rules.tickets.deal`` cards in the ticket deck.
     """
     game = player.game_context
     actions: List[Action] = []
@@ -290,7 +290,7 @@ def legal_claim_actions(player) -> List[ClaimRoute]:
 
 
 def legal_keep_actions(offer_size: int, min_keep: int) -> List[KeepTickets]:
-    """Every allowed subset of an offer (setup uses min_keep=2, later 1)."""
+    """Every allowed subset of an offer keeping at least ``min_keep`` tickets."""
     floor = max(1, min(min_keep, offer_size))
     return [
         KeepTickets(tuple(combo))

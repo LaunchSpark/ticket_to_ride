@@ -110,6 +110,13 @@ class CapabilityGatingTests(unittest.TestCase):
             frozenset({"country_tickets", "tunnels"}),
         )
 
+    def test_bare_string_supported_modules_raises_type_error(self):
+        class _BadBot:
+            SUPPORTED_MODULES = "tunnels"
+
+        with self.assertRaisesRegex(TypeError, "SUPPORTED_MODULES"):
+            missing_capabilities(_BadBot(), load_bundle("europe"))
+
     def test_enforced_game_rejects_unsupported_bot_before_creating_players(self):
         qbot = QualifierBot()
         rbot = RandomBot()

@@ -40,20 +40,24 @@ def run_batch(map_name: str, batch: str) -> list[dict]:
     """Run all seeded games in `batch` on `map_name` and return parity records."""
     bot_classes = BATCHES[batch]
     results: list[dict] = []
-    for seed in SEEDS:
-        random.seed(seed)  # RandomBot uses the global random module
-        bots = [bot_cls() for bot_cls in bot_classes]
-        harness = initialize_game(bots, map_name=map_name, seed=seed)
-        harness.play()
-        results.append({
-            "seed": seed,
-            "scores": dict(harness.game.context.scores),
-            "turns": harness.game.turn_index,
-            "actions": [
-                [player_id, _json_safe(action_to_dict(action))]
-                for player_id, action in harness.game.context.action_log
-            ],
-        })
+    saved_state = random.getstate()
+    try:
+        for seed in SEEDS:
+            random.seed(seed)  # RandomBot uses the global random module
+            bots = [bot_cls() for bot_cls in bot_classes]
+            harness = initialize_game(bots, map_name=map_name, seed=seed)
+            harness.play()
+            results.append({
+                "seed": seed,
+                "scores": dict(harness.game.context.scores),
+                "turns": harness.game.turn_index,
+                "actions": [
+                    [player_id, _json_safe(action_to_dict(action))]
+                    for player_id, action in harness.game.context.action_log
+                ],
+            })
+    finally:
+        random.setstate(saved_state)
     return results
 
 
@@ -63,7 +67,10 @@ def regenerate_fixtures(map_names: list[str] | tuple[str, ...]) -> None:
     for map_name in map_names:
         payload = {batch: run_batch(map_name, batch) for batch in BATCHES}
         out_path = FIXTURES / f"{map_name}.json"
-        out_path.write_text(json.dumps(payload, sort_keys=True, indent=1) + "\n")
+        out_path.write_text(
+            json.dumps(payload, sort_keys=True, indent=1) + "\n",
+            encoding="utf-8",
+        )
         print(f"wrote {out_path}")
 
 
@@ -75,7 +82,7 @@ class RulesParityTests(unittest.TestCase):
         self._check("europe")
 
     def _check(self, map_name):
-        golden = json.loads((FIXTURES / f"{map_name}.json").read_text())
+        golden = json.loads((FIXTURES / f"{map_name}.json").read_text(encoding="utf-8"))
         for batch in BATCHES:
             self.assertEqual(run_batch(map_name, batch), golden[batch], f"{map_name}/{batch}")
 
@@ -83,7 +90,7 @@ class RulesParityTests(unittest.TestCase):
 def _main() -> None:
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--regenerate", action="store_true")
-    parser.add_argument("--map", dest="map_name")
+    parser.add_argument("--map", dest="map_name", choices=MAPS)
     args, remaining = parser.parse_known_args()
     if args.regenerate:
         targets = [args.map_name] if args.map_name else list(MAPS)

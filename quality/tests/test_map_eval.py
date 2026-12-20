@@ -12,7 +12,8 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO / "services" / "native-runtime" / "src") not in sys.path:
     sys.path.insert(0, str(REPO / "services" / "native-runtime" / "src"))
 
-from ticket_to_ride.engine.state.map_bundle import load_bundle
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle
+from quality.tests.fixtures.bundles import raw_bundle
 
 _MODULE = REPO / "operations" / "research" / "map_eval.py"
 _spec = importlib.util.spec_from_file_location("map_eval", _MODULE)
@@ -87,6 +88,28 @@ class GauntletTests(unittest.TestCase):
         bundle = map_eval.bundle_without(load_bundle("europe"), {"tunnels"})
         profile = map_eval.map_profile("europe", games=2, bundle=bundle)
         self.assertEqual(profile["modules"], [])
+        self.assertEqual(profile["rules_fingerprint"], bundle.rules.fingerprint())
+
+    def test_in_memory_bundle_works_end_to_end_without_disk_map(self):
+        data = raw_bundle(
+            id="in_memory_only",
+            tickets=[
+                {"id": f"t{i:03d}", "city1": "A", "city2": "C", "value": 4}
+                for i in range(1, 11)
+            ],
+            rules={"pieces": {"train": 5}},
+        )
+        bundle = MapBundle.model_validate(data)
+        structural = map_eval.structural_profile("nonexistent_on_disk", bundle=bundle)
+        self.assertEqual(structural["cities"], 3)
+        self.assertEqual(structural["routes"], 3)
+        self.assertEqual(structural["tickets"], 10)
+
+        profile = map_eval.map_profile(
+            "nonexistent_on_disk", games=1, seed_base=10, bundle=bundle
+        )
+        self.assertEqual(profile["structural"]["cities"], 3)
+        self.assertEqual(profile["gameplay"]["games"], 1)
         self.assertEqual(profile["rules_fingerprint"], bundle.rules.fingerprint())
 
     def test_cli_disable_module_passes_ablated_bundle(self):

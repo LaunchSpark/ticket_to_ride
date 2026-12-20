@@ -53,8 +53,8 @@ class Game:
         while not self._is_game_over():
             self.next_turn()
             self._score_game(False)
-        # Final round: once a player ends a turn with two trains or fewer,
-        # every player (including them) gets one last turn.
+        # Final round: once a player ends a turn at or below the endgame
+        # piece threshold, every player (including them) gets one last turn.
         for _ in range(len(self.players)):
             self.next_turn()
             self._score_game(False)
