@@ -48,8 +48,10 @@ class ExampleBot(ActionBot):
 
     META = BOT_META
 
-    # Route points by length: the "difficulty" weight used for planning.
-    _ROUTE_POINTS = {1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 7: 18, 8: 21}
+    # First pick only: take a face-up locomotive when one sure wild beats two
+    # blind draws against the remaining deck odds.
+    # Docs: docs/research/route-scoring-economy.md#face-up-locomotives
+    TAKE_FACE_UP_LOCOMOTIVES: bool = True
     _CARD_COLORS = ["R", "B", "U", "G", "O", "P", "W", "Y"]
     # A third offered ticket rides along if it costs less than this much
     # extra once the pair's planned routes are free.
@@ -79,7 +81,7 @@ class ExampleBot(ActionBot):
         return self._view.culled_map()
 
     def _route_points(self, route: Route) -> int:
-        return self._ROUTE_POINTS.get(route.length, route.length)
+        return self._view.rules.score_table.get(route.length, route.length)
 
     def _adjacency(self, culled, free_route_ids: 'Collection[str]' = frozenset()):
         """node -> [(neighbor, cost, route)] with planned/free routes at cost 0."""
@@ -380,7 +382,10 @@ class ExampleBot(ActionBot):
 
     def _draw_action(self, view, draw_actions):
         """Best single pick against the market as it is right now: biggest
-        deficit color first, never a face-up locomotive, else the deck.
+        deficit color first, a face-up locomotive on the first pick when it
+        beats two blind draws, else the deck.
+
+        Docs: docs/research/route-scoring-economy.md#face-up-locomotives
 
         (The old two-pick planning and its _queued_draw hack are obsolete:
         the engine now shows the refreshed market before the second pick.)
@@ -393,10 +398,29 @@ class ExampleBot(ActionBot):
         ]
         if useful:
             return max(useful, key=lambda a: needs[a.card])
-        for action in draw_actions:
-            if isinstance(action, DrawBlind):
-                return action
-        return draw_actions[0]
+        default = next((a for a in draw_actions if isinstance(a, DrawBlind)), draw_actions[0])
+        if (
+            self.TAKE_FACE_UP_LOCOMOTIVES
+            and view.decision != "draw_second"
+            and isinstance(default, DrawBlind)
+            and self._planned_routes
+        ):
+            loco = next((a for a in draw_actions if isinstance(a, DrawFaceUp) and a.card == "L"), None)
+            if loco is not None:
+                longest = max(self._planned_routes, key=lambda r: r.length)
+                options = longest.payment_colors()
+                if len(options) == 1:
+                    longest_deficit = needs.get(next(iter(options)), 0)
+                else:
+                    longest_deficit = max(needs.values(), default=0)
+                if longest_deficit > 0:
+                    odds = view.draw_odds()
+                    q = odds.get("L", 0.0) + sum(
+                        p for c, p in odds.items() if c != "L" and needs.get(c, 0) > 0
+                    )
+                    if 2.0 * q < 1.0:
+                        return loco
+        return default
 
     def _keep_action(self, view, legal_actions):
         kept = self._select_tickets(view.ticket_offer)
