@@ -1,0 +1,76 @@
+{
+  "map_id": "rails_and_sails_great_lakes",
+  "schema_version": 1,
+  "pieces": {
+    "combined_active_pool": 50,
+    "max_train": 33,
+    "max_ship": 32,
+    "harbors": 3
+  },
+  "setup": {
+    "starting_hand": {
+      "train": 3,
+      "ship": 7
+    },
+    "initial_ticket_deal": 5,
+    "initial_ticket_min_keep": 3,
+    "draw_ticket_deal": 4,
+    "draw_ticket_min_keep": 1,
+    "market_split": {
+      "train": 3,
+      "ship": 3,
+      "total": 6
+    },
+    "final_turns_after_trigger": 2
+  },
+  "decks": {
+    "train": {
+      "B": 11,
+      "G": 11,
+      "P": 11,
+      "R": 11,
+      "W": 11,
+      "Y": 11,
+      "L": 14
+    },
+    "ship": {
+      "total": 60,
+      "single_per_color": 4,
+      "double_per_color": 6,
+      "colors": [
+        "B",
+        "G",
+        "P",
+        "R",
+        "W",
+        "Y"
+      ]
+    }
+  },
+  "mechanics": [
+    {
+      "id": "dual_mode_train_ship",
+      "summary": "Players choose 50 total pieces from 33 trains + 32 ships. Routes require either train or ship cards (route mode not yet encoded in base JSON)."
+    },
+    {
+      "id": "double_ship_cards",
+      "summary": "36 of the 60 ship cards count as 2 ships toward water routes."
+    },
+    {
+      "id": "harbors",
+      "summary": "3 harbors per player; build with 2 train + 2 ship cards of same color with harbor icon. Scores 20/30/40 pts for 1/2/3+ completed tickets touching that city; -4 pts per unused harbor."
+    },
+    {
+      "id": "piece_exchange",
+      "summary": "Players may exchange trains for ships (or vice versa) during play at a point cost."
+    },
+    {
+      "id": "two_final_turns",
+      "summary": "After <=6 combined pieces remain, every player takes 2 final turns instead of 1."
+    }
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Rails_%26_Sails"
+  ]
+}

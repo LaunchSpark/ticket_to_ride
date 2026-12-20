@@ -1,0 +1,88 @@
+{
+  "map_id": "rails_and_sails_world",
+  "schema_version": 1,
+  "pieces": {
+    "combined_active_pool": 60,
+    "max_train": 25,
+    "max_ship": 50,
+    "harbors": 3
+  },
+  "setup": {
+    "starting_hand": {
+      "train": 3,
+      "ship": 7
+    },
+    "initial_ticket_deal": 5,
+    "initial_ticket_min_keep": 3,
+    "draw_ticket_deal": 4,
+    "draw_ticket_min_keep": 1,
+    "market_split": {
+      "train": 3,
+      "ship": 3,
+      "total": 6
+    },
+    "final_turns_after_trigger": 2
+  },
+  "decks": {
+    "train": {
+      "B": 11,
+      "G": 11,
+      "P": 11,
+      "R": 11,
+      "W": 11,
+      "Y": 11,
+      "L": 14
+    },
+    "ship": {
+      "total": 60,
+      "single_per_color": 4,
+      "double_per_color": 6,
+      "colors": [
+        "B",
+        "G",
+        "P",
+        "R",
+        "W",
+        "Y"
+      ]
+    }
+  },
+  "tour_tickets": {
+    "official_count": 8,
+    "present_in_base_json": 0,
+    "total_official_tickets": 65,
+    "regular_tickets_in_base_json": 57,
+    "status": "missing_from_base_json_not_invented",
+    "note": "World includes 8 multi-city (3-5 cities) Tour Tickets with ordered/unordered point values. Exact full city sequences and both score values could not be verified verbatim from a single primary source, so none were invented."
+  },
+  "mechanics": [
+    {
+      "id": "dual_mode_train_ship",
+      "summary": "Players choose 60 total pieces from 25 trains + 50 ships. Routes require either train or ship cards (route mode not yet encoded in base JSON)."
+    },
+    {
+      "id": "double_ship_cards",
+      "summary": "36 of the 60 ship cards count as 2 ships toward water routes."
+    },
+    {
+      "id": "tour_tickets",
+      "summary": "8 Tour Tickets (3-5 cities in sequence; higher value in exact printed order, lower value in any order, penalty if incomplete)."
+    },
+    {
+      "id": "harbors",
+      "summary": "3 harbors per player; 20/30/40 pts for 1/2/3+ completed tickets touching that city; -4 pts per unused harbor."
+    },
+    {
+      "id": "piece_exchange",
+      "summary": "Players may exchange trains for ships (or vice versa) during play at a point cost."
+    },
+    {
+      "id": "two_final_turns",
+      "summary": "After <=6 combined pieces remain, every player takes 2 final turns instead of 1."
+    }
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://tickettoride.fandom.com/wiki/List_of_Rails_%26_Sails_World_Destination_Tickets"
+  ]
+}

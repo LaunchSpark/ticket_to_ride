@@ -1,0 +1,44 @@
+{
+  "map_id": "nordic_countries",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 5,
+    "initial_ticket_min_keep": 2,
+    "discarded_tickets_destination": "removed_from_game",
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "deck_notes": {
+    "locomotives": 14,
+    "note": "Official 110-card deck (12x8 colors + 14 locomotives). Prompt noted a suspected '52 locomotives' value; not supported by official rulebook.",
+    "mulligan_disabled": true,
+    "face_up_locomotive_counts_as_one_draw": true
+  },
+  "mechanics": [
+    {
+      "id": "restricted_locomotives",
+      "summary": "Locomotives can only be spent on tunnels and ferries, not ordinary colored land routes (exception: 9-space Murmansk-Lieksa accepts any 4 cards in place of 1 locomotive/matching card)."
+    },
+    {
+      "id": "ferry_substitution",
+      "summary": "Any 3 cards may substitute for 1 locomotive icon on ferry routes."
+    },
+    {
+      "id": "market_no_mulligan",
+      "summary": "No 3-locomotive market reset; represented in base JSON with mulligan_at_locomotives=6 (> market_size=5)."
+    },
+    {
+      "id": "face_up_locomotive_single_draw",
+      "summary": "Drawing a face-up locomotive does NOT end the draw turn early; player may take 2 cards."
+    },
+    {
+      "id": "murmansk_lieksa_9_space",
+      "summary": "Special 9-space grey route worth 27 pts with 4-for-1 card substitution rule."
+    }
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Nordic_Countries"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "map_id": "classic",
+  "schema_version": 1,
+  "status": "reference_only_base_bundle_verified",
+  "mechanics": [],
+  "notes": "Original 2004 USA edition. All rules fit current schema. The 4 ticket values that differ from USA 1910 (Oklahoma City-Sault St. Marie 9 vs 8, LA-Miami 20 vs 19, LA-NY 21 vs 20, Seattle-NY 22 vs 20) are authentic 2004 printings.",
+  "sources": [
+    "https://tickettoride.fandom.com/wiki/List_of_USA_Destination_Tickets"
+  ]
+}

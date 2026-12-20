@@ -1,0 +1,187 @@
+{
+  "map_id": "usa_1910",
+  "schema_version": 1,
+  "ticket_tiers": {
+    "classic_2004_rebalanced": [
+      "t002",
+      "t003",
+      "t004",
+      "t005",
+      "t006",
+      "t007",
+      "t008",
+      "t010",
+      "t013",
+      "t016",
+      "t020",
+      "t021",
+      "t024",
+      "t029",
+      "t030",
+      "t035",
+      "t040",
+      "t042",
+      "t044",
+      "t045",
+      "t047",
+      "t049",
+      "t050",
+      "t052",
+      "t058",
+      "t060",
+      "t064",
+      "t066",
+      "t067",
+      "t068"
+    ],
+    "new_1910": [
+      "t001",
+      "t011",
+      "t012",
+      "t014",
+      "t015",
+      "t018",
+      "t019",
+      "t022",
+      "t023",
+      "t025",
+      "t027",
+      "t028",
+      "t031",
+      "t032",
+      "t033",
+      "t034",
+      "t036",
+      "t037",
+      "t038",
+      "t039",
+      "t041",
+      "t043",
+      "t046",
+      "t048",
+      "t051",
+      "t053",
+      "t054",
+      "t055",
+      "t056",
+      "t057",
+      "t061",
+      "t062",
+      "t063",
+      "t065",
+      "t069"
+    ],
+    "mystery_train": [
+      "t009",
+      "t017",
+      "t026",
+      "t059"
+    ],
+    "big_cities": [
+      "t007",
+      "t036",
+      "t037",
+      "t038",
+      "t039",
+      "t040",
+      "t041",
+      "t042",
+      "t043",
+      "t044",
+      "t045",
+      "t046",
+      "t047",
+      "t048",
+      "t049",
+      "t050",
+      "t051",
+      "t052",
+      "t053",
+      "t054",
+      "t055",
+      "t056",
+      "t057",
+      "t058",
+      "t059",
+      "t060",
+      "t061",
+      "t062",
+      "t063",
+      "t064",
+      "t065",
+      "t066",
+      "t067",
+      "t068",
+      "t069"
+    ]
+  },
+  "variants": {
+    "mega": {
+      "tickets": "all_69",
+      "initial_deal": 5,
+      "initial_keep": 3,
+      "draw_deal": 4,
+      "draw_keep": 1,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        },
+        {
+          "type": "globetrotter",
+          "points": 15
+        }
+      ],
+      "note": "Base usa_1910.json is configured for this variant."
+    },
+    "1910": {
+      "tickets": "new_1910",
+      "initial_deal": 4,
+      "initial_keep": 2,
+      "draw_deal": 4,
+      "draw_keep": 1,
+      "bonuses": [
+        {
+          "type": "globetrotter",
+          "points": 15
+        }
+      ]
+    },
+    "big_cities": {
+      "tickets": "big_cities",
+      "initial_deal": 4,
+      "initial_keep": 2,
+      "draw_deal": 4,
+      "draw_keep": 1,
+      "bonuses": [],
+      "cities": [
+        "Chicago",
+        "Dallas",
+        "Houston",
+        "Los Angeles",
+        "Miami",
+        "New York",
+        "Seattle"
+      ]
+    }
+  },
+  "setup": {
+    "draw_ticket_deal": 4,
+    "draw_ticket_min_keep": 1
+  },
+  "mechanics": [
+    {
+      "id": "ticket_decks_variants",
+      "summary": "3 official variants (1910, Mega, Big Cities) drawing from subsets of the 69-card pool."
+    },
+    {
+      "id": "draw_ticket_deal_4",
+      "summary": "Mid-game Draw Destination Tickets deals 4 cards (keep >=1); current TicketRules schema only has deal/initial_keep/draw_keep."
+    }
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://tickettoride.fandom.com/wiki/Mystery_Train",
+    "https://gamers-hq.de/media/pdf/57/93/11/TTR1910_Rules_EN.pdf"
+  ]
+}

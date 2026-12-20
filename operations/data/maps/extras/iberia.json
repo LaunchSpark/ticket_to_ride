@@ -1,0 +1,37 @@
+{
+  "map_id": "iberia",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 6,
+    "initial_ticket_min_keep": 4,
+    "initial_mode": "draft_pass_left",
+    "second_ticket_draft": {
+      "deal": 6,
+      "min_keep": 4,
+      "triggered_by_deck_card": true
+    }
+  },
+  "decks": {
+    "festival": {
+      "count": 54,
+      "mixed_into_train_deck": true,
+      "ticket_draft_event_cards": 1
+    }
+  },
+  "mechanics": [
+    {
+      "id": "festivals",
+      "summary": "54 Festival cards shuffled into the train deck; drawn cards are placed beside their city. Claiming a route touching a festival city collects all cards on one adjacent city for endgame set-collection scoring."
+    },
+    {
+      "id": "ticket_draft",
+      "summary": "Pass-left drafting of 6 tickets (keep 4) at setup and again when the single Ticket Draft card is drawn from the train deck (replaces standard draw-tickets action)."
+    }
+  ],
+  "notes": "Official rulebook confirms Francia is treated as a normal city node in Iberia (not a non-transit country leaf).",
+  "sources": [
+    "https://www.asmodee.com/",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Iberia"
+  ]
+}

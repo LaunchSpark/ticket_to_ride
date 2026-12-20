@@ -1,0 +1,90 @@
+{
+  "map_id": "europe",
+  "schema_version": 1,
+  "status": "reference_only_base_bundle_verified",
+  "pieces": {
+    "train": 45,
+    "station": 3
+  },
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": {
+      "long": 1,
+      "regular": 3,
+      "min_keep": 2
+    },
+    "discarded_tickets_destination": "removed_from_game",
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "ticket_tiers": {
+    "long": [
+      "t001",
+      "t002",
+      "t003",
+      "t004",
+      "t005",
+      "t006"
+    ],
+    "regular": [
+      "t007",
+      "t008",
+      "t009",
+      "t010",
+      "t011",
+      "t012",
+      "t013",
+      "t014",
+      "t015",
+      "t016",
+      "t017",
+      "t018",
+      "t019",
+      "t020",
+      "t021",
+      "t022",
+      "t023",
+      "t024",
+      "t025",
+      "t026",
+      "t027",
+      "t028",
+      "t029",
+      "t030",
+      "t031",
+      "t032",
+      "t033",
+      "t034",
+      "t035",
+      "t036",
+      "t037",
+      "t038",
+      "t039",
+      "t040",
+      "t041",
+      "t042",
+      "t043",
+      "t044",
+      "t045",
+      "t046"
+    ]
+  },
+  "mechanics": [
+    {
+      "id": "stations",
+      "summary": "3 train stations per player; place on any city (costing 1/2/3 matching cards) to borrow 1 adjacent opponent route for ticket completion; unused stations score +4 each."
+    },
+    {
+      "id": "ferries",
+      "summary": "Ferry spaces marked with locomotive icons require locomotive cards (already encoded in route cost strings)."
+    },
+    {
+      "id": "ticket_tiers",
+      "summary": "6 blue-backed long tickets + 40 tan regular tickets. Base europe.json currently sets rules.tickets.deal=3 instead of 4 (reported, not modified because europe.json is locked)."
+    }
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Europe"
+  ]
+}
