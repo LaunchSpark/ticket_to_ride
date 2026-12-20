@@ -65,7 +65,15 @@ class CapabilityGatingTests(unittest.TestCase):
     def test_required_capabilities(self):
         self.assertEqual(
             load_bundle("switzerland").required_capabilities(),
-            frozenset({"country_tickets"}),
+            frozenset({"country_tickets", "tunnels"}),
+        )
+        self.assertEqual(
+            load_bundle("europe").required_capabilities(),
+            frozenset({"tunnels"}),
+        )
+        self.assertEqual(
+            load_bundle("nordic_countries").required_capabilities(),
+            frozenset({"tunnels"}),
         )
         self.assertEqual(load_bundle("classic").required_capabilities(), frozenset())
         self.assertIn(
@@ -88,18 +96,18 @@ class CapabilityGatingTests(unittest.TestCase):
         self.assertEqual(BaseBot.SUPPORTED_MODULES, frozenset())
         self.assertEqual(RandomBot.SUPPORTED_MODULES, frozenset())
         self.assertEqual(
-            QualifierBot.SUPPORTED_MODULES, frozenset({"country_tickets"})
+            QualifierBot.SUPPORTED_MODULES, frozenset({"country_tickets", "tunnels"})
         )
 
         switzerland = load_bundle("switzerland")
         self.assertEqual(missing_capabilities(QualifierBot(), switzerland), frozenset())
         self.assertEqual(
             missing_capabilities(RandomBot(), switzerland),
-            frozenset({"country_tickets"}),
+            frozenset({"country_tickets", "tunnels"}),
         )
         self.assertEqual(
             missing_capabilities(_PlainBot(), switzerland),
-            frozenset({"country_tickets"}),
+            frozenset({"country_tickets", "tunnels"}),
         )
 
     def test_enforced_game_rejects_unsupported_bot_before_creating_players(self):
@@ -121,10 +129,10 @@ class CapabilityGatingTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(
             UnsupportedCapabilityError,
-            "QualifierBot.*tunnels.*_PlainBot.*tunnels",
+            "RandomBot.*tunnels.*_PlainBot.*tunnels",
         ):
             initialize_game(
-                [QualifierBot(), _PlainBot()],
+                [RandomBot(), _PlainBot()],
                 bundle=tunnels_bundle,
                 enforce_capabilities=True,
             )
@@ -231,40 +239,48 @@ class ResearchToolCapabilityFlagTests(unittest.TestCase):
 
     def test_map_eval_gauntlet_enforces_by_default_and_allows_override(self):
         tunnels_path = self._tunnels_bundle_path("tunnel_gauntlet")
-        with self.assertRaisesRegex(UnsupportedCapabilityError, "QualifierBot.*tunnels"):
-            map_eval.gauntlet_profile(str(tunnels_path), games=1, seed_base=11)
+        with patch.object(
+            QualifierBot, "SUPPORTED_MODULES", frozenset({"country_tickets"})
+        ):
+            with self.assertRaisesRegex(
+                UnsupportedCapabilityError, "QualifierBot.*tunnels"
+            ):
+                map_eval.gauntlet_profile(str(tunnels_path), games=1, seed_base=11)
 
-        profile = map_eval.gauntlet_profile(
-            str(tunnels_path), games=1, seed_base=11, allow_unsupported=True
-        )
-        self.assertEqual(profile["games"], 1)
+            profile = map_eval.gauntlet_profile(
+                str(tunnels_path), games=1, seed_base=11, allow_unsupported=True
+            )
+            self.assertEqual(profile["games"], 1)
 
     def test_map_eval_cli_allow_unsupported_and_no_append(self):
         tunnels_path = self._tunnels_bundle_path("tunnel_cli")
         with patch.object(
-            sys,
-            "argv",
-            ["map_eval.py", "--maps", str(tunnels_path), "--games", "1", "--no-append"],
+            QualifierBot, "SUPPORTED_MODULES", frozenset({"country_tickets"})
         ):
-            with self.assertRaises(UnsupportedCapabilityError):
-                map_eval.main()
-
-        with patch.object(map_eval, "append_profile") as mock_append:
             with patch.object(
                 sys,
                 "argv",
-                [
-                    "map_eval.py",
-                    "--maps",
-                    str(tunnels_path),
-                    "--games",
-                    "1",
-                    "--no-append",
-                    "--allow-unsupported",
-                ],
+                ["map_eval.py", "--maps", str(tunnels_path), "--games", "1", "--no-append"],
             ):
-                map_eval.main()
-            mock_append.assert_not_called()
+                with self.assertRaises(UnsupportedCapabilityError):
+                    map_eval.main()
+
+            with patch.object(map_eval, "append_profile") as mock_append:
+                with patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "map_eval.py",
+                        "--maps",
+                        str(tunnels_path),
+                        "--games",
+                        "1",
+                        "--no-append",
+                        "--allow-unsupported",
+                    ],
+                ):
+                    map_eval.main()
+                mock_append.assert_not_called()
 
     def test_bot_lab_cli_threads_allow_unsupported(self):
         with tempfile.TemporaryDirectory() as tmpdir:

@@ -1,10 +1,20 @@
 from __future__ import annotations
 
 import importlib.util
+import io
+import sys
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
-_MODULE = Path(__file__).resolve().parents[2] / "operations" / "research" / "map_eval.py"
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO / "services" / "native-runtime" / "src") not in sys.path:
+    sys.path.insert(0, str(REPO / "services" / "native-runtime" / "src"))
+
+from ticket_to_ride.engine.state.map_bundle import load_bundle
+
+_MODULE = REPO / "operations" / "research" / "map_eval.py"
 _spec = importlib.util.spec_from_file_location("map_eval", _MODULE)
 map_eval = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(map_eval)
@@ -65,6 +75,43 @@ class GauntletTests(unittest.TestCase):
         self.assertEqual(g["games"], 1)
         self.assertTrue(all(isinstance(k, str) for k in g["color_demand"]))
         self.assertIn("mixed", g["color_demand"])
+
+    def test_profile_tags_rules_and_modules(self):
+        profile = map_eval.map_profile("europe", games=2)
+        self.assertEqual(profile["modules"], ["tunnels"])
+        self.assertEqual(profile["profile_schema_version"], 2)
+        self.assertEqual(profile["rules_fingerprint"], load_bundle("europe").rules.fingerprint())
+        self.assertTrue(profile["verified"])
+
+    def test_disable_module_ablation(self):
+        bundle = map_eval.bundle_without(load_bundle("europe"), {"tunnels"})
+        profile = map_eval.map_profile("europe", games=2, bundle=bundle)
+        self.assertEqual(profile["modules"], [])
+        self.assertEqual(profile["rules_fingerprint"], bundle.rules.fingerprint())
+
+    def test_cli_disable_module_passes_ablated_bundle(self):
+        captured = []
+        with patch.object(map_eval, "append_profile", side_effect=captured.append), patch.object(
+            sys,
+            "argv",
+            [
+                "map_eval.py",
+                "--maps",
+                "europe",
+                "--games",
+                "1",
+                "--seed-base",
+                "20000",
+                "--no-append",
+                "--disable-module",
+                "tunnels",
+            ],
+        ), patch.object(map_eval, "map_profile", wraps=map_eval.map_profile) as mock_profile, redirect_stdout(io.StringIO()):
+            map_eval.main()
+        self.assertEqual(captured, [])
+        mock_profile.assert_called_once()
+        bundle = mock_profile.call_args.kwargs["bundle"]
+        self.assertNotIn("tunnels", bundle.rules.modules)
 
 
 if __name__ == "__main__":

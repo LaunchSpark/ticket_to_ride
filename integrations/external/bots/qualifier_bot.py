@@ -12,11 +12,13 @@ with app.setup:
 
     from external.contracts.base_bot import ActionBot
     from ticket_to_ride.engine.actions import (
+        AbortTunnel,
         ClaimRoute,
         DrawBlind,
         DrawFaceUp,
         DrawTickets,
         KeepTickets,
+        PayTunnel,
     )
     from ticket_to_ride.engine.state.map import Route
     from ticket_to_ride.engine.state.decks import DestinationTicket
@@ -49,7 +51,7 @@ class QualifierBot(ActionBot):
     """
 
     META = BOT_META
-    SUPPORTED_MODULES = frozenset({"country_tickets"})
+    SUPPORTED_MODULES = frozenset({"country_tickets", "tunnels"})
 
     # Route points by length: the "difficulty" weight used for planning.
     _ROUTE_POINTS = {1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 7: 18, 8: 21}
@@ -74,12 +76,21 @@ class QualifierBot(ActionBot):
     # ------------------------------------------------------------------
 
     def act(self, view, legal_actions):
+        if view.decision == "tunnel_surcharge":
+            return self._tunnel_action(legal_actions)
         self._prime_view(view)
         if view.decision == "keep_tickets":
             return self._keep_action(view, legal_actions)
         if view.decision == "draw_second":
             return self._draw_action(view, legal_actions)
         return self._turn_action(view, legal_actions)
+
+    @staticmethod
+    def _tunnel_action(legal_actions):
+        for action in legal_actions:
+            if isinstance(action, PayTunnel):
+                return action
+        return AbortTunnel()
 
     def _culled(self):
         return self._view.culled_map()
@@ -117,28 +128,39 @@ class QualifierBot(ActionBot):
         if missing_required and locomotive_odds <= 0.0:
             return float("inf")
         if not colors:
-            return (missing_required / locomotive_odds if missing_required else 0.0) + 1.0
-        best_turns = None
-        for color in colors:
-            deficit = colored_length - hand.get(color, 0)
-            if deficit <= 0:
-                best_turns = 0.0
-                break
-            certain = min(deficit, view.face_up_cards.count(color))
-            remaining = deficit - certain
-            pick_odds = self._odds.get(color, 0.0) + locomotive_odds
-            if remaining > 0 and pick_odds <= 0.0:
-                continue
-            expected_picks = certain + (remaining / pick_odds if remaining else 0.0)
-            mandatory_turns = (missing_required / locomotive_odds
-                               if missing_required else 0.0)
-            turns = (expected_picks + mandatory_turns) / 2
-            if best_turns is None or turns < best_turns:
-                best_turns = turns
-        if best_turns is None:
-            return float("inf")
+            best_turns = missing_required / locomotive_odds if missing_required else 0.0
+        else:
+            best_turns = None
+            for color in colors:
+                deficit = colored_length - hand.get(color, 0)
+                if deficit <= 0:
+                    best_turns = 0.0
+                    break
+                certain = min(deficit, view.face_up_cards.count(color))
+                remaining = deficit - certain
+                pick_odds = self._odds.get(color, 0.0) + locomotive_odds
+                if remaining > 0 and pick_odds <= 0.0:
+                    continue
+                expected_picks = certain + (remaining / pick_odds if remaining else 0.0)
+                mandatory_turns = (missing_required / locomotive_odds
+                                   if missing_required else 0.0)
+                turns = (expected_picks + mandatory_turns) / 2
+                if best_turns is None or turns < best_turns:
+                    best_turns = turns
+            if best_turns is None:
+                return float("inf")
 
         cost = best_turns + 1.0  # the claim turn
+        if route.is_tunnel and "tunnels" in view.rules.modules:
+            if route.color not in (None, "X"):
+                surcharge_colors = [route.color]
+            else:
+                non_loco = sorted(c for c in route.payment_colors() if c != "L")
+                surcharge_colors = (
+                    [max(non_loco, key=lambda c: hand.get(c, 0))]
+                    if non_loco else []
+                )
+            cost += view.expected_tunnel_surcharge(surcharge_colors) / 2
         siblings = self._siblings_by_key.get(route.sibling_group_key(), [route])
         if len(siblings) > 1 and view.lane_limit is not None and view.lane_limit < len(siblings):
             cost *= self._DOUBLE_ROUTE_RISK

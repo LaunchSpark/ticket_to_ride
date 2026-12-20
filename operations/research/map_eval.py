@@ -31,10 +31,11 @@ from external.bots.qualifier_bot import QualifierBot          # noqa: E402
 from notebook_harness.game_runner import initialize_game      # noqa: E402
 from ticket_to_ride.engine.state.decks import load_tickets  # noqa: E402
 from ticket_to_ride.engine.state.map import MapGraph          # noqa: E402
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle  # noqa: E402
 
 RESULTS_DIR = REPO / "operations" / "research" / "results"
 PROFILES_FILE = RESULTS_DIR / "map_profiles.jsonl"
-PROFILE_SCHEMA_VERSION = 1
+PROFILE_SCHEMA_VERSION = 2
 
 
 # ---------------------------------------------------------------------------
@@ -218,6 +219,7 @@ def gauntlet_profile(
     games: int = 40,
     seed_base: int = 20000,
     allow_unsupported: bool = False,
+    bundle: 'MapBundle | None' = None,
 ) -> dict:
     """Loop-2 emergent metrics from QualifierBot self-play."""
     seat0_wins = margins = 0
@@ -232,6 +234,7 @@ def gauntlet_profile(
             [QualifierBot(), QualifierBot()],
             map_name=map_name,
             seed=seed_base + i,
+            bundle=bundle,
             enforce_capabilities=not allow_unsupported,
         )
         game.play()
@@ -255,7 +258,7 @@ def gauntlet_profile(
                 claims_per_route[route.route_id] += 1
                 color_demand[route.color or "mixed"] += route.length
 
-    route_count = len(MapGraph(player_count=2, map_name=map_name).routes)
+    route_count = len(MapGraph(player_count=2, map_name=map_name, bundle=bundle).routes)
     total_route_claims = sum(claims_per_route.values())
     entropy = -sum(
         (c / total_route_claims) * math.log(c / total_route_claims)
@@ -289,18 +292,43 @@ def gauntlet_profile(
     }
 
 
+def bundle_without(bundle: MapBundle, disabled: 'set[str]') -> MapBundle:
+    """Return a copy of `bundle` with `disabled` modules removed from its rules."""
+    rules = bundle.rules
+    return bundle.model_copy(
+        update={
+            "rules": rules.model_copy(
+                update={
+                    "modules": {
+                        k: v for k, v in rules.modules.items() if k not in disabled
+                    }
+                }
+            )
+        }
+    )
+
+
 def map_profile(
     map_name: str,
     games: int = 40,
     seed_base: int = 20000,
     allow_unsupported: bool = False,
+    bundle: 'MapBundle | None' = None,
 ) -> dict:
+    resolved_bundle = bundle if bundle is not None else load_bundle(map_name)
     return {
         "map": map_name,
         "profile_schema_version": PROFILE_SCHEMA_VERSION,
+        "rules_fingerprint": resolved_bundle.rules.fingerprint(),
+        "modules": sorted(resolved_bundle.rules.modules),
+        "verified": resolved_bundle.meta.verified,
         "structural": structural_profile(map_name),
         "gameplay": gauntlet_profile(
-            map_name, games, seed_base, allow_unsupported=allow_unsupported
+            map_name,
+            games,
+            seed_base,
+            allow_unsupported=allow_unsupported,
+            bundle=resolved_bundle,
         ),
     }
 
@@ -341,16 +369,29 @@ def main() -> None:
         action="store_true",
         help="run bots even if they do not declare support for all map capabilities",
     )
+    parser.add_argument(
+        "--disable-module",
+        action="append",
+        default=[],
+        dest="disable_modules",
+        metavar="NAME",
+        help="disable a rules module for ablation runs (repeatable)",
+    )
     args = parser.parse_args()
 
     profiles = []
-    for map_name in args.maps.split(","):
+    for raw_name in args.maps.split(","):
+        map_name = raw_name.strip()
+        bundle = load_bundle(map_name)
+        if args.disable_modules:
+            bundle = bundle_without(bundle, set(args.disable_modules))
         started = time.perf_counter()
         profile = map_profile(
-            map_name.strip(),
+            map_name,
             args.games,
             args.seed_base,
             allow_unsupported=args.allow_unsupported,
+            bundle=bundle,
         )
         if not args.no_append:
             append_profile(profile)

@@ -18,6 +18,7 @@ for extra in (REPO / "applications", REPO / "integrations"):
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
+from external.bots.qualifier_bot import QualifierBot
 from external.bots.random_bot import RandomBot
 from notebook_harness.game_runner import initialize_game
 from quality.tests.fixtures.bundles import raw_bundle, write_bundle
@@ -417,6 +418,63 @@ class TunnelClaimFlowTests(unittest.TestCase):
         expected = 2 * (odds.get("R", 0) + odds.get("L", 0))
         self.assertAlmostEqual(view_on.expected_tunnel_surcharge(["R"]), expected)
         self.assertAlmostEqual(view_on.expected_tunnel_surcharge(["R", "R", "L"]), expected)
+
+
+class QualifierTunnelSupportTests(unittest.TestCase):
+    def test_qualifier_pays_when_affordable_else_aborts(self):
+        bot = QualifierBot()
+        view = SimpleNamespace(decision="tunnel_surcharge")
+        pay_first = PayTunnel((("R", 1),))
+        pay_second = PayTunnel((("L", 1),))
+        self.assertEqual(bot.act(view, [pay_first, pay_second, AbortTunnel()]), pay_first)
+        self.assertEqual(bot.act(view, [AbortTunnel()]), AbortTunnel())
+
+    def test_qualifier_route_cost_adds_expected_tunnel_surcharge(self):
+        path = write_bundle(
+            [
+                ("A", "B", 2, "2R", {"tunnel": True}),
+                ("B", "C", 2, "2X", {"tunnel": True}),
+                ("C", "D", 2, "2R"),
+            ],
+            rules={"modules": {"tunnels": {"reveal": 3}}},
+        )
+        self.addCleanup(shutil.rmtree, path.parent, True)
+
+        ctx = GameContext(["p0", "p1"], map_name=str(path), seed=1)
+        bot = QualifierBot()
+        players = [Player("p0", bot, "p0", "red"), Player("p1", ScriptedBot([]), "p1", "blue")]
+        for pl in players:
+            pl.attach(ctx, players)
+        # Tie between B and R (both 2 cards): alphabetical tie-break should pick "B".
+        players[0]._Player__train_hand.update({"B": 2, "R": 2})
+
+        view = PlayerView("p0", ctx, players)
+        bot._prime_view(view)
+        colored_tunnel, grey_tunnel, plain_route = view.routes
+
+        self.assertAlmostEqual(
+            bot._route_cost(colored_tunnel),
+            bot._route_cost(plain_route) + view.expected_tunnel_surcharge(["R"]) / 2,
+        )
+        self.assertAlmostEqual(
+            bot._route_cost(grey_tunnel),
+            1.0 + view.expected_tunnel_surcharge(["B"]) / 2,
+        )
+
+    def test_qualifier_finishes_europe_with_tunnels(self):
+        harness = initialize_game(
+            [QualifierBot(), QualifierBot()],
+            map_name="europe",
+            seed=11,
+            enforce_capabilities=True,
+        )
+        harness.play()
+        decisions = [
+            a
+            for _, a in harness.game.context.action_log
+            if isinstance(a, (PayTunnel, AbortTunnel))
+        ]
+        self.assertTrue(decisions)
 
 
 if __name__ == "__main__":
