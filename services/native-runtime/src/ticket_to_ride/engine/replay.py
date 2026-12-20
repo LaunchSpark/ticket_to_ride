@@ -13,7 +13,7 @@ from typing import List, Tuple
 
 from ticket_to_ride.engine.actions import (
     AbortTunnel, Action, ClaimRoute, DrawBlind, DrawFaceUp, DrawTickets,
-    KeepTickets, Pass, PayTunnel,
+    KeepTickets, Pass, PayTunnel, TakePassenger,
 )
 from ticket_to_ride.engine.game import Game
 from ticket_to_ride.engine.player import Player
@@ -24,7 +24,7 @@ _ACTION_TYPES = {
     cls.__name__: cls
     for cls in (
         Pass, DrawBlind, DrawFaceUp, ClaimRoute, DrawTickets, KeepTickets,
-        PayTunnel, AbortTunnel,
+        PayTunnel, AbortTunnel, TakePassenger,
     )
 }
 

@@ -69,6 +69,13 @@ class AbortTunnel(Action):
     """Decline to pay a tunnel surcharge and cancel the route claim."""
 
 
+@dataclass(frozen=True)
+class TakePassenger(Action):
+    """Pick up one passenger of `color` from `city` after claiming a route."""
+    city: str
+    color: str
+
+
 def legal_turn_actions(player) -> List[Action]:
     """Everything the player may open their turn with.
 

@@ -42,11 +42,12 @@ class PlayerView:
     to make, so the data is always current as of that decision.
 
     `decision` says which decision this view was built for ("turn",
-    "draw_second", "keep_tickets", or "tunnel_surcharge"); `ticket_offer`
-    carries the offered DestinationTickets during a "keep_tickets" decision,
-    and `decision_info` carries decision-specific metadata (such as
-    `route_id`, `reveal`, and `surcharge` during a "tunnel_surcharge"
-    decision).
+    "draw_second", "keep_tickets", "tunnel_surcharge", or
+    "passenger_pickup"); `ticket_offer` carries the offered DestinationTickets
+    during a "keep_tickets" decision, and `decision_info` carries
+    decision-specific metadata (such as `route_id`, `reveal`, and `surcharge`
+    during a "tunnel_surcharge" decision, or `city` and `available` during a
+    "passenger_pickup" decision).
     """
 
     def __init__(self, player_id: str, context: GameContext, players: List,
