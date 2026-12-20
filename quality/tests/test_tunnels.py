@@ -152,6 +152,7 @@ class ModuleFrameworkAndAdapterTests(unittest.TestCase):
             hand=Counter(),
             deck=TrainCardDeck(),
             choose=lambda legal, decision, **info: legal[0],
+            context=GameContext(["p0", "p1"], map_name="classic", seed=1),
         )
         self.assertTrue(Module(None).resolve_claim(claim))
 
@@ -246,6 +247,7 @@ class TunnelClaimFlowTests(unittest.TestCase):
             hand=Counter(R=3),
             deck=deck,
             choose=boom,
+            context=GameContext(["p0", "p1"], map_name="classic", seed=1),
         )
         mod = TunnelsModule(TunnelsConfig())
         with self.assertRaises(RuntimeError):

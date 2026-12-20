@@ -138,6 +138,7 @@ class Player:
                 hand=Counter(self.__train_hand),
                 deck=self._game.get_train_deck(),
                 choose=self.__choose,
+                context=self._game,
             )
             for module in self._game.modules:
                 if not module.resolve_claim(claim):

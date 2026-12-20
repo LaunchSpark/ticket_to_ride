@@ -32,6 +32,7 @@ class ClaimResolution:
     hand: Counter[str]
     deck: TrainCardDeck
     choose: Callable[..., Action]
+    context: GameContext
 
 
 class Module:

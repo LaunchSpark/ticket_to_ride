@@ -154,12 +154,12 @@ class PassengersSetupTests(unittest.TestCase):
         # Leftover 6th passenger is discarded (only 5 placed across cities).
         self.assertEqual(sum(sum(c.values()) for c in state["cities"].values()), 5)
 
-    def test_setup_initializes_score_term_and_stores_context(self):
+    def test_setup_initializes_score_term_without_caching_context(self):
         bundle = _passengers_bundle()
         ctx = GameContext(["p0", "p1"], bundle=bundle, seed=5)
         self.assertEqual(ctx.score_parts["p0"]["passengers"], 0)
         self.assertEqual(ctx.score_parts["p1"]["passengers"], 0)
-        self.assertIs(ctx.modules[0]._context, ctx)
+        self.assertFalse(hasattr(ctx.modules[0], "_context"))
         self.assertEqual(ctx.modules[0].score_term_names, ("passengers",))
 
     def test_public_state_returns_plain_dict_copies(self):
@@ -212,7 +212,9 @@ class PickFirstBot:
         return self._inner.act(view, legal_actions)
 
 
-def _claim_resolution(route: Route, choose, player_id: str = "p0") -> ClaimResolution:
+def _claim_resolution(
+    route: Route, choose, context: GameContext, player_id: str = "p0"
+) -> ClaimResolution:
     return ClaimResolution(
         player_id=player_id,
         route=route,
@@ -221,6 +223,7 @@ def _claim_resolution(route: Route, choose, player_id: str = "p0") -> ClaimResol
         hand=Counter(R=route.length),
         deck=TrainCardDeck(rng=random.Random(1)),
         choose=choose,
+        context=context,
     )
 
 
@@ -248,6 +251,10 @@ class PassengerScoringTests(unittest.TestCase):
         self.assertEqual(
             passenger_points({"p0": {}, "p1": {"R": 1}}, (20, 10), "dense"),
             {"p0": 0, "p1": 20},
+        )
+        self.assertEqual(
+            passenger_points({"p0": {"R": 2}, "p1": {}}, (20, 10), "skip"),
+            {"p0": 20, "p1": 0},
         )
 
     def test_points_sum_over_colors(self):
@@ -285,7 +292,7 @@ class PassengerPickupTests(unittest.TestCase):
             self.fail("choose should not be called when only one color is available")
 
         route = ctx.get_map().route_by_id("A-B-1")
-        ctx.modules[0].after_claim(_claim_resolution(route, fail_choose))
+        ctx.modules[0].after_claim(_claim_resolution(route, fail_choose, ctx))
         self.assertEqual(state["held"]["p0"]["R"], 1)
         self.assertEqual(state["cities"]["A"], Counter())
         self.assertNotIn("R", state["cities"]["A"])
@@ -302,7 +309,7 @@ class PassengerPickupTests(unittest.TestCase):
             return legal[0]
 
         route = ctx.get_map().route_by_id("A-B-1")
-        ctx.modules[0].after_claim(_claim_resolution(route, fake_choose))
+        ctx.modules[0].after_claim(_claim_resolution(route, fake_choose, ctx))
         self.assertEqual(
             calls,
             [
@@ -326,7 +333,7 @@ class PassengerPickupTests(unittest.TestCase):
             self.fail("choose should not be called when end cities have no passengers")
 
         route = ctx.get_map().route_by_id("A-B-1")
-        ctx.modules[0].after_claim(_claim_resolution(route, fail_choose))
+        ctx.modules[0].after_claim(_claim_resolution(route, fail_choose, ctx))
         self.assertEqual(state["held"]["p0"], Counter())
 
     def test_end_cities_processed_in_city1_then_city2_order(self):
@@ -344,7 +351,7 @@ class PassengerPickupTests(unittest.TestCase):
             return legal[-1]
 
         route = ctx.get_map().route_by_id("A-B-1")
-        ctx.modules[0].after_claim(_claim_resolution(route, fake_choose))
+        ctx.modules[0].after_claim(_claim_resolution(route, fake_choose, ctx))
         self.assertEqual(
             asked_cities,
             [

@@ -60,7 +60,6 @@ class PassengersModule(Module):
 
     def setup(self, context: GameContext, player_ids: list[str]) -> None:
         """Shuffle the passenger bag and fill each city's slots deterministically."""
-        self._context = context
         bag = sorted(Counter(self.config.colors).elements())
         context.rng.shuffle(bag)
 
@@ -76,7 +75,7 @@ class PassengersModule(Module):
 
     def after_claim(self, claim: ClaimResolution) -> None:
         """Pick up one passenger from each end city that still has any."""
-        state = self._context.module_state["passengers"]
+        state = claim.context.module_state["passengers"]
         cities = state["cities"]
         held = state["held"]
         for city in (claim.route.city1, claim.route.city2):

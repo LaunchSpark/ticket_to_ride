@@ -9,7 +9,7 @@
     },
     "source": "official",
     "verified": false,
-    "notes": "Official standalone Germany edition. Unmodeled: 55 short (3-11 pts) and 34 long (12-22 pts) ticket decks with player-declared draw mix, and 60 passenger meeples (20/10 pts for 1st/2nd majority per color)."
+    "notes": "Official standalone Germany edition. Unmodeled: 55 short (3-11 pts) and 34 long (12-22 pts) ticket decks with player-declared draw mix. Passengers are modeled (59 of 60 placed; the single Österreich passenger shared by three border spaces is omitted)."
   },
   "rules": {
     "score_table": {

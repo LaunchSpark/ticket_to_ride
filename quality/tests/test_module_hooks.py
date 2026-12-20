@@ -42,11 +42,10 @@ class CountingModule(Module):
     score_term_names = ("counting",)
 
     def setup(self, context: GameContext, player_ids: list[str]) -> None:
-        self._context = context
         context.module_state["counting"] = {"claims": {pid: 0 for pid in player_ids}}
 
     def after_claim(self, claim: ClaimResolution) -> None:
-        self._context.module_state["counting"]["claims"][claim.player_id] += 1
+        claim.context.module_state["counting"]["claims"][claim.player_id] += 1
 
     def score_terms(
         self, context: GameContext, player_id: str, final: bool
@@ -62,6 +61,22 @@ class CountingModule(Module):
             "player": player_id,
             "claims": context.module_state["counting"]["claims"][player_id],
         }
+
+
+class NonFinalOmitConfig(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class NonFinalOmitModule(Module):
+    name = "non_final_omit"
+    score_term_names = ("endgame_only",)
+
+    def score_terms(
+        self, context: GameContext, player_id: str, final: bool
+    ) -> dict[str, int]:
+        if not final:
+            return {}
+        return {"endgame_only": 7}
 
 
 class AbortClaimConfig(BaseModel):
@@ -92,6 +107,7 @@ class ModuleHooksTests(unittest.TestCase):
             {
                 "counting": f"{__name__}:CountingModule",
                 "abort_all": f"{__name__}:AbortClaimModule",
+                "non_final_omit": f"{__name__}:NonFinalOmitModule",
             },
         )
         configs_patch = patch.dict(
@@ -99,6 +115,7 @@ class ModuleHooksTests(unittest.TestCase):
             {
                 "counting": CountingConfig,
                 "abort_all": AbortClaimConfig,
+                "non_final_omit": NonFinalOmitConfig,
             },
         )
         classes_patch.start()
@@ -211,6 +228,28 @@ class ModuleHooksTests(unittest.TestCase):
         self.assertEqual(view.module_public, {})
         self.assertEqual(view.module_private, {})
         self.assertEqual(GlobalPublicView(context, players).module_public, {})
+
+    def test_score_game_seeds_omitted_module_terms_to_zero(self):
+        bundle = MapBundle.model_validate(
+            raw_bundle(
+                tickets=_many_tickets(12),
+                rules={"pieces": {"train": 5}, "modules": {"non_final_omit": {}}},
+            )
+        )
+        harness = initialize_game(
+            [RandomBot(), RandomBot()], bundle=bundle, seed=1
+        )
+        harness.game.setup()
+        harness.game._score_game(False)
+        for p in harness.game.players:
+            pid = p.player_id
+            self.assertIn("endgame_only", harness.game.context.score_parts[pid])
+            self.assertEqual(harness.game.context.score_parts[pid]["endgame_only"], 0)
+
+        harness.game._score_game(True)
+        for p in harness.game.players:
+            pid = p.player_id
+            self.assertEqual(harness.game.context.score_parts[pid]["endgame_only"], 7)
 
 
 if __name__ == "__main__":

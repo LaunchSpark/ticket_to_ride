@@ -161,6 +161,8 @@ class Game:
             for bonus_type, points, winners in bonus_awards:
                 parts[bonus_type] = points if p.player_id in winners else 0
             for module in self.context.modules:
+                for term in module.score_term_names:
+                    parts[term] = 0
                 parts.update(
                     module.score_terms(
                         self.context, p.player_id, penalize_incomplete_tickets
