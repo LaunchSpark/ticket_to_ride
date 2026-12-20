@@ -130,5 +130,81 @@
   "sources": [
     "https://www.ultraboardgames.com/ticket-to-ride/germany.php",
     "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Germany"
-  ]
+  ],
+  "passengers": {
+    "colors": {
+      "red": 10,
+      "black": 10,
+      "green": 10,
+      "yellow": 10,
+      "blue": 10,
+      "white": 10
+    },
+    "city_slots": {
+      "Augsburg": 1,
+      "Berlin": 5,
+      "Bremen": 1,
+      "Bremerhaven": 1,
+      "Chemnitz": 1,
+      "Dortmund": 1,
+      "Dresden": 1,
+      "Dänemark": 1,
+      "Düsseldorf": 1,
+      "Emden": 1,
+      "Erfurt": 1,
+      "Frankfurt": 4,
+      "Frankreich": 1,
+      "Freiburg": 1,
+      "Hamburg": 4,
+      "Hannover": 1,
+      "Karlsruhe": 1,
+      "Kassel": 1,
+      "Kiel": 1,
+      "Koblenz": 1,
+      "Konstanz": 1,
+      "Köln": 4,
+      "Leipzig": 3,
+      "Lindau": 1,
+      "Magdeburg": 1,
+      "Mainz": 1,
+      "Mannheim": 1,
+      "München": 4,
+      "Münster": 1,
+      "Niederlande": 1,
+      "Nürnberg": 1,
+      "Regensburg": 1,
+      "Rostock": 1,
+      "Saarbrücken": 1,
+      "Schweiz": 1,
+      "Schwerin": 1,
+      "Stuttgart": 3,
+      "Ulm": 1,
+      "Würzburg": 1
+    },
+    "rank_points": [
+      20,
+      10
+    ],
+    "tie_rule": "skip",
+    "setup": "Put all 60 passenger meeples (10 each in red, black, green, yellow, blue, and white) in the cloth bag and shuffle them. Draw passengers randomly from the bag and place the number shown in the rulebook setup diagram on each city/country (sum of the 39 unambiguous node ids in city_slots is 59; the 60th passenger is a single '1' shared between the two printed Österreich circles via a double-headed arrow).",
+    "pickup": "When a player claims a route, they may take 1 passenger meeple from each of the two connected cities (or country spaces). If multiple passengers are in a city, the player chooses which color to take; if none remain, they take none from that city. Collected passengers are kept in a visible pool in front of the player.",
+    "sources": [
+      "https://cdn.1j1ju.com/medias/44/7f/26-ticket-to-ride-germany-rulebook.pdf",
+      "https://cdn.svc.asmodee.net/staging-daysofwonder/uploads/2024/07/tg_rules_2017_en.pdf",
+      "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2025/03/zug-um-zug-deutschland-mit-erweiterung-1902-regel.pdf",
+      "https://www.ultraboardgames.com/ticket-to-ride/germany.php"
+    ],
+    "quotes": {
+      "components_colors": "60 Passenger Meeples [illustrated on p. 2 as 6 colors, each labeled ×10: red, black, green, yellow, blue, white]; 1 Cloth Bag",
+      "setup": "Place the 60 Passenger Meeples in the bag and shuffle them. Then, draw the Passengers from the bag randomly and place them on the board according to the diagram.",
+      "pickup": "Once a player has claimed a route, he may take one Passenger Meeple from each of the two cities (or country space) that were just connected. If there are multiple Passengers in a city, he can choose which one to take. If there are no Passengers in a city, he does not get one from that city. Players add their collected Passengers to a growing pool of figures that are visible to everyone at the table.",
+      "scoring_and_ties": "Finally, each player scores additional points for the Passengers they collected during the game. A player will score 20 points per color he leads in and 10 points per color he has the second most Passengers in. If two or more players are tied for the most Passengers in a color, they each score 20 points and no player scores points for the second most Passengers. If one player has the most Passengers in a color and two or more players are tied for the second most, all of the tied players score 10 points.",
+      "game_tiebreaker": "In the unlikely event that they are still tied, the player with the most Passenger Meeples wins.",
+      "setup_de": "Die 60 Passagiere werden in den Beutel gelegt und gut gemischt. Dann werden die Passagiere zufällig aus dem Beutel gezogen und die vorgegebene Anzahl wie unten abgebildet auf den Städten platziert."
+    },
+    "unverified": [
+      "Österreich (1 passenger total, making 59 + 1 = 60): the official setup diagram in both EN 2017 and DE 2022 rulebooks shows a single '1' circle between the two printed Österreich spaces with a double-headed arrow pointing to both (Lindau enters the left circle; München and Regensburg enter the right circle). Because operations/data/maps/germany.json splits Österreich into 3 dead-end country nodes ('Österreich (Lindau)', 'Österreich (München)', 'Österreich (Regensburg)'), Österreich is omitted from city_slots rather than arbitrarily assigned to one split node or duplicated as 3. Also, neither rulebook explicitly specifies whether the single Österreich passenger is placed in one circle at setup or drawn from a single shared pool on the first route claimed into Österreich. Searched: EN 2017 rulebook, DE 2022 rulebook, ultraboardgames.com, boardgamez.de, BGG/web queries.",
+      "Zero-passenger scoring eligibility: the rulebook states 'A player will score 20 points per color he leads in and 10 points per color he has the second most Passengers in' without explicitly stating that a player with 0 passengers of a color cannot claim 1st or 2nd place."
+    ]
+  }
 }
