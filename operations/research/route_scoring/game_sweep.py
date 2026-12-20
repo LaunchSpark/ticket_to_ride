@@ -8,15 +8,19 @@ Each game writes:
 * one row per **player**: draw/claim/ticket turns, cards drawn, cards left
   in hand at the end, claims by (length, kind), and score.
 
-The engine is used as-is. Deck counts and the 9/10 score values are set by
-patching class attributes inside each worker process, so nothing under
-services/ changes.
+The engine runs from MapBundle objects passed to initialize_game: generated
+maps carry their deck counts and derived-v1 score table in the bundle, and
+real maps keep their explicit score table with only the train deck counts
+replaced. No engine class attributes are patched.
 
-Run:  python game_sweep.py --out results/run1 --games-per-cell 300
+Docs: docs/research/route-scoring-economy.md#score-formula
+
+Run:  uv run python operations/research/route_scoring/game_sweep.py --out /tmp/rs_check --games-per-cell 10
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import multiprocessing as mp
 import os
@@ -29,16 +33,37 @@ from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 
-from mapgen import ALL_COLORS, generate_map  # noqa: E402
 
-# Planning weights and engine score table for the experiment. 9 -> 27 and
-# 10 -> 40 are the published Nordic / UK values; the bot only uses these to
-# rank paths, the measurements below are in turns and cards.
-SCORE_TABLE = {1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 7: 18, 8: 21, 9: 27, 10: 40}
+def _setup_paths():
+    for sub in ("services/native-runtime/src", "integrations", "applications"):
+        p = str(REPO / sub)
+        if p not in sys.path:
+            sys.path.insert(0, p)
 
-GEN_DIR = Path(os.environ.get("ROUTE_SCORING_GEN_DIR", "/tmp/route_scoring_maps"))
+
+def _load_generate_map():
+    """Load operations/tools/generate_map.py by file path.
+
+    Docs: docs/research/route-scoring-economy.md#long-route-limits
+    """
+    path = REPO / "operations" / "tools" / "generate_map.py"
+    spec = importlib.util.spec_from_file_location("ttr_generate_map", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_setup_paths()
+
+_GEN_MAP = _load_generate_map()
+ALL_COLORS = _GEN_MAP.ALL_COLORS
+generate_bundle = _GEN_MAP.generate_bundle
+
 MAX_TURNS = 900
 
 
@@ -84,28 +109,17 @@ DECKS = {
 }
 
 
-def _setup_paths():
-    repo = HERE.parents[2]
-    for sub in ("services/native-runtime/src", "integrations", "applications"):
-        p = str(repo / sub)
-        if p not in sys.path:
-            sys.path.insert(0, p)
-
-
-_setup_paths()
-
 from external.bots.example_bot import ExampleBot  # noqa: E402
 from notebook_harness.game_runner import initialize_game  # noqa: E402
 from ticket_to_ride.engine.actions import ClaimRoute, DrawBlind, DrawFaceUp, DrawTickets  # noqa: E402
-from ticket_to_ride.engine.game import Game  # noqa: E402
-from ticket_to_ride.engine.state.decks import DestinationTicket, TicketDeck, TrainCardDeck  # noqa: E402
-
-Game.SCORE_TABLE = dict(SCORE_TABLE)
-ExampleBot._ROUTE_POINTS = dict(SCORE_TABLE)
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle  # noqa: E402
 
 
 class TrackedExampleBot(ExampleBot):
-    """ExampleBot that records its hand at the start of each own turn."""
+    """ExampleBot that records its hand at the start of each own turn.
+
+    Docs: docs/research/route-scoring-economy.md#face-up-locomotives
+    """
 
     def __init__(self):
         super().__init__()
@@ -126,38 +140,18 @@ class TrackedExampleBot(ExampleBot):
         return action
 
 
-class LocoAwareExampleBot(TrackedExampleBot):
-    """ExampleBot that will take a face-up locomotive when it pays.
+class NoFaceUpLocoExampleBot(TrackedExampleBot):
+    """TrackedExampleBot with face-up locomotive taking disabled.
 
-    First pick only (a face-up locomotive is the whole turn). Taken when no
-    useful face-up color is showing, the plan's longest route still has a
-    deficit (ExampleBot only spends locomotives there), and one sure wild
-    beats the expected useful cards from a blind pair: 1 > 2 * q, where q is
-    the chance a blind card is a needed color or a locomotive.
+    Docs: docs/research/route-scoring-economy.md#face-up-locomotives
     """
 
-    def _draw_action(self, view, draw_actions):
-        default = super()._draw_action(view, draw_actions)
-        if view.decision == "draw_second" or not isinstance(default, DrawBlind):
-            return default
-        loco = next((a for a in draw_actions if isinstance(a, DrawFaceUp) and a.card == "L"), None)
-        if loco is None or not self._planned_routes:
-            return default
-        needs = self._card_needs()
-        longest = max(self._planned_routes, key=lambda r: r.length)
-        options = longest.payment_colors()
-        if len(options) == 1:
-            longest_deficit = needs.get(next(iter(options)), 0)
-        else:
-            longest_deficit = max(needs.values(), default=0)
-        if longest_deficit <= 0:
-            return default
-        odds = view.draw_odds()
-        q = odds.get("L", 0.0) + sum(p for c, p in odds.items() if needs.get(c, 0) > 0)
-        return loco if 2.0 * q < 1.0 else default
+    TAKE_FACE_UP_LOCOMOTIVES: bool = False
 
 
-BOTS = {"example": TrackedExampleBot, "loco": LocoAwareExampleBot}
+# Bot registry for sweep experiments.
+# Docs: docs/research/route-scoring-economy.md#face-up-locomotives
+BOTS = {"example": TrackedExampleBot, "no_face_up_loco": NoFaceUpLocoExampleBot}
 
 
 def route_kind(route) -> str:
@@ -169,28 +163,39 @@ def route_kind(route) -> str:
 
 
 @lru_cache(maxsize=256)
-def _generated(map_seed: int, n_colors: int):
-    colors = ALL_COLORS[:n_colors]
-    gm = generate_map(map_seed, colors=colors)
-    path = GEN_DIR / f"gen_{map_seed}_k{n_colors}.csv"
-    if not path.exists():
-        gm.write_csv(path)
-    return gm, path
+def _generated_bundle(map_seed: int, deck_key: tuple[tuple[str, int], ...]) -> MapBundle:
+    raw = generate_bundle(map_seed, deck_counts=dict(deck_key))
+    return MapBundle.model_validate(raw)
+
+
+def load_sweep_bundle(map_name: str, deck: DeckConfig) -> MapBundle:
+    """Return a validated MapBundle for a sweep task.
+
+    Generated maps (``gen:<seed>``) carry their derived-v1 score table; real
+    maps keep their explicit score table with only the train deck counts
+    replaced.
+
+    Docs: docs/research/route-scoring-economy.md#score-formula
+    """
+    deck_counts = deck.counts()
+    if map_name.startswith("gen:"):
+        return _generated_bundle(int(map_name[4:]), tuple(sorted(deck_counts.items())))
+    raw = load_bundle(map_name).model_dump()
+    raw["rules"]["decks"]["train"]["counts"] = deck_counts
+    return MapBundle.model_validate(raw)
 
 
 def play_one(task: dict) -> dict:
+    """Play one instrumented game on a MapBundle and return claim/player rows.
+
+    Docs: docs/research/route-scoring-economy.md#cost-model
+    """
     deck = DECKS[task["deck"]]
-    TrainCardDeck.COLOR_COUNTS = deck.counts()
     seed = task["seed"]
     random.seed(seed)
     bots = [BOTS[task.get("bot", "example")]() for _ in range(task["players"])]
-    if task["map"].startswith("gen:"):
-        gm, path = _generated(int(task["map"][4:]), deck.colors)
-        hg = initialize_game(bots, map_name=str(path), seed=seed)
-        ctx = hg.game.context
-        ctx.ticket_deck = TicketDeck([DestinationTicket(a, b, v) for a, b, v in gm.tickets], rng=ctx.rng)
-    else:
-        hg = initialize_game(bots, map_name=task["map"], seed=seed)
+    bundle = load_sweep_bundle(task["map"], deck)
+    hg = initialize_game(bots, map_name=task["map"], bundle=bundle, seed=seed)
     game = hg.game
 
     original_next = game.next_turn
@@ -254,14 +259,16 @@ def play_one(task: dict) -> dict:
             elif kind == "tickets":
                 ticket_turns += 1
         tickets = player.get_tickets()
+        score_table = bundle.rules.score_table
+        initial_trains = bundle.rules.pieces.get("train", 45)
         players.append({
             "map": task["map"], "deck": deck.name, "bot": task.get("bot", "example"),
             "seed": seed, "player": player.player_id,
             "face_up_locos": sum(1 for k, _, a in bot.turn_log
                                  if k == "draw" and isinstance(a, DrawFaceUp) and a.card == "L"),
             "score": game.context.get_score(player.player_id),
-            "route_points": sum(SCORE_TABLE[r.length] for r in map_graph.get_claimed_routes(player.player_id)),
-            "trains_used": 45 - player.trains_remaining,
+            "route_points": sum(score_table[r.length] for r in map_graph.get_claimed_routes(player.player_id)),
+            "trains_used": initial_trains - player.trains_remaining,
             "ticket_points": sum(t.value for t in tickets if t.is_completed),
             "ticket_penalty": sum(t.value for t in tickets if not t.is_completed),
             "draw_turns": draw_turns, "claim_turns": claim_turns, "ticket_turns": ticket_turns,
@@ -303,7 +310,6 @@ def main():
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    GEN_DIR.mkdir(parents=True, exist_ok=True)
     real = [m for m in args.real_maps.split(",") if m]
     tasks = build_tasks(args.decks.split(","), real, args.gen_maps, args.games_per_cell,
                         args.players, args.base_seed, args.bot)

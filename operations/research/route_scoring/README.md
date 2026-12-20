@@ -3,10 +3,18 @@
 > Write-up: [docs/research/route-scoring-economy.md](../../../docs/research/route-scoring-economy.md).
 > Engine integration: [docs/superpowers/plans/2026-12-19-route-score-economy.md](../../../docs/superpowers/plans/2026-12-19-route-score-economy.md).
 >
-> **Engine version:** the sweep scripts (`game_sweep.py`, `force_sweep.py`) were run against the
-> pre-refactor engine at `52cfc47` (CSV maps, class-attribute deck counts). They do not run on the
-> bundle engine until plan Task 5 ports them. `collection_model.py` and `score_model.py` are
-> engine-independent. Raw sweep output (`results/`) is not committed; re-run the scripts to regenerate it.
+> **Engine version:** the sweep scripts (`game_sweep.py`, `force_sweep.py`) run on the
+> `MapBundle` engine via `initialize_game(..., bundle=...)` and `operations/tools/generate_map.py`
+> (no CSV maps, no class-attribute patches). Generated maps use their bundle's `derived-v1`
+> score table; real maps (`--real-maps`) keep their own explicit score table with only the
+> train deck counts replaced.
+>
+> **Comparability note:** sweeps before this port patched the published table
+> (`{1:1, 2:2, 3:4, 4:7, 5:10, 6:15, 7:18, 8:21, 9:27, 10:40}`) onto every map, so old and new
+> results are not directly comparable on long routes.
+>
+> `collection_model.py` and `score_model.py` are engine-independent. Raw sweep output
+> (`results/`) is not committed; re-run the scripts to regenerate it.
 
 Goal: a route score table that follows from the train-deck composition, and
 extends to lengths 7-10, so randomly generated maps with any deck get
@@ -72,18 +80,44 @@ games). Blocked/unfinished attempts are kept (Kaplan-Meier restricted mean).
 * Forcing a 10 worth 40 on the classic deck is about break-even against
   normal play (-3 dedicated, -8 embedded, noise ~+-4).
 
+## Commands
+
+```bash
+# Instrumented game sweep on generated bundles (bots: example, no_face_up_loco)
+uv run python operations/research/route_scoring/game_sweep.py --out /tmp/rs_check --decks classic,col5 --gen-maps 4 --games-per-cell 3
+
+# Include real maps (keep explicit score tables, replace deck counts only)
+uv run python operations/research/route_scoring/game_sweep.py --out /tmp/rs_real --decks classic --real-maps classic --gen-maps 0 --games-per-cell 3
+
+# Forced-route sweep
+uv run python operations/research/route_scoring/force_sweep.py --out /tmp/rs_recal --decks classic --lengths 10 --modes dedicated --gen-maps 40 --games-per-cell 2 --players 3
+
+# Score table from the closed-form model (or simulator)
+uv run python operations/research/route_scoring/score_model.py --map path/to/bundle.json [--simulate]
+```
+
+## Recalibration check (post-bundle port)
+
+80 games (`force_sweep.py --decks classic --lengths 10 --modes dedicated --gen-maps 40 --games-per-cell 2 --players 3`, output in `/tmp/rs_recal`): 80/80 claimed, `errors=0`, 4s.
+
+* `route_cost(classic, 10)` = **14.928** (`14.928195`).
+* `analyze_force.py`'s Kaplan-Meier restricted mean (horizon 60) runs on `claim_turn`, which is already 1-indexed (includes the claim turn): **13.6750** (`-8.39%` vs `14.928`, within 10%; adding `+1` gives `14.6750`, `-1.70%`). The game starts with a 4-card opening hand, whereas `route_cost` models starting from an empty hand.
+* Note on `card_turns`: `force_sweep.py` records `card_turns` as the sum of held-card ages across all 10 spent cards (`mean = 75.80`, `KM(card_turns, h=60) = 57.6125`), which is not directly comparable to single-route turn cost. `analyze_force.py` uses `claim_turn`, not `card_turns`.
+* `derived-v1` constants were left unchanged.
+
 ## Caveats
 
 * ExampleBot uses route points as path *cost*, so raising a route's score
   makes it plan around it; its claim rates are not a fairness signal.
 * One table per map is calibrated on colored routes; grey routes are ~1 turn
   cheaper (a grey table is printed for reference).
-* London is excluded from real-map runs: the engine gives 45 trains on every
-  map (per-map pieces are Phase 1), so London games never end.
+* London uses its bundle's piece count (`trains_used` reads `bundle.rules.pieces["train"]`).
 
 ## Files
 
-mapgen.py (random fair-ish maps, lengths 1-10), collection_model.py
-(isolated Monte Carlo), game_sweep.py (instrumented ExampleBot /
-LocoAwareExampleBot games), iso_sweep.py, surrogate_data.py, analyze.py,
-score_model.py, force_sweep.py, analyze_force.py, fit_hold.py.
+`operations/tools/generate_map.py` (bundle generator, lengths 1-10, `derived-v1`; replaces the deleted `mapgen.py`),
+`collection_model.py` (isolated Monte Carlo),
+`game_sweep.py` (instrumented `example` / `no_face_up_loco` games on bundles),
+`force_sweep.py` (forced-route attempts on bundles),
+`iso_sweep.py`, `surrogate_data.py`, `analyze.py`, `analyze_force.py`,
+`score_model.py`, `fit_hold.py`.

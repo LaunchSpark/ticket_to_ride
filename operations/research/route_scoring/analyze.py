@@ -118,17 +118,32 @@ def player_stats(players):
 
 
 def generated_route_counts(deck_colors: dict[str, int], n_maps=40):
-    """How many routes of each (length, kind) a generated map offers."""
-    sys.path.insert(0, str(HERE))
-    from mapgen import ALL_COLORS, generate_map
+    """How many routes of each (length, kind) a generated map offers.
+
+    Docs: docs/research/route-scoring-economy.md#long-route-limits
+    """
+    import importlib.util
+
+    repo = HERE.parents[2]
+    runtime_src = str(repo / "services" / "native-runtime" / "src")
+    if runtime_src not in sys.path:
+        sys.path.insert(0, runtime_src)
+    spec = importlib.util.spec_from_file_location(
+        "ttr_generate_map", repo / "operations" / "tools" / "generate_map.py"
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("Could not load operations/tools/generate_map.py")
+    gen_map = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen_map)
 
     out = {}
     for k in sorted(set(deck_colors.values())):
         totals = defaultdict(int)
+        counts = {c: 12 for c in gen_map.ALL_COLORS[:k]} | {"L": 14}
         for g in range(n_maps):
-            gm = generate_map(1000 + g, colors=ALL_COLORS[:k])
-            for r in gm.routes:
-                totals[f"{r['length']}|{'grey' if r['color'] == 'X' else 'colored'}"] += 1
+            bundle = gen_map.generate_bundle(1000 + g, deck_counts=counts)
+            for r in bundle["routes"]:
+                totals[f"{r['length']}|{'grey' if r['cost'].endswith('X') else 'colored'}"] += 1
         out[k] = {key: v / n_maps for key, v in totals.items()}
     return out
 
