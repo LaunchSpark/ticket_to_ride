@@ -4,9 +4,7 @@
     uv run python operations/research/map_structure/run_gauntlet.py --maps classic,europe
 
 Capabilities are enforced: a map whose rules the bot does not support is
-recorded with an error instead of being played wrongly. London is skipped by
-default: under the bundle's classic rules (45 pieces) its games can stall
-forever (see london_check.py).
+recorded with an error instead of being played wrongly.
 """
 from __future__ import annotations
 
@@ -27,11 +25,11 @@ RESULTS = HERE / "results"
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--maps", default=None, help="comma list (default: all but london)")
+    parser.add_argument("--maps", default=None, help="comma list (default: every bundle)")
     parser.add_argument("--games", type=int, default=300)
     parser.add_argument("--out", default=str(RESULTS / "gauntlet.jsonl"))
     args = parser.parse_args()
-    maps = args.maps.split(",") if args.maps else [m for m in available_maps() if m != "london"]
+    maps = args.maps.split(",") if args.maps else available_maps()
     out = Path(args.out)
     out.parent.mkdir(exist_ok=True)
     for name in maps:

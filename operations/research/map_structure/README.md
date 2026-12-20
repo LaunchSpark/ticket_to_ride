@@ -25,18 +25,20 @@ Carlo cells in `results/mech_cache.json`; delete it after changing the model.
 |---|---|
 | `map_structure.py` | numpy-only metrics per bundle: topology (degree, clustering, cycle rank, bridges), spectra (eigenvector centrality, PageRank, normalized Fiedler value and cut), length-weighted betweenness, ticket geometry (shortest-path load per edge, blocking detours), color balance (per color, per length, per ticket corridor), and the turn-cost economy |
 | `mech_cost.py` | extends `route_scoring/collection_model.py` with ferries (k locomotives required) and tunnels (reveal, surcharge, abort and retry, best spare-card buffer); also converts a cost into equivalent plain trains |
-| `run_gauntlet.py` | `map_eval.gauntlet_profile` over all maps with capabilities enforced; London skipped (stalls under 45 pieces) |
+| `run_gauntlet.py` | `map_eval.gauntlet_profile` over all maps with capabilities enforced |
 | `correlate.py` | joins structure and gameplay, prints rank correlations |
 | `tunnel_ablation.py` | same map, tunnel module on vs off, plus surcharge pay/abort counts |
-| `london_check.py` | stall scan of the shipped London bundle; gauntlet on a corrected copy |
+| `london_check.py` | stall scan of the shipped London bundle (it stalled under classic rules); gauntlet on a reference copy with the rulebook's rules |
 
 ## Caveats
 
-* All bundles except the three tunnel maps still carry the classic rules
-  stamped by `operations/tools/convert_maps.py` (45 pieces, 110-card deck,
-  longest path). Re-run everything when per-map rules land.
+* Measured on bundles with audited per-map rules (pieces, decks, ticket
+  deals, bonuses; `dc7a32d`). Mechanics the audit lists as unmodelled
+  ([map-data-audit.md](../../../docs/research/map-data-audit.md), "Schema
+  Gaps") are not in the numbers. Results from the classic-rules era are
+  summarized in the write-up.
 * Gameplay is a QualifierBot mirror match: it isolates the map, but says
   nothing about skill expression, and the bot's preferences shape claim
   patterns.
-* 18 maps and ~1,000 structure x gameplay pairs: trust |rho| >= 0.7 with a
+* 19 maps and ~1,000 structure x gameplay pairs: trust |rho| >= 0.7 with a
   mechanism, not the long tail.

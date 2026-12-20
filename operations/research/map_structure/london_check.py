@@ -1,8 +1,12 @@
-"""London: does it stall under the bundle's rules, and does it play under the real ones?
+"""London: does the shipped bundle stall, and how does it play under the real rules?
+
+Up to c8499b4 the bundle carried classic rules (45 pieces) and 27 of 40 seeds
+never ended. Since the rules audit (dc7a32d) the bundle carries the real
+rules, so step 1 is a regression check and step 2 a fixed reference copy.
 
     uv run python operations/research/map_structure/london_check.py --games 300
 
-1. Bundle as shipped (45 pieces): play seeds with a per-game time limit and
+1. Bundle as shipped: play seeds with a per-game time limit and
    report the ones that never end, with what is left unclaimed.
 2. A corrected copy (official 2019 rulebook: 17 buses, 6 colors x 6 + 8 wild
    = 44 cards, draw 2 tickets keep >= 1, double lanes closed only with 2
