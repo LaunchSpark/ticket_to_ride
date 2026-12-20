@@ -122,11 +122,17 @@ class TrainCardDeck:
             self._face_up.append(self._deck.pop())
 
     def _reshuffle_discard(self):
-        """Shuffle the discard pile into the deck, keeping any remaining cards."""
+        """Shuffle the discard pile and slide it under the draw pile.
+
+        Cards still in the draw pile stay on top in their current order, so
+        they are always drawn before any recycled discard. (Draws pop from
+        the end of ``_deck``, so "under" is the front of the list.)
+        """
         if not self._discard_pile:
             return
-        self._deck.extend(self._discard_pile)
-        self._rng.shuffle(self._deck)
+        recycled = self._discard_pile[:]
+        self._rng.shuffle(recycled)
+        self._deck[:0] = recycled
         self._discard_pile.clear()
 
     def _too_many_locomotives(self) -> bool:
