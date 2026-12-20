@@ -12,15 +12,20 @@ from dataclasses import asdict, dataclass
 from typing import List, Tuple
 
 from ticket_to_ride.engine.actions import (
-    Action, ClaimRoute, DrawBlind, DrawFaceUp, DrawTickets, KeepTickets, Pass,
+    AbortTunnel, Action, ClaimRoute, DrawBlind, DrawFaceUp, DrawTickets,
+    KeepTickets, Pass, PayTunnel,
 )
 from ticket_to_ride.engine.game import Game
 from ticket_to_ride.engine.player import Player
 from ticket_to_ride.engine.state.game_context import GameContext
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle
 
 _ACTION_TYPES = {
     cls.__name__: cls
-    for cls in (Pass, DrawBlind, DrawFaceUp, ClaimRoute, DrawTickets, KeepTickets)
+    for cls in (
+        Pass, DrawBlind, DrawFaceUp, ClaimRoute, DrawTickets, KeepTickets,
+        PayTunnel, AbortTunnel,
+    )
 }
 
 
@@ -33,6 +38,8 @@ def action_from_dict(data: dict) -> Action:
     cls = _ACTION_TYPES[data.pop("type")]
     if "indices" in data:
         data["indices"] = tuple(data["indices"])
+    if "extra" in data:
+        data["extra"] = tuple((str(color), int(count)) for color, count in data["extra"])
     return cls(**data)
 
 
@@ -42,9 +49,10 @@ class GameRecord:
     map_name: str
     player_ids: List[str]
     actions: List[Tuple[str, Action]]
+    rules_fingerprint: str | None = None
 
     def to_dict(self) -> dict:
-        return {
+        payload = {
             "seed": self.seed,
             "mapName": self.map_name,
             "playerIds": list(self.player_ids),
@@ -53,6 +61,9 @@ class GameRecord:
                 for player_id, action in self.actions
             ],
         }
+        if self.rules_fingerprint is not None:
+            payload["rulesFingerprint"] = self.rules_fingerprint
+        return payload
 
     @classmethod
     def from_dict(cls, data: dict) -> "GameRecord":
@@ -66,6 +77,7 @@ class GameRecord:
             map_name=data["mapName"],
             player_ids=list(data["playerIds"]),
             actions=actions,
+            rules_fingerprint=data.get("rulesFingerprint"),
         )
 
 
@@ -94,10 +106,29 @@ def record_of(game: Game) -> GameRecord:
         map_name=context.get_map().map_name,
         player_ids=[p.player_id for p in game.players],
         actions=list(context.action_log),
+        rules_fingerprint=context.rules.fingerprint(),
     )
 
 
-def replay_game(record: GameRecord) -> Game:
+def verify_record_fingerprint(
+    record: GameRecord, bundle: MapBundle | None = None
+) -> MapBundle:
+    """Resolve ``bundle`` for ``record`` and reject mismatched rules fingerprints."""
+    resolved_bundle = bundle if bundle is not None else load_bundle(record.map_name)
+    if record.rules_fingerprint is not None:
+        actual = resolved_bundle.rules.fingerprint()
+        if record.rules_fingerprint != actual:
+            raise ValueError(
+                f"rules fingerprint mismatch for map {record.map_name!r}: "
+                f"record has {record.rules_fingerprint!r}, loaded bundle has {actual!r}"
+            )
+    return resolved_bundle
+
+
+def _build_replay_game(
+    record: GameRecord, bundle: MapBundle | None = None
+) -> Game:
+    resolved_bundle = verify_record_fingerprint(record, bundle=bundle)
     scripts = {
         player_id: [a for owner, a in record.actions if owner == player_id]
         for player_id in record.player_ids
@@ -106,29 +137,31 @@ def replay_game(record: GameRecord) -> Game:
         Player(player_id, ScriptedBot(scripts[player_id]), player_id, "gray")
         for player_id in record.player_ids
     ]
-    context = GameContext(record.player_ids, map_name=record.map_name, seed=record.seed)
-    game = Game(context, players, _SilentLogger(), 0)
+    context = GameContext(
+        record.player_ids,
+        map_name=record.map_name,
+        seed=record.seed,
+        bundle=resolved_bundle,
+    )
+    return Game(context, players, _SilentLogger(), 0)
+
+
+def replay_game(record: GameRecord, bundle: MapBundle | None = None) -> Game:
+    game = _build_replay_game(record, bundle=bundle)
     game.play()
     return game
 
 
-def replay_to_turn(record: GameRecord, turn_count: int) -> Game:
+def replay_to_turn(
+    record: GameRecord, turn_count: int, bundle: MapBundle | None = None
+) -> Game:
     """Rebuild the game state as of the start of turn `turn_count`.
 
     That is: setup plus the first `turn_count` full turns — the state the
     logger snapshotted at slider step `turn_count`. Deterministic given the
     record (same seed, same scripted actions).
     """
-    scripts = {
-        player_id: [a for owner, a in record.actions if owner == player_id]
-        for player_id in record.player_ids
-    }
-    players = [
-        Player(player_id, ScriptedBot(scripts[player_id]), player_id, "gray")
-        for player_id in record.player_ids
-    ]
-    context = GameContext(record.player_ids, map_name=record.map_name, seed=record.seed)
-    game = Game(context, players, _SilentLogger(), 0)
+    game = _build_replay_game(record, bundle=bundle)
     game.setup()
     for _ in range(turn_count):
         game.next_turn()

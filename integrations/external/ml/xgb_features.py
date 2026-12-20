@@ -6,18 +6,15 @@ from bot discovery, notebook tests, or research scripts without installing the
 """
 from __future__ import annotations
 
-import csv
 import heapq
 from collections import Counter, defaultdict
+from collections.abc import Hashable, Mapping
 from dataclasses import asdict, dataclass, is_dataclass
 from functools import lru_cache
-from pathlib import Path
 from typing import Any, Iterable
 
 from ticket_to_ride.engine.state.costs import CostComponent, parse_cost, synthesize_cost
-
-REPO = Path(__file__).resolve().parents[3]
-MAPS_DIR = REPO / "operations" / "data" / "maps"
+from ticket_to_ride.engine.state.map_bundle import CLASSIC_OPEN_LANES, load_bundle
 
 CARD_COLORS = ("W", "B", "U", "G", "Y", "O", "R", "P", "L")
 TRAIN_COLORS = ("W", "B", "U", "G", "Y", "O", "R", "P")
@@ -155,14 +152,15 @@ class RouteInfo:
     is_tunnel: bool = False
     is_double: bool = False
     cost: tuple[CostComponent, ...] = ()
+    group: str | None = None
 
     @property
     def points(self) -> int:
         return ROUTE_POINTS.get(self.length, self.length)
 
     @property
-    def sibling_key(self) -> tuple[tuple[str, str], int]:
-        return (tuple(sorted((self.city1, self.city2))), self.length)
+    def sibling_key(self) -> Hashable:
+        return self.group or tuple(sorted((self.city1, self.city2)))
 
 
 class _UnionFind:
@@ -187,11 +185,16 @@ class _UnionFind:
 
 
 class MapTopology:
-    def __init__(self, routes: list[RouteInfo]) -> None:
+    def __init__(
+        self,
+        routes: list[RouteInfo],
+        open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
+    ) -> None:
         self.routes = routes
+        self.open_lanes = dict(open_lanes)
         self.routes_by_id = {route.route_id: route for route in routes}
         self.cities = sorted({city for route in routes for city in (route.city1, route.city2)})
-        self.siblings_by_key: dict[tuple[tuple[str, str], int], list[RouteInfo]] = defaultdict(list)
+        self.siblings_by_key: dict[Hashable, list[RouteInfo]] = defaultdict(list)
         for route in routes:
             self.siblings_by_key[route.sibling_key].append(route)
 
@@ -204,10 +207,20 @@ class MapTopology:
         if owner is not None:
             return False
         siblings = self.siblings(route)
-        if player_id is not None and any(claimed_by.get(sibling.route_id) == player_id for sibling in siblings):
+        if not siblings:
+            return True
+        limit = self.open_lanes.get(player_count)
+        if limit is not None and limit <= 0:
             return False
-        if player_count <= 3 and any(claimed_by.get(sibling.route_id) is not None for sibling in siblings):
-            return False
+        claimed_siblings = 0
+        for sibling in siblings:
+            sibling_owner = claimed_by.get(sibling.route_id)
+            if sibling_owner is not None:
+                if sibling_owner == player_id:
+                    return False
+                claimed_siblings += 1
+                if limit is not None and claimed_siblings >= limit:
+                    return False
         return True
 
     def components_for(self, claimed_by: dict[str, str | None], player_id: str | None) -> tuple[_UnionFind, set[str]]:
@@ -272,49 +285,43 @@ class MapTopology:
         return None
 
 
+def _route_color(cost: tuple[CostComponent, ...]) -> str:
+    non_loco = [component for component in cost if not component.is_locomotive()]
+    if len(non_loco) == 1 and len(non_loco[0].options) == 1:
+        return non_loco[0].options[0]
+    return "X"
+
+
 @lru_cache(maxsize=None)
 def _load_topology(map_name: str) -> MapTopology:
-    name = map_name or "classic"
-    path = MAPS_DIR / f"{name}.csv"
-    if not path.exists():
-        raise ValueError(f"Unknown map '{name}' at {path}")
-
-    with path.open(newline="") as csvfile:
-        raw_rows = list(csv.DictReader(csvfile))
-
-    group_totals: Counter[tuple[tuple[str, str], int]] = Counter()
-    for row in raw_rows:
-        key = (tuple(sorted((row["city1"], row["city2"]))), int(row["Distance"]))
+    bundle = load_bundle(map_name)
+    group_totals: Counter[Hashable] = Counter()
+    for spec in bundle.routes:
+        key = spec.group or tuple(sorted((spec.city1, spec.city2)))
         group_totals[key] += 1
 
-    group_seen: Counter[tuple[tuple[str, str], int]] = Counter()
     routes: list[RouteInfo] = []
-    for row in raw_rows:
-        city1 = row["city1"]
-        city2 = row["city2"]
-        length = int(row["Distance"])
-        key = (tuple(sorted((city1, city2))), length)
-        group_seen[key] += 1
-        route_id = f"{city1.replace(' ', '_')}-{city2.replace(' ', '_')}-{group_seen[key]}"
-        locomotives = int(row.get("Locomotives") or 0)
-        tunnel_raw = (row.get("Tunnel") or "").strip().lower()
-        cost_spec = (row.get("Cost") or "").strip()
-        cost = (parse_cost(cost_spec, length) if cost_spec
-                else synthesize_cost(length, row["Color"]))
+    for spec in bundle.routes:
+        key = spec.group or tuple(sorted((spec.city1, spec.city2)))
+        cost = parse_cost(spec.cost, spec.length)
+        locomotives = sum(
+            component.count for component in cost if component.is_locomotive()
+        )
         routes.append(
             RouteInfo(
-                city1=city1,
-                city2=city2,
-                length=length,
-                color=row["Color"],
-                route_id=route_id,
+                city1=spec.city1,
+                city2=spec.city2,
+                length=spec.length,
+                color=_route_color(cost),
+                route_id=spec.id,
                 locomotives=locomotives,
-                is_tunnel=tunnel_raw in {"1", "true", "yes"},
+                is_tunnel=spec.tunnel,
                 is_double=group_totals[key] > 1,
                 cost=cost,
+                group=spec.group,
             )
         )
-    return MapTopology(routes)
+    return MapTopology(routes, open_lanes=bundle.rules.open_lanes)
 
 
 def state_from_view(view: Any) -> dict[str, Any]:

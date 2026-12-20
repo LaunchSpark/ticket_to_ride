@@ -6,11 +6,13 @@ card pick, or a ticket-keep choice). Bots implement
 with the menu's first entry, so illegal play is impossible by construction.
 """
 from collections import Counter
+from collections.abc import Hashable, Mapping
 from dataclasses import dataclass
 from itertools import combinations, product
 from typing import Callable, Dict, Iterator, List, Optional, Tuple
 
 from ticket_to_ride.engine.state.map import Route, _route_claimable_by
+from ticket_to_ride.engine.state.map_bundle import CLASSIC_OPEN_LANES
 
 
 @dataclass(frozen=True)
@@ -56,13 +58,24 @@ class KeepTickets(Action):
     indices: Tuple[int, ...]
 
 
+@dataclass(frozen=True)
+class PayTunnel(Action):
+    """Pay extra cards to complete a tunnel claim (`extra` sorted, counts > 0)."""
+    extra: Tuple[Tuple[str, int], ...]
+
+
+@dataclass(frozen=True)
+class AbortTunnel(Action):
+    """Decline to pay a tunnel surcharge and cancel the route claim."""
+
+
 def legal_turn_actions(player) -> List[Action]:
     """Everything the player may open their turn with.
 
     Rules as written: a blind draw needs at least one card across the draw
     and discard piles (the deck reshuffles the moment it empties), face-up
-    cards are takeable whenever the market has any, tickets need a 3-card
-    offer.
+    cards are takeable whenever the market has any, and drawing tickets needs
+    at least ``rules.tickets.deal`` cards in the ticket deck.
     """
     game = player.game_context
     actions: List[Action] = []
@@ -74,7 +87,7 @@ def legal_turn_actions(player) -> List[Action]:
 
     actions.extend(legal_claim_actions(player))
 
-    if len(game.get_ticket_deck()) >= 3:
+    if len(game.get_ticket_deck()) >= game.rules.tickets.deal:
         actions.append(DrawTickets())
 
     return actions or [Pass()]
@@ -96,11 +109,12 @@ def legal_second_draw_actions(player) -> List[Action]:
 
 def claimable_routes(
     routes: List[Route],
-    siblings_by_key: 'Dict[tuple, List[Route]]',
+    siblings_by_key: 'Dict[Hashable, List[Route]]',
     claim_of: 'Callable[[Route], Optional[str]]',
     player_id: str,
     player_count: int,
     trains_remaining: int,
+    open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
 ) -> Iterator[Route]:
     """Routes the player may claim under the board rules and train supply.
 
@@ -115,7 +129,9 @@ def claimable_routes(
             sibling for sibling in siblings_by_key.get(route.sibling_group_key(), [])
             if sibling is not route
         ]
-        if not _route_claimable_by(route, siblings, claim_of, player_id, player_count):
+        if not _route_claimable_by(
+            route, siblings, claim_of, player_id, player_count, open_lanes=open_lanes
+        ):
             continue
         if route.length > trains_remaining:
             continue
@@ -124,18 +140,20 @@ def claimable_routes(
 
 def enumerate_claim_actions(
     routes: List[Route],
-    siblings_by_key: 'Dict[tuple, List[Route]]',
+    siblings_by_key: 'Dict[Hashable, List[Route]]',
     claim_of: 'Callable[[Route], Optional[str]]',
     player_id: str,
     player_count: int,
     hand: 'Counter[str]',
     trains_remaining: int,
+    open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
 ) -> List[ClaimRoute]:
     """Every (route, color, locomotive-count) combination the hand affords."""
     locomotives = hand.get("L", 0)
     actions: List[ClaimRoute] = []
     for route in claimable_routes(routes, siblings_by_key, claim_of,
-                                  player_id, player_count, trains_remaining):
+                                  player_id, player_count, trains_remaining,
+                                  open_lanes=open_lanes):
         if not _is_classic_cost(route.cost):
             actions.extend(_payment_claim_actions(route, hand))
             continue
@@ -224,12 +242,13 @@ def claim_spend(action: ClaimRoute, route: Route) -> 'Counter[str]':
 
 def affordable_route_options(
     routes: List[Route],
-    siblings_by_key: 'Dict[tuple, List[Route]]',
+    siblings_by_key: 'Dict[Hashable, List[Route]]',
     claim_of: 'Callable[[Route], Optional[str]]',
     player_id: str,
     player_count: int,
     hand: 'Counter[str]',
     trains_remaining: int,
+    open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
 ) -> 'List[Tuple[Route, int]]':
     """(route, locomotives) pairs the hand affords, using the fewest
     locomotives per route."""
@@ -240,7 +259,8 @@ def affordable_route_options(
     most_common = max(colors.values(), default=0)
     options: 'List[Tuple[Route, int]]' = []
     for route in claimable_routes(routes, siblings_by_key, claim_of,
-                                  player_id, player_count, trains_remaining):
+                                  player_id, player_count, trains_remaining,
+                                  open_lanes=open_lanes):
         if not _is_classic_cost(route.cost):
             payments = _payment_claim_actions(route, hand)
             if payments:
@@ -265,11 +285,12 @@ def legal_claim_actions(player) -> List[ClaimRoute]:
         map_graph.player_count,
         player.get_hand(),
         player.trains_remaining,
+        open_lanes=map_graph.rules.open_lanes,
     )
 
 
 def legal_keep_actions(offer_size: int, min_keep: int) -> List[KeepTickets]:
-    """Every allowed subset of an offer (setup uses min_keep=2, later 1)."""
+    """Every allowed subset of an offer keeping at least ``min_keep`` tickets."""
     floor = max(1, min(min_keep, offer_size))
     return [
         KeepTickets(tuple(combo))

@@ -6,11 +6,13 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Tuple
 
 from ticket_to_ride.board_view import card_color_hex
+from ticket_to_ride.engine.capabilities import validate_capabilities
 from ticket_to_ride.engine.game import Game
 from ticket_to_ride.engine.player import Player
 from ticket_to_ride.engine.replay import record_of, replay_to_turn
 from ticket_to_ride.engine.state.game_context import GameContext
 from ticket_to_ride.engine.state.map import DEFAULT_MAP_NAME, available_maps, contract_map
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle
 from ticket_to_ride.engine.state.views import GlobalPrivateView, GlobalPublicView, PlayerView
 
 from notebook_harness.in_memory_logger import InMemoryGameLogger
@@ -106,7 +108,14 @@ class HarnessGame:
         claimed_by = claimed_by_from_snapshot(snapshot["turnState"])
 
         if viewpoint is not None:
-            culled = contract_map(map_graph.routes, map_graph.player_count, claimed_by, viewpoint)
+            culled = contract_map(
+                map_graph.routes,
+                map_graph.player_count,
+                claimed_by,
+                viewpoint,
+                open_lanes=map_graph.rules.open_lanes,
+                endpoint_groups=map_graph.endpoint_groups,
+            )
             return build_culled_nodes(culled), build_culled_edges(culled)
 
         player_colors = {player.player_id: player.color for player in self.players}
@@ -117,7 +126,11 @@ class HarnessGame:
         the action log with the game's seed (and cached per step)."""
         game = self._market_games.get(step_index)
         if game is None:
-            game = replay_to_turn(record_of(self.game), step_index)
+            game = replay_to_turn(
+                record_of(self.game),
+                step_index,
+                bundle=self.game.context.bundle,
+            )
             self._market_games[step_index] = game
         return game
 
@@ -223,6 +236,8 @@ def initialize_game(
     map_name: str = DEFAULT_MAP_NAME,
     round_number: int = 0,
     seed: 'int | None' = None,
+    bundle: 'MapBundle | None' = None,
+    enforce_capabilities: bool = False,
 ) -> HarnessGame:
     """Build a HarnessGame seating one Player per bot instance, in order.
 
@@ -238,6 +253,10 @@ def initialize_game(
     if len(bots) > len(_SEAT_COLORS):
         raise ValueError(f"initialize_game supports at most {len(_SEAT_COLORS)} seats.")
 
+    resolved_bundle = bundle if bundle is not None else load_bundle(map_name)
+    if enforce_capabilities:
+        validate_capabilities(bots, resolved_bundle)
+
     player_ids = [f"bot_{index}" for index in range(len(bots))]
     players = [
         Player(
@@ -249,7 +268,12 @@ def initialize_game(
         for index in range(len(bots))
     ]
 
-    context = GameContext(player_ids, map_name=map_name, seed=seed)
+    context = GameContext(
+        player_ids,
+        map_name=map_name,
+        seed=seed,
+        bundle=resolved_bundle,
+    )
     logger = InMemoryGameLogger(players)
     game = Game(context, players, logger, round_number)
 

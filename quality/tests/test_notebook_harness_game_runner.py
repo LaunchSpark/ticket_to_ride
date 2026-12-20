@@ -121,6 +121,29 @@ class MarketAtTests(unittest.TestCase):
         self.assertEqual(first["face_up"], second["face_up"])
         self.assertEqual(first["deck_count"], second["deck_count"])
 
+    def test_step_inspection_uses_explicit_ablated_bundle(self):
+        from ticket_to_ride.engine.state.map_bundle import load_bundle
+
+        europe = load_bundle("europe")
+        ablated = europe.model_copy(
+            update={"rules": europe.rules.model_copy(update={"modules": {}})}
+        )
+        harness_game = initialize_game(
+            [RandomBot(), RandomBot()],
+            map_name="europe",
+            seed=41,
+            bundle=ablated,
+        )
+        harness_game.play()
+        self.assertGreater(harness_game.snapshot_count(), 0)
+
+        stats = harness_game.stats_at(0)
+        tickets = harness_game.tickets_at(0, "bot_0")
+        market = harness_game.market_at(0)
+        self.assertIn("bot_0", stats)
+        self.assertIsInstance(tickets, list)
+        self.assertEqual(len(market["face_up"]), 5)
+
     def test_card_color_hex_covers_all_card_colors(self):
         from ticket_to_ride.board_view import card_color_hex
 

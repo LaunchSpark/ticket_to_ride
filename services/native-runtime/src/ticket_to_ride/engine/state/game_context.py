@@ -1,8 +1,10 @@
 import logging
 import random
 
+from ticket_to_ride.engine.modules import build_modules
 from ticket_to_ride.engine.state.map import MapGraph
-from ticket_to_ride.engine.state.decks import TrainCardDeck, TicketDeck, resolve_tickets_path
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle
+from ticket_to_ride.engine.state.decks import TrainCardDeck, TicketDeck
 
 from collections import Counter
 from typing import Dict, List, Optional
@@ -11,7 +13,13 @@ logger = logging.getLogger(__name__)
 
 
 class GameContext:
-    def __init__(self, player_ids, map_name: Optional[str] = None, seed: Optional[int] = None):
+    def __init__(
+        self,
+        player_ids,
+        map_name: Optional[str] = None,
+        seed: Optional[int] = None,
+        bundle: Optional[MapBundle] = None,
+    ):
         """Holds shared state used throughout the gameplay loop.
 
         All engine randomness (deck shuffles, market refills, ticket deals)
@@ -21,13 +29,32 @@ class GameContext:
         logger.info("Initializing GameContext...")
         self.seed = seed if seed is not None else random.randrange(2**32)
         self.rng = random.Random(self.seed)
-        self.map_graph = MapGraph(player_count=len(player_ids), map_name=map_name)
-        self.train_deck = TrainCardDeck(rng=self.rng)
-        self.ticket_deck = TicketDeck(resolve_tickets_path(map_name), rng=self.rng)
+        self.bundle = bundle if bundle is not None else load_bundle(map_name)
+        self.rules = self.bundle.rules
+        self.modules = build_modules(self.rules)
+        self.module_state: Dict[str, dict] = {}
+        self.map_graph = MapGraph(
+            player_count=len(player_ids),
+            map_name=map_name,
+            bundle=self.bundle,
+        )
+        self.decks: Dict[str, TrainCardDeck] = {
+            name: TrainCardDeck(rng=self.rng, spec=spec)
+            for name, spec in self.rules.decks.items()
+        }
+        self.ticket_deck = TicketDeck(self.bundle, rng=self.rng)
         self.turn_num = 0
         # initialize score dictionary for all players
         # each player starts with a score of 0
         self.scores = {p: 0 for p in player_ids}
+        self.score_parts: Dict[str, Dict[str, int]] = {
+            p: {
+                "routes": 0,
+                "tickets": 0,
+                **{bonus.type: 0 for bonus in self.rules.endgame.bonuses},
+            }
+            for p in player_ids
+        }
         # Every action a player chose, in play order: (player_id, Action).
         # With self.seed this replays to an identical game (engine/replay.py).
         self.action_log: List[tuple] = []
@@ -45,9 +72,14 @@ class GameContext:
         """Return the shared game map."""
         return self.map_graph
 
+    @property
+    def train_deck(self) -> TrainCardDeck:
+        """Backwards-compatible alias for the primary train card deck."""
+        return self.decks["train"]
+
     def get_train_deck(self) -> TrainCardDeck:
         """Return the deck of train cards used during play."""
-        return self.train_deck
+        return self.decks["train"]
 
     def get_ticket_deck(self) -> TicketDeck:
         """Return the deck of destination tickets."""

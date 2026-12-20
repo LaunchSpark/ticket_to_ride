@@ -7,6 +7,7 @@ from ticket_to_ride.engine.actions import (
     legal_keep_actions, legal_second_draw_actions, legal_turn_actions,
 )
 from ticket_to_ride.engine.legacy_adapter import LegacyBotAdapter
+from ticket_to_ride.engine.modules import ClaimResolution
 from ticket_to_ride.engine.state.map import Route
 from ticket_to_ride.engine.state.decks import DestinationTicket
 from ticket_to_ride.engine.state.views import PlayerView
@@ -23,7 +24,7 @@ class Player:
         self.__train_hand: Counter[str] = Counter()
         self.exposed: Counter[str] = Counter()
         self.__tickets: List[DestinationTicket] = []
-        self.trains_remaining: int = 45
+        self.pieces_remaining: Dict[str, int] = {"train": 45}
         self.context: PlayerView
         self.__raw_interface = interface
         if not callable(getattr(interface, "act", None)):
@@ -42,6 +43,15 @@ class Player:
         self._players = list(players)
 
     @property
+    def trains_remaining(self) -> int:
+        """Remaining train pieces (backed by ``pieces_remaining['train']``)."""
+        return self.pieces_remaining.get("train", 0)
+
+    @trains_remaining.setter
+    def trains_remaining(self, value: int) -> None:
+        self.pieces_remaining["train"] = value
+
+    @property
     def game_context(self):
         """The live GameContext. Engine-internal: bots get PlayerViews."""
         return self._game
@@ -54,7 +64,7 @@ class Player:
             deck = self._game.get_train_deck()
             for _ in range(4):
                 self.__add_cards([deck.draw_face_down()], False)
-            self.__draw_destination_tickets(min_keep=2)
+            self.__draw_destination_tickets(min_keep=self._game.rules.tickets.initial_keep)
 
     def take_turn(self) -> None:
         """Execute one turn: offer the legal menu, apply the chosen action."""
@@ -73,7 +83,7 @@ class Player:
             elif isinstance(action, ClaimRoute):
                 self.__apply_claim(action)
             elif isinstance(action, DrawTickets):
-                self.__draw_destination_tickets()
+                self.__draw_destination_tickets(min_keep=self._game.rules.tickets.draw_keep)
             # Pass: nothing to do.
 
             # Re-evaluate tickets every turn, not only after own claims:
@@ -86,11 +96,12 @@ class Player:
             if callable(end_turn):
                 end_turn(completed)
 
-    def __choose(self, legal, decision: str, ticket_offer=None):
+    def __choose(self, legal, decision: str, ticket_offer=None, **decision_info):
         """Build a fresh view, ask the interface, enforce legality."""
         view = PlayerView(
             self.player_id, self._game, self._players,
             decision=decision, ticket_offer=ticket_offer,
+            decision_info=decision_info or None,
         )
         action = self.__interface.act(view, legal)
         if action not in legal:
@@ -115,14 +126,33 @@ class Player:
 
     def __apply_claim(self, action: ClaimRoute) -> None:
         route = self._game.get_map().route_by_id(action.route_id)
-        self._spend_cards(list(claim_spend(action, route).elements()))
+        if self._game.modules:
+            claim = ClaimResolution(
+                player_id=self.player_id,
+                route=route,
+                action=action,
+                spend=+claim_spend(action, route),
+                hand=Counter(self.__train_hand),
+                deck=self._game.get_train_deck(),
+                choose=self.__choose,
+            )
+            for module in self._game.modules:
+                if not module.resolve_claim(claim):
+                    return
+            spend = claim.spend
+        else:
+            spend = claim_spend(action, route)
+        self._spend_cards(list(spend.elements()))
         self.__claim_route(route)
         self.update_longest_path(route)
 
-    def __draw_destination_tickets(self, min_keep: int = 1) -> bool:
+    def __draw_destination_tickets(self, min_keep: Optional[int] = None) -> bool:
         """Offer destination tickets; the interface picks a legal keep-set."""
+        ticket_rules = self._game.rules.tickets
+        if min_keep is None:
+            min_keep = ticket_rules.draw_keep
         try:
-            offer = self._game.get_ticket_deck().deal_unique(3)
+            offer = self._game.get_ticket_deck().deal_unique(ticket_rules.deal)
         except Exception as e:
             logger.warning("Ticket draw failed for player %s: %s", self.player_id, e)
             return False
@@ -175,7 +205,7 @@ class Player:
 
     def __claim_route(self, route: Route) -> None:
         """Mark a route as claimed and update train count."""
-        self.trains_remaining -= route.length
+        self.pieces_remaining["train"] -= route.length
         self._game.get_map().claim_route(route, self.player_id)
 
     def __hand_counts(self) -> 'Counter[str]':
@@ -209,6 +239,7 @@ class Player:
             map_graph.player_count,
             self.__train_hand,
             self.trains_remaining,
+            open_lanes=map_graph.rules.open_lanes,
         )
     
     def update_longest_path(self, new_route: Route):

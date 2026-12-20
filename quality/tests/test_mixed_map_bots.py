@@ -1,8 +1,7 @@
 """Supported bots stay legal and finish games on mixed-cost maps."""
-import csv
 import random
+import shutil
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,32 +14,34 @@ from external.bots.example_bot import ExampleBot
 from external.bots.qualifier_bot import QualifierBot
 from external.bots.random_bot import RandomBot
 from notebook_harness.game_runner import initialize_game
+from quality.tests.fixtures.bundles import write_bundle
+from ticket_to_ride.engine.state.map_bundle import load_bundle
 
 
 class MixedMapBotSmokeTests(unittest.TestCase):
     def test_supported_bots_finish_a_mixed_map_game(self):
         random.seed(90210)
-        with tempfile.TemporaryDirectory() as tmp:
-            map_path = Path(tmp) / "mixed.csv"
-            with (REPO / "operations/data/maps/classic.csv").open(newline="") as handle:
-                rows = list(csv.DictReader(handle))
-            # Preserve the classic topology/ticket cities while exercising
-            # each mixed-cost shape in normal planner pathfinding.
-            mixed_costs = {
-                0: "1U+2R",
-                3: "2(G|B)+2X",
-                4: "2L+4Y",
-            }
-            with map_path.open("w", newline="") as handle:
-                writer = csv.writer(handle)
-                writer.writerow(("city1", "city2", "Distance", "Color", "Cost"))
-                for index, row in enumerate(rows):
-                    writer.writerow((row["city1"], row["city2"], row["Distance"],
-                                     row["Color"], mixed_costs.get(index, "")))
+        classic = load_bundle("classic")
+        # Preserve the classic topology/ticket cities while exercising
+        # each mixed-cost shape in normal planner pathfinding.
+        mixed_costs = {
+            0: "1U+2R",
+            3: "2(G|B)+2X",
+            4: "2L+4Y",
+        }
+        routes = [
+            (route.city1, route.city2, route.length, mixed_costs.get(index, route.cost))
+            for index, route in enumerate(classic.routes)
+        ]
+        tickets = [(ticket.city1, ticket.city2, ticket.value) for ticket in classic.tickets]
+        map_path = write_bundle(routes, tickets=tickets, map_id="mixed")
+        try:
             harness = initialize_game(
                 [QualifierBot(), ExampleBot(), RandomBot()],
                 map_name=str(map_path), seed=90210)
             harness.play()
+        finally:
+            shutil.rmtree(map_path.parent, ignore_errors=True)
 
         self.assertGreater(harness.snapshot_count(), 0)
 

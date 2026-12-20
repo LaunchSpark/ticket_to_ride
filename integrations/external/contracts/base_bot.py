@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List
+from typing import Any, ClassVar, Dict, List
 
 from .abstract_interface import Interface
 
@@ -10,6 +10,7 @@ class BaseBot(Interface, ABC):
     """Metadata-aware bot base that preserves the engine-facing decision contract."""
 
     META: Dict[str, Any] = {}
+    SUPPORTED_MODULES: ClassVar[frozenset[str]] = frozenset()
 
     def __init__(self) -> None:
         super().__init__()

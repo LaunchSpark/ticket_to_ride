@@ -125,8 +125,9 @@ def claim_events(game, tag, opponent_name, seed):
     total_claims = max(1, len(order))
 
     events = []
+    map_graph = context.get_map()
     for player in game.players:
-        claimed = context.get_map().get_claimed_routes(player.player_id)
+        claimed = map_graph.get_claimed_routes(player.player_id)
         completed = [t for t in player.get_tickets() if t.is_completed]
 
         def connects(ticket, routes):
@@ -141,7 +142,8 @@ def claim_events(game, tag, opponent_name, seed):
                 ra, rb = find(r.city1), find(r.city2)
                 if ra != rb:
                     parent[ra] = rb
-            return find(ticket.city1) == find(ticket.city2)
+            roots1 = {find(c) for c in map_graph.resolve_endpoint(ticket.city1)}
+            return any(find(c) in roots1 for c in map_graph.resolve_endpoint(ticket.city2))
 
         opponent_ids = [p.player_id for p in game.players if p is not player]
         won = all(scores[player.player_id] > scores[o] for o in opponent_ids)
@@ -166,7 +168,9 @@ def claim_events(game, tag, opponent_name, seed):
     return events
 
 
-def run_matchup(tag, variant, opponent_name, games, seed_base):
+def run_matchup(
+    tag, variant, opponent_name, games, seed_base, allow_unsupported: bool = False
+):
     opponent_class = OPPONENTS[opponent_name]
     rows = []
     events = []
@@ -174,7 +178,11 @@ def run_matchup(tag, variant, opponent_name, games, seed_base):
     for i in range(games):
         fable_first = i % 2 == 0
         seats = [variant(), opponent_class()] if fable_first else [opponent_class(), variant()]
-        game = initialize_game(seats, seed=seed_base + i)
+        game = initialize_game(
+            seats,
+            seed=seed_base + i,
+            enforce_capabilities=not allow_unsupported,
+        )
         game.play()
         scores = game.game.context.scores
         fable_id = "bot_0" if fable_first else "bot_1"
@@ -271,6 +279,11 @@ def main() -> None:
                         help="run one tagged config per value")
     parser.add_argument("--fresh", action="store_true",
                         help="discard previously accumulated results first")
+    parser.add_argument(
+        "--allow-unsupported",
+        action="store_true",
+        help="run bots even if they do not declare support for all map capabilities",
+    )
     args = parser.parse_args()
 
     if args.fresh:
@@ -296,8 +309,14 @@ def main() -> None:
     for tag, overrides in configs:
         variant = build_variant(overrides)
         for opponent in args.opponents.split(","):
-            rows, events, records = run_matchup(tag, variant, opponent.strip(),
-                                                args.games, args.seed_base)
+            rows, events, records = run_matchup(
+                tag,
+                variant,
+                opponent.strip(),
+                args.games,
+                args.seed_base,
+                allow_unsupported=args.allow_unsupported,
+            )
             new_rows.extend(rows)
             new_events.extend(events)
             new_records.extend(records)

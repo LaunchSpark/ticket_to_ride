@@ -29,12 +29,13 @@ sys.path.insert(0, str(REPO / "integrations"))
 
 from external.bots.qualifier_bot import QualifierBot          # noqa: E402
 from notebook_harness.game_runner import initialize_game      # noqa: E402
-from ticket_to_ride.engine.state.decks import TicketDeck, resolve_tickets_path  # noqa: E402
+from ticket_to_ride.engine.state.decks import load_tickets  # noqa: E402
 from ticket_to_ride.engine.state.map import MapGraph          # noqa: E402
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle  # noqa: E402
 
 RESULTS_DIR = REPO / "operations" / "research" / "results"
 PROFILES_FILE = RESULTS_DIR / "map_profiles.jsonl"
-PROFILE_SCHEMA_VERSION = 1
+PROFILE_SCHEMA_VERSION = 2
 
 
 # ---------------------------------------------------------------------------
@@ -104,9 +105,10 @@ def _gini(values) -> float:
     return (2 * cumulative) / (n * total) - (n + 1) / n
 
 
-def structural_profile(map_name: str) -> dict:
+def structural_profile(map_name: str, bundle: 'MapBundle | None' = None) -> dict:
     """Loop-1 descriptors: pure functions of the map + ticket files."""
-    map_graph = MapGraph(player_count=2, map_name=map_name)
+    resolved_bundle = bundle if bundle is not None else load_bundle(map_name)
+    map_graph = MapGraph(player_count=2, map_name=map_name, bundle=resolved_bundle)
     adjacency = _simple_adjacency(map_graph)
     cities = sorted(adjacency)
 
@@ -138,12 +140,12 @@ def structural_profile(map_name: str) -> dict:
     )
     color_length: Counter = Counter()
     for route in map_graph.routes:
-        color_length[route.color] += route.length
+        color_length[route.color or "mixed"] += route.length
+    colored_lengths = [v for c, v in color_length.items() if c not in ("X", "mixed")]
 
     # tickets measured against the empty board
     culled = map_graph.culled_map_for("__probe__")
-    deck = TicketDeck(resolve_tickets_path(map_name))
-    tickets = deck.deal_unique(len(deck))
+    tickets = load_tickets(resolved_bundle)
     ticket_distances = [
         culled.cheapest_connection(t.city1, t.city2) for t in tickets
     ]
@@ -164,8 +166,8 @@ def structural_profile(map_name: str) -> dict:
         "betweenness_gini": round(_gini(list(betweenness.values())), 3),
         "route_length_hist": dict(sorted(Counter(r.length for r in map_graph.routes).items())),
         "gray_length_fraction": round(color_length["X"] / sum(color_length.values()), 3),
-        "colored_length_spread": max(v for c, v in color_length.items() if c != "X")
-        - min(v for c, v in color_length.items() if c != "X"),
+        "colored_length_spread": (max(colored_lengths) - min(colored_lengths))
+        if colored_lengths else 0,
         "ferry_routes": sum(1 for r in map_graph.routes if r.locomotives > 0),
         "tunnel_routes": sum(1 for r in map_graph.routes if r.is_tunnel),
         "tickets": len(tickets),
@@ -179,9 +181,16 @@ def structural_profile(map_name: str) -> dict:
 # Loop 2: gameplay gauntlet (QualifierBot mirror matches)
 # ---------------------------------------------------------------------------
 
-def _ticket_bridges(player, claimed) -> int:
+def _ticket_bridges(player, claimed, map_graph=None) -> int:
     """Claims that are load-bearing: removing them disconnects a completed ticket."""
     completed = [t for t in player.get_tickets() if t.is_completed]
+    if map_graph is None and getattr(player, "game_context", None) is not None:
+        map_graph = player.game_context.get_map()
+    resolve = (
+        map_graph.resolve_endpoint
+        if map_graph is not None
+        else lambda name: frozenset((name,))
+    )
 
     def connects(ticket, routes):
         parent: dict = {}
@@ -197,7 +206,8 @@ def _ticket_bridges(player, claimed) -> int:
             ra, rb = find(r.city1), find(r.city2)
             if ra != rb:
                 parent[ra] = rb
-        return find(ticket.city1) == find(ticket.city2)
+        roots1 = {find(city) for city in resolve(ticket.city1)}
+        return any(find(city) in roots1 for city in resolve(ticket.city2))
 
     return sum(
         1 for route in claimed
@@ -205,7 +215,13 @@ def _ticket_bridges(player, claimed) -> int:
     )
 
 
-def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> dict:
+def gauntlet_profile(
+    map_name: str,
+    games: int = 40,
+    seed_base: int = 20000,
+    allow_unsupported: bool = False,
+    bundle: 'MapBundle | None' = None,
+) -> dict:
     """Loop-2 emergent metrics from QualifierBot self-play."""
     seat0_wins = margins = 0
     margin_list, scores, turns, trains_left = [], [], [], []
@@ -216,7 +232,11 @@ def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> 
 
     for i in range(games):
         game = initialize_game(
-            [QualifierBot(), QualifierBot()], map_name=map_name, seed=seed_base + i,
+            [QualifierBot(), QualifierBot()],
+            map_name=map_name,
+            seed=seed_base + i,
+            bundle=bundle,
+            enforce_capabilities=not allow_unsupported,
         )
         game.play()
         context = game.game.context
@@ -234,12 +254,12 @@ def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> 
             impossible += sum(t.is_impossible for t in tickets)
             claimed = context.get_map().get_claimed_routes(player.player_id)
             total_claims += len(claimed)
-            bridge_claims += _ticket_bridges(player, claimed)
+            bridge_claims += _ticket_bridges(player, claimed, context.get_map())
             for route in claimed:
                 claims_per_route[route.route_id] += 1
-                color_demand[route.color] += route.length
+                color_demand[route.color or "mixed"] += route.length
 
-    route_count = len(MapGraph(player_count=2, map_name=map_name).routes)
+    route_count = len(MapGraph(player_count=2, map_name=map_name, bundle=bundle).routes)
     total_route_claims = sum(claims_per_route.values())
     entropy = -sum(
         (c / total_route_claims) * math.log(c / total_route_claims)
@@ -273,12 +293,44 @@ def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> 
     }
 
 
-def map_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> dict:
+def bundle_without(bundle: MapBundle, disabled: 'set[str]') -> MapBundle:
+    """Return a copy of `bundle` with `disabled` modules removed from its rules."""
+    rules = bundle.rules
+    return bundle.model_copy(
+        update={
+            "rules": rules.model_copy(
+                update={
+                    "modules": {
+                        k: v for k, v in rules.modules.items() if k not in disabled
+                    }
+                }
+            )
+        }
+    )
+
+
+def map_profile(
+    map_name: str,
+    games: int = 40,
+    seed_base: int = 20000,
+    allow_unsupported: bool = False,
+    bundle: 'MapBundle | None' = None,
+) -> dict:
+    resolved_bundle = bundle if bundle is not None else load_bundle(map_name)
     return {
         "map": map_name,
         "profile_schema_version": PROFILE_SCHEMA_VERSION,
-        "structural": structural_profile(map_name),
-        "gameplay": gauntlet_profile(map_name, games, seed_base),
+        "rules_fingerprint": resolved_bundle.rules.fingerprint(),
+        "modules": sorted(resolved_bundle.rules.modules),
+        "verified": resolved_bundle.meta.verified,
+        "structural": structural_profile(map_name, bundle=resolved_bundle),
+        "gameplay": gauntlet_profile(
+            map_name,
+            games,
+            seed_base,
+            allow_unsupported=allow_unsupported,
+            bundle=resolved_bundle,
+        ),
     }
 
 
@@ -312,13 +364,38 @@ def main() -> None:
     parser.add_argument("--maps", default="classic,europe")
     parser.add_argument("--games", type=int, default=40)
     parser.add_argument("--seed-base", type=int, default=20000)
+    parser.add_argument("--no-append", action="store_true")
+    parser.add_argument(
+        "--allow-unsupported",
+        action="store_true",
+        help="run bots even if they do not declare support for all map capabilities",
+    )
+    parser.add_argument(
+        "--disable-module",
+        action="append",
+        default=[],
+        dest="disable_modules",
+        metavar="NAME",
+        help="disable a rules module for ablation runs (repeatable)",
+    )
     args = parser.parse_args()
 
     profiles = []
-    for map_name in args.maps.split(","):
+    for raw_name in args.maps.split(","):
+        map_name = raw_name.strip()
+        bundle = load_bundle(map_name)
+        if args.disable_modules:
+            bundle = bundle_without(bundle, set(args.disable_modules))
         started = time.perf_counter()
-        profile = map_profile(map_name.strip(), args.games, args.seed_base)
-        append_profile(profile)
+        profile = map_profile(
+            map_name,
+            args.games,
+            args.seed_base,
+            allow_unsupported=args.allow_unsupported,
+            bundle=bundle,
+        )
+        if not args.no_append:
+            append_profile(profile)
         profiles.append(profile)
         print(f"\n=== {map_name} ({time.perf_counter() - started:.1f}s) ===")
         for section in ("structural", "gameplay"):

@@ -12,11 +12,13 @@ with app.setup:
 
     from external.contracts.base_bot import ActionBot
     from ticket_to_ride.engine.actions import (
+        AbortTunnel,
         ClaimRoute,
         DrawBlind,
         DrawFaceUp,
         DrawTickets,
         KeepTickets,
+        PayTunnel,
     )
     from ticket_to_ride.engine.state.map import Route
     from ticket_to_ride.engine.state.decks import DestinationTicket
@@ -49,9 +51,8 @@ class QualifierBot(ActionBot):
     """
 
     META = BOT_META
+    SUPPORTED_MODULES = frozenset({"country_tickets", "tunnels"})
 
-    # Route points by length: the "difficulty" weight used for planning.
-    _ROUTE_POINTS = {1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 7: 18, 8: 21}
     _CARD_COLORS = ["R", "B", "U", "G", "O", "P", "W", "Y"]
     # A third offered ticket rides along if it costs less than this many
     # extra expected turns once the pair's planned routes are free.
@@ -73,6 +74,8 @@ class QualifierBot(ActionBot):
     # ------------------------------------------------------------------
 
     def act(self, view, legal_actions):
+        if view.decision == "tunnel_surcharge":
+            return self._tunnel_action(legal_actions)
         self._prime_view(view)
         if view.decision == "keep_tickets":
             return self._keep_action(view, legal_actions)
@@ -80,11 +83,18 @@ class QualifierBot(ActionBot):
             return self._draw_action(view, legal_actions)
         return self._turn_action(view, legal_actions)
 
+    @staticmethod
+    def _tunnel_action(legal_actions):
+        for action in legal_actions:
+            if isinstance(action, PayTunnel):
+                return action
+        return AbortTunnel()
+
     def _culled(self):
         return self._view.culled_map()
 
     def _route_points(self, route: Route) -> int:
-        return self._ROUTE_POINTS.get(route.length, route.length)
+        return self._view.rules.score_table.get(route.length, route.length)
 
     def _prime_view(self, view) -> None:
         """Cache the per-decision lookups every _route_cost call shares."""
@@ -116,30 +126,41 @@ class QualifierBot(ActionBot):
         if missing_required and locomotive_odds <= 0.0:
             return float("inf")
         if not colors:
-            return (missing_required / locomotive_odds if missing_required else 0.0) + 1.0
-        best_turns = None
-        for color in colors:
-            deficit = colored_length - hand.get(color, 0)
-            if deficit <= 0:
-                best_turns = 0.0
-                break
-            certain = min(deficit, view.face_up_cards.count(color))
-            remaining = deficit - certain
-            pick_odds = self._odds.get(color, 0.0) + locomotive_odds
-            if remaining > 0 and pick_odds <= 0.0:
-                continue
-            expected_picks = certain + (remaining / pick_odds if remaining else 0.0)
-            mandatory_turns = (missing_required / locomotive_odds
-                               if missing_required else 0.0)
-            turns = (expected_picks + mandatory_turns) / 2
-            if best_turns is None or turns < best_turns:
-                best_turns = turns
-        if best_turns is None:
-            return float("inf")
+            best_turns = missing_required / locomotive_odds if missing_required else 0.0
+        else:
+            best_turns = None
+            for color in colors:
+                deficit = colored_length - hand.get(color, 0)
+                if deficit <= 0:
+                    best_turns = 0.0
+                    break
+                certain = min(deficit, view.face_up_cards.count(color))
+                remaining = deficit - certain
+                pick_odds = self._odds.get(color, 0.0) + locomotive_odds
+                if remaining > 0 and pick_odds <= 0.0:
+                    continue
+                expected_picks = certain + (remaining / pick_odds if remaining else 0.0)
+                mandatory_turns = (missing_required / locomotive_odds
+                                   if missing_required else 0.0)
+                turns = (expected_picks + mandatory_turns) / 2
+                if best_turns is None or turns < best_turns:
+                    best_turns = turns
+            if best_turns is None:
+                return float("inf")
 
         cost = best_turns + 1.0  # the claim turn
+        if route.is_tunnel and "tunnels" in view.rules.modules:
+            if route.color not in (None, "X"):
+                surcharge_colors = [route.color]
+            else:
+                non_loco = sorted(c for c in route.payment_colors() if c != "L")
+                surcharge_colors = (
+                    [max(non_loco, key=lambda c: hand.get(c, 0))]
+                    if non_loco else []
+                )
+            cost += view.expected_tunnel_surcharge(surcharge_colors) / 2
         siblings = self._siblings_by_key.get(route.sibling_group_key(), [route])
-        if len(siblings) > 1 and view.player_count <= 3:
+        if len(siblings) > 1 and view.lane_limit is not None and view.lane_limit < len(siblings):
             cost *= self._DOUBLE_ROUTE_RISK
         return cost
 
@@ -261,9 +282,16 @@ class QualifierBot(ActionBot):
                         best = candidate
         return best
 
+    def _terminals(self, ticket) -> 'tuple[str, str] | None':
+        """Resolve ticket endpoints (expanding any country group) to concrete nodes."""
+        return self._culled().closest_pair(ticket.city1, ticket.city2)
+
     def path_finder(self, city1, city2):
         """Cheapest still-claimable path between two cities, or None if cut off."""
-        result = self._steiner_tree(self._culled(), [city1, city2])
+        pair = self._culled().closest_pair(city1, city2)
+        if pair is None:
+            return None
+        result = self._steiner_tree(self._culled(), list(pair))
         return None if result is None else result[1]
 
     # ------------------------------------------------------------------
@@ -290,17 +318,21 @@ class QualifierBot(ActionBot):
 
         head, tail = unscored[:2], unscored[2:]
         if head:
-            cities = [city for ticket in head for city in (ticket.city1, ticket.city2)]
-            joint = self._steiner_tree(culled, cities)
+            head_pairs = [pair for ticket in head if (pair := self._terminals(ticket)) is not None]
+            cities = [city for pair in head_pairs for city in pair]
+            joint = self._steiner_tree(culled, cities) if len(head_pairs) == len(head) else None
             if joint is None:
                 tail = unscored[1:]
-                head = unscored[:1]
-                joint = self._steiner_tree(culled, [head[0].city1, head[0].city2])
+                head_pair = self._terminals(unscored[0])
+                joint = self._steiner_tree(culled, list(head_pair)) if head_pair is not None else None
             if joint is not None:
                 routes.extend(joint[1])
                 free.update(route.route_id for route in joint[1])
         for ticket in tail:
-            extra = self._steiner_tree(culled, [ticket.city1, ticket.city2], free_route_ids=free)
+            pair = self._terminals(ticket)
+            if pair is None:
+                continue
+            extra = self._steiner_tree(culled, list(pair), free_route_ids=free)
             if extra is not None:
                 routes.extend(extra[1])
                 free.update(route.route_id for route in extra[1])
@@ -497,7 +529,10 @@ class QualifierBot(ActionBot):
             free = set(self._planned_route_ids)
             best = None
             for ticket in viable:
-                attachment = self._steiner_tree(culled, [ticket.city1, ticket.city2], free_route_ids=free)
+                pair = self._terminals(ticket)
+                if pair is None:
+                    continue
+                attachment = self._steiner_tree(culled, list(pair), free_route_ids=free)
                 if attachment is None:
                     continue
                 ratio = attachment[0] / ticket.value
@@ -514,7 +549,11 @@ class QualifierBot(ActionBot):
         """Best cost/points pair by exact Steiner tree, plus a cheap third."""
         best = None
         for first, second in combinations(viable, 2):
-            cities = [first.city1, first.city2, second.city1, second.city2]
+            pair1 = self._terminals(first)
+            pair2 = self._terminals(second)
+            if pair1 is None or pair2 is None:
+                continue
+            cities = [*pair1, *pair2]
             tree = self._steiner_tree(culled, cities)
             if tree is None:
                 continue
@@ -530,7 +569,10 @@ class QualifierBot(ActionBot):
         for ticket in viable:
             if ticket in chosen:
                 continue
-            extra = self._steiner_tree(culled, [ticket.city1, ticket.city2], free_route_ids=free)
+            pair = self._terminals(ticket)
+            if pair is None:
+                continue
+            extra = self._steiner_tree(culled, list(pair), free_route_ids=free)
             if extra is not None and extra[0] < self._EXTRA_TICKET_MAX_COST:
                 chosen.append(ticket)
                 free.update(route.route_id for route in extra[1])

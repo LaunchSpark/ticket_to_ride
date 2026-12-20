@@ -8,14 +8,16 @@ market as of turn start), while the global views are built once and stay
 valid for the whole game.
 """
 from collections import Counter
+from collections.abc import Collection
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from typing import TYPE_CHECKING
 
 from ticket_to_ride.engine.actions import affordable_route_options
 from ticket_to_ride.engine.state.game_context import GameContext
 from ticket_to_ride.engine.state.map import MapGraph, Route, _UnionFind, contract_map
-from ticket_to_ride.engine.state.decks import DestinationTicket, TrainCardDeck
+from ticket_to_ride.engine.state.map_bundle import Rules
+from ticket_to_ride.engine.state.decks import DestinationTicket
 
 if TYPE_CHECKING:
     from ticket_to_ride.engine.player import Player
@@ -40,13 +42,17 @@ class PlayerView:
     to make, so the data is always current as of that decision.
 
     `decision` says which decision this view was built for ("turn",
-    "draw_second", or "keep_tickets"); `ticket_offer` carries the offered
-    DestinationTickets during a "keep_tickets" decision.
+    "draw_second", "keep_tickets", or "tunnel_surcharge"); `ticket_offer`
+    carries the offered DestinationTickets during a "keep_tickets" decision,
+    and `decision_info` carries decision-specific metadata (such as
+    `route_id`, `reveal`, and `surcharge` during a "tunnel_surcharge"
+    decision).
     """
 
     def __init__(self, player_id: str, context: GameContext, players: List,
                  decision: str = "turn",
-                 ticket_offer: 'Optional[List[DestinationTicket]]' = None):
+                 ticket_offer: 'Optional[List[DestinationTicket]]' = None,
+                 decision_info: 'Optional[Dict[str, Any]]' = None):
         player = next(p for p in players if p.player_id == player_id)
         map_graph = context.get_map()
         train_deck = context.get_train_deck()
@@ -54,14 +60,18 @@ class PlayerView:
         self.player_id: str = player_id
         self.decision: str = decision
         self.ticket_offer = ticket_offer
+        self.decision_info: Dict[str, Any] = dict(decision_info) if decision_info else {}
         self.map_name: str = map_graph.map_name
+        self.rules: Rules = context.rules
         self.player_count: int = map_graph.player_count
+        self.lane_limit: 'Optional[int]' = self.rules.lane_limit(self.player_count)
         self.turn_number: int = context.turn_num
         self.score: int = context.get_score(player_id)
         self.face_up_cards: List[str] = train_deck.get_face_up()
         self.discard_pile: 'Counter[str]' = Counter(train_deck.get_discard_pile())
         self.train_cards_in_deck: int = len(train_deck)
         self.tickets_in_deck: int = len(context.get_ticket_deck())
+        self._deck_counts: Dict[str, int] = dict(train_deck.counts)
         self.hand: 'Counter[str]' = Counter(player.get_hand())
         self.trains_remaining: int = player.trains_remaining
         self.tickets: List[DestinationTicket] = list(player.get_tickets())
@@ -125,6 +135,8 @@ class PlayerView:
                 self._culled_map = contract_map(
                     self.routes, self.player_count, self.claimed_by, self.player_id,
                     siblings_by_key=self._siblings_by_key,
+                    open_lanes=self.rules.open_lanes,
+                    endpoint_groups=self._map_graph.endpoint_groups,
                 )
         return self._culled_map
 
@@ -181,11 +193,11 @@ class PlayerView:
     def unknown_pool(self) -> 'Counter[str]':
         """Color counts of every card this player cannot see: the draw pile
         plus opponents' hidden (face-down-drawn) cards. Computed purely from
-        public information: the full 110-card composition minus the face-up
+        public information: the deck's full composition minus the face-up
         market, the discard pile, opponents' exposed cards, and this
         player's own hand."""
         if self._unknown_pool is None:
-            pool = Counter(TrainCardDeck.COLOR_COUNTS)
+            pool = Counter(self._deck_counts)
             pool.subtract(self.face_up_cards)
             pool.subtract(self.discard_pile)
             pool.subtract(self.hand)
@@ -204,6 +216,14 @@ class PlayerView:
             return {}
         return {color: count / total for color, count in sorted(pool.items())}
 
+    def expected_tunnel_surcharge(self, colors: Collection[str]) -> float:
+        """Expected extra cards for a tunnel claim paying `colors`."""
+        cfg = self.rules.modules.get("tunnels")
+        if cfg is None:
+            return 0.0
+        odds = self.draw_odds()
+        return float(cfg.reveal * sum(odds.get(c, 0) for c in set(colors) | {"L"}))
+
     def affordable_routes(self) -> 'List[Tuple[Route, int]]':
         """(route, locomotives) pairs this player could claim right now —
         the same algorithm as Player.get_affordable_routes, computed purely
@@ -216,6 +236,7 @@ class PlayerView:
             self.player_count,
             self.hand,
             self.trains_remaining,
+            open_lanes=self.rules.open_lanes,
         )
 
 

@@ -32,9 +32,10 @@ sys.path.insert(0, str(REPO / "integrations"))
 from ticket_to_ride.engine.game import Game                              # noqa: E402
 from ticket_to_ride.engine.player import Player                         # noqa: E402
 from ticket_to_ride.engine.replay import (                              # noqa: E402
-    GameRecord, ScriptedBot, action_to_dict,
+    GameRecord, ScriptedBot, action_to_dict, verify_record_fingerprint,
 )
 from ticket_to_ride.engine.state.game_context import GameContext        # noqa: E402
+from ticket_to_ride.engine.state.map_bundle import MapBundle            # noqa: E402
 
 RESULTS_DIR = REPO / "operations" / "research" / "results"
 RECORDS_FILE = RESULTS_DIR / "records.jsonl"
@@ -68,7 +69,7 @@ def symbolic_state(view) -> dict:
     """The canonical symbolic state: everything the acting seat could see.
 
     Static topology is referenced via map_name rather than embedded —
-    regenerate node/edge structure from operations/data/maps/<map>.csv.
+    regenerate node/edge structure from operations/data/maps/<map>.json.
     """
     return {
         "map_name": view.map_name,
@@ -100,8 +101,11 @@ def symbolic_state(view) -> dict:
     }
 
 
-def decisions_from_record(record: GameRecord, meta: dict) -> list:
+def decisions_from_record(
+    record: GameRecord, meta: dict, bundle: MapBundle | None = None
+) -> list:
     """Replay one recorded game and emit a DecisionRecord per decision."""
+    resolved_bundle = verify_record_fingerprint(record, bundle=bundle)
     sink = []
     scripts = {
         player_id: [a for owner, a in record.actions if owner == player_id]
@@ -112,7 +116,12 @@ def decisions_from_record(record: GameRecord, meta: dict) -> list:
                player_id, "gray")
         for player_id in record.player_ids
     ]
-    context = GameContext(record.player_ids, map_name=record.map_name, seed=record.seed)
+    context = GameContext(
+        record.player_ids,
+        map_name=record.map_name,
+        seed=record.seed,
+        bundle=resolved_bundle,
+    )
     Game(context, players, _SilentLogger(), 0).play()
     scores = context.scores
 

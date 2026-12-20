@@ -7,9 +7,7 @@ from ticket_to_ride.engine.game import Game
 from ticket_to_ride.engine.actions import claim_spend, enumerate_claim_actions
 from ticket_to_ride.board_view import build_segments
 from ticket_to_ride.engine.state.costs import cost_to_str
-from ticket_to_ride.engine.state.decks import (
-    TICKETS_CSV_PATH, TicketDeck, resolve_tickets_path,
-)
+from ticket_to_ride.engine.state.decks import TicketDeck, load_tickets
 from ticket_to_ride.engine.state.map import MapGraph, available_maps
 
 from external.bots.fable_best_bot import FableBestBot
@@ -49,7 +47,7 @@ class EuropeMapDataTests(unittest.TestCase):
             self.assertIn(length, Game.SCORE_TABLE)
 
     def test_every_ticket_city_is_on_the_board(self) -> None:
-        deck = TicketDeck(resolve_tickets_path("europe"))
+        deck = TicketDeck("europe")
         cities = self.map_graph.cities()
         tickets = deck.deal_unique(len(deck))
         self.assertEqual(len(tickets), 46)   # 40 regular + 6 long
@@ -92,14 +90,22 @@ class RouteSchemaTests(unittest.TestCase):
 
 
 class TicketResolutionTests(unittest.TestCase):
-    def test_classic_and_unknown_maps_fall_back_to_the_shared_deck(self) -> None:
-        self.assertEqual(resolve_tickets_path("classic"), TICKETS_CSV_PATH)
-        self.assertEqual(resolve_tickets_path(None), TICKETS_CSV_PATH)
+    def test_classic_and_none_load_the_classic_deck(self) -> None:
+        classic = load_tickets("classic")
+        self.assertEqual(len(classic), 30)
+        self.assertEqual(
+            [(t.city1, t.city2, t.value) for t in load_tickets(None)],  # type: ignore[arg-type]
+            [(t.city1, t.city2, t.value) for t in classic],
+        )
 
     def test_europe_gets_its_own_deck(self) -> None:
-        path = resolve_tickets_path("europe")
-        self.assertNotEqual(path, TICKETS_CSV_PATH)
-        self.assertTrue(path.name == "europe.csv")
+        europe = load_tickets("europe")
+        classic = load_tickets("classic")
+        self.assertEqual(len(europe), 46)
+        self.assertNotEqual(
+            [(t.city1, t.city2, t.value) for t in europe],
+            [(t.city1, t.city2, t.value) for t in classic],
+        )
 
 
 class EuropeGameTests(unittest.TestCase):

@@ -1,0 +1,1241 @@
+{
+  "schema_version": 1,
+  "id": "legendary_asia",
+  "meta": {
+    "name": "Legendary Asia",
+    "players": {
+      "min": 2,
+      "max": 5
+    },
+    "source": "official",
+    "verified": false
+  },
+  "rules": {
+    "score_table": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7,
+      "5": 10,
+      "6": 15,
+      "7": 18,
+      "8": 21
+    },
+    "pieces": {
+      "train": 45
+    },
+    "endgame": {
+      "trigger_pieces_remaining": 2,
+      "bonuses": [
+        {
+          "type": "longest_path",
+          "points": 10
+        }
+      ]
+    },
+    "decks": {
+      "train": {
+        "counts": {
+          "W": 12,
+          "B": 12,
+          "U": 12,
+          "G": 12,
+          "Y": 12,
+          "O": 12,
+          "R": 12,
+          "P": 12,
+          "L": 14
+        },
+        "market_size": 5,
+        "mulligan_at_locomotives": 3
+      }
+    },
+    "tickets": {
+      "deal": 3,
+      "initial_keep": 2,
+      "draw_keep": 1
+    },
+    "open_lanes": {
+      "2": 1,
+      "3": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "Agra",
+      "kind": "city"
+    },
+    {
+      "id": "Ankara",
+      "kind": "city"
+    },
+    {
+      "id": "Astrakhan",
+      "kind": "city"
+    },
+    {
+      "id": "Baghdad",
+      "kind": "city"
+    },
+    {
+      "id": "Bangkok",
+      "kind": "city"
+    },
+    {
+      "id": "Bombay",
+      "kind": "city"
+    },
+    {
+      "id": "Calcutta",
+      "kind": "city"
+    },
+    {
+      "id": "Chita",
+      "kind": "city"
+    },
+    {
+      "id": "Colombo",
+      "kind": "city"
+    },
+    {
+      "id": "Dihua",
+      "kind": "city"
+    },
+    {
+      "id": "Hanoi",
+      "kind": "city"
+    },
+    {
+      "id": "Irkutsk",
+      "kind": "city"
+    },
+    {
+      "id": "Karachi",
+      "kind": "city"
+    },
+    {
+      "id": "Kathmandu",
+      "kind": "city"
+    },
+    {
+      "id": "Khabarovsk",
+      "kind": "city"
+    },
+    {
+      "id": "Kobe",
+      "kind": "city"
+    },
+    {
+      "id": "Krasnoyarsk",
+      "kind": "city"
+    },
+    {
+      "id": "Lhasa",
+      "kind": "city"
+    },
+    {
+      "id": "Macau",
+      "kind": "city"
+    },
+    {
+      "id": "Mandalay",
+      "kind": "city"
+    },
+    {
+      "id": "Mecca",
+      "kind": "city"
+    },
+    {
+      "id": "Moscow",
+      "kind": "city"
+    },
+    {
+      "id": "Omsk",
+      "kind": "city"
+    },
+    {
+      "id": "Peking",
+      "kind": "city"
+    },
+    {
+      "id": "Perm",
+      "kind": "city"
+    },
+    {
+      "id": "Rangoon",
+      "kind": "city"
+    },
+    {
+      "id": "Rawalpindi",
+      "kind": "city"
+    },
+    {
+      "id": "Saigon",
+      "kind": "city"
+    },
+    {
+      "id": "Samarkand",
+      "kind": "city"
+    },
+    {
+      "id": "Seoul",
+      "kind": "city"
+    },
+    {
+      "id": "Shanghai",
+      "kind": "city"
+    },
+    {
+      "id": "Shiraz",
+      "kind": "city"
+    },
+    {
+      "id": "Singapore",
+      "kind": "city"
+    },
+    {
+      "id": "Taipei",
+      "kind": "city"
+    },
+    {
+      "id": "Tbilisi",
+      "kind": "city"
+    },
+    {
+      "id": "Tehran",
+      "kind": "city"
+    },
+    {
+      "id": "Ulan Bator",
+      "kind": "city"
+    },
+    {
+      "id": "Vladivostok",
+      "kind": "city"
+    },
+    {
+      "id": "Xi'an",
+      "kind": "city"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Agra-Bombay-1",
+      "city1": "Agra",
+      "city2": "Bombay",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Calcutta-1",
+      "city1": "Agra",
+      "city2": "Calcutta",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Karachi-1",
+      "city1": "Agra",
+      "city2": "Karachi",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Kathmandu-1",
+      "city1": "Agra",
+      "city2": "Kathmandu",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Agra-Rawalpindi-1",
+      "city1": "Agra",
+      "city2": "Rawalpindi",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Ankara-Baghdad-1",
+      "city1": "Ankara",
+      "city2": "Baghdad",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Ankara-Baghdad-2",
+      "city1": "Ankara",
+      "city2": "Baghdad",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Ankara-Tbilisi-1",
+      "city1": "Ankara",
+      "city2": "Tbilisi",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Astrakhan-Moscow-1",
+      "city1": "Astrakhan",
+      "city2": "Moscow",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Astrakhan-Moscow-2",
+      "city1": "Astrakhan",
+      "city2": "Moscow",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Astrakhan-Perm-1",
+      "city1": "Astrakhan",
+      "city2": "Perm",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Astrakhan-Samarkand-1",
+      "city1": "Astrakhan",
+      "city2": "Samarkand",
+      "length": 5,
+      "cost": "1L+4P",
+      "tunnel": false
+    },
+    {
+      "id": "Astrakhan-Tbilisi-1",
+      "city1": "Astrakhan",
+      "city2": "Tbilisi",
+      "length": 1,
+      "cost": "1B",
+      "tunnel": false
+    },
+    {
+      "id": "Astrakhan-Tbilisi-2",
+      "city1": "Astrakhan",
+      "city2": "Tbilisi",
+      "length": 1,
+      "cost": "1W",
+      "tunnel": false
+    },
+    {
+      "id": "Astrakhan-Tehran-1",
+      "city1": "Astrakhan",
+      "city2": "Tehran",
+      "length": 3,
+      "cost": "1L+2X",
+      "tunnel": false
+    },
+    {
+      "id": "Baghdad-Mecca-1",
+      "city1": "Baghdad",
+      "city2": "Mecca",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Baghdad-Mecca-2",
+      "city1": "Baghdad",
+      "city2": "Mecca",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Baghdad-Tehran-1",
+      "city1": "Baghdad",
+      "city2": "Tehran",
+      "length": 1,
+      "cost": "1U",
+      "tunnel": false
+    },
+    {
+      "id": "Baghdad-Tehran-2",
+      "city1": "Baghdad",
+      "city2": "Tehran",
+      "length": 1,
+      "cost": "1Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bangkok-Hanoi-1",
+      "city1": "Bangkok",
+      "city2": "Hanoi",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Bangkok-Rangoon-1",
+      "city1": "Bangkok",
+      "city2": "Rangoon",
+      "length": 1,
+      "cost": "1G",
+      "tunnel": false
+    },
+    {
+      "id": "Bangkok-Rangoon-2",
+      "city1": "Bangkok",
+      "city2": "Rangoon",
+      "length": 1,
+      "cost": "1O",
+      "tunnel": false
+    },
+    {
+      "id": "Bangkok-Saigon-1",
+      "city1": "Bangkok",
+      "city2": "Saigon",
+      "length": 1,
+      "cost": "1P",
+      "tunnel": false
+    },
+    {
+      "id": "Bangkok-Saigon-2",
+      "city1": "Bangkok",
+      "city2": "Saigon",
+      "length": 1,
+      "cost": "1R",
+      "tunnel": false
+    },
+    {
+      "id": "Bangkok-Singapore-1",
+      "city1": "Bangkok",
+      "city2": "Singapore",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Bangkok-Singapore-2",
+      "city1": "Bangkok",
+      "city2": "Singapore",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Calcutta-1",
+      "city1": "Bombay",
+      "city2": "Calcutta",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Calcutta-2",
+      "city1": "Bombay",
+      "city2": "Calcutta",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Colombo-1",
+      "city1": "Bombay",
+      "city2": "Colombo",
+      "length": 4,
+      "cost": "1L+3B",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Colombo-2",
+      "city1": "Bombay",
+      "city2": "Colombo",
+      "length": 4,
+      "cost": "1L+3R",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Karachi-1",
+      "city1": "Bombay",
+      "city2": "Karachi",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Bombay-Karachi-2",
+      "city1": "Bombay",
+      "city2": "Karachi",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Colombo-1",
+      "city1": "Calcutta",
+      "city2": "Colombo",
+      "length": 5,
+      "cost": "1L+4G",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Mandalay-1",
+      "city1": "Calcutta",
+      "city2": "Mandalay",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Mandalay-2",
+      "city1": "Calcutta",
+      "city2": "Mandalay",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Rangoon-1",
+      "city1": "Calcutta",
+      "city2": "Rangoon",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Calcutta-Rangoon-2",
+      "city1": "Calcutta",
+      "city2": "Rangoon",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Chita-Irkutsk-1",
+      "city1": "Chita",
+      "city2": "Irkutsk",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Chita-Irkutsk-2",
+      "city1": "Chita",
+      "city2": "Irkutsk",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Chita-Khabarovsk-1",
+      "city1": "Chita",
+      "city2": "Khabarovsk",
+      "length": 5,
+      "cost": "5R",
+      "tunnel": false
+    },
+    {
+      "id": "Chita-Ulan_Bator-1",
+      "city1": "Chita",
+      "city2": "Ulan Bator",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Dihua-Krasnoyarsk-1",
+      "city1": "Dihua",
+      "city2": "Krasnoyarsk",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Dihua-Omsk-1",
+      "city1": "Dihua",
+      "city2": "Omsk",
+      "length": 5,
+      "cost": "5O",
+      "tunnel": false
+    },
+    {
+      "id": "Dihua-Peking-1",
+      "city1": "Dihua",
+      "city2": "Peking",
+      "length": 6,
+      "cost": "6X",
+      "tunnel": false
+    },
+    {
+      "id": "Dihua-Samarkand-1",
+      "city1": "Dihua",
+      "city2": "Samarkand",
+      "length": 5,
+      "cost": "5X",
+      "tunnel": false
+    },
+    {
+      "id": "Dihua-Samarkand-2",
+      "city1": "Dihua",
+      "city2": "Samarkand",
+      "length": 5,
+      "cost": "5X",
+      "tunnel": false
+    },
+    {
+      "id": "Dihua-Xi'an-1",
+      "city1": "Dihua",
+      "city2": "Xi'an",
+      "length": 5,
+      "cost": "5Y",
+      "tunnel": false
+    },
+    {
+      "id": "Hanoi-Macau-1",
+      "city1": "Hanoi",
+      "city2": "Macau",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Hanoi-Macau-2",
+      "city1": "Hanoi",
+      "city2": "Macau",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Hanoi-Mandalay-1",
+      "city1": "Hanoi",
+      "city2": "Mandalay",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    },
+    {
+      "id": "Hanoi-Saigon-1",
+      "city1": "Hanoi",
+      "city2": "Saigon",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Hanoi-Saigon-2",
+      "city1": "Hanoi",
+      "city2": "Saigon",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Irkutsk-Krasnoyarsk-1",
+      "city1": "Irkutsk",
+      "city2": "Krasnoyarsk",
+      "length": 3,
+      "cost": "3U",
+      "tunnel": false
+    },
+    {
+      "id": "Irkutsk-Krasnoyarsk-2",
+      "city1": "Irkutsk",
+      "city2": "Krasnoyarsk",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Irkutsk-Ulan_Bator-1",
+      "city1": "Irkutsk",
+      "city2": "Ulan Bator",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Karachi-Rawalpindi-1",
+      "city1": "Karachi",
+      "city2": "Rawalpindi",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Karachi-Samarkand-1",
+      "city1": "Karachi",
+      "city2": "Samarkand",
+      "length": 4,
+      "cost": "4W",
+      "tunnel": false
+    },
+    {
+      "id": "Karachi-Shiraz-1",
+      "city1": "Karachi",
+      "city2": "Shiraz",
+      "length": 2,
+      "cost": "2P",
+      "tunnel": false
+    },
+    {
+      "id": "Karachi-Shiraz-2",
+      "city1": "Karachi",
+      "city2": "Shiraz",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Kathmandu-Mandalay-1",
+      "city1": "Kathmandu",
+      "city2": "Mandalay",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Kathmandu-Rawalpindi-1",
+      "city1": "Kathmandu",
+      "city2": "Rawalpindi",
+      "length": 3,
+      "cost": "3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Khabarovsk-Peking-1",
+      "city1": "Khabarovsk",
+      "city2": "Peking",
+      "length": 5,
+      "cost": "5B",
+      "tunnel": false
+    },
+    {
+      "id": "Khabarovsk-Vladivostok-1",
+      "city1": "Khabarovsk",
+      "city2": "Vladivostok",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Khabarovsk-Vladivostok-2",
+      "city1": "Khabarovsk",
+      "city2": "Vladivostok",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Kobe-Seoul-1",
+      "city1": "Kobe",
+      "city2": "Seoul",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Kobe-Shanghai-1",
+      "city1": "Kobe",
+      "city2": "Shanghai",
+      "length": 4,
+      "cost": "1L+3O",
+      "tunnel": false
+    },
+    {
+      "id": "Kobe-Taipei-1",
+      "city1": "Kobe",
+      "city2": "Taipei",
+      "length": 5,
+      "cost": "1L+4U",
+      "tunnel": false
+    },
+    {
+      "id": "Kobe-Taipei-2",
+      "city1": "Kobe",
+      "city2": "Taipei",
+      "length": 5,
+      "cost": "1L+4W",
+      "tunnel": false
+    },
+    {
+      "id": "Krasnoyarsk-Omsk-1",
+      "city1": "Krasnoyarsk",
+      "city2": "Omsk",
+      "length": 3,
+      "cost": "3P",
+      "tunnel": false
+    },
+    {
+      "id": "Krasnoyarsk-Omsk-2",
+      "city1": "Krasnoyarsk",
+      "city2": "Omsk",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Lhasa-Mandalay-1",
+      "city1": "Lhasa",
+      "city2": "Mandalay",
+      "length": 2,
+      "cost": "2B",
+      "tunnel": false
+    },
+    {
+      "id": "Lhasa-Xi'an-1",
+      "city1": "Lhasa",
+      "city2": "Xi'an",
+      "length": 4,
+      "cost": "4U",
+      "tunnel": false
+    },
+    {
+      "id": "Macau-Shanghai-1",
+      "city1": "Macau",
+      "city2": "Shanghai",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Macau-Taipei-1",
+      "city1": "Macau",
+      "city2": "Taipei",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Macau-Xi'an-1",
+      "city1": "Macau",
+      "city2": "Xi'an",
+      "length": 3,
+      "cost": "3G",
+      "tunnel": false
+    },
+    {
+      "id": "Macau-Xi'an-2",
+      "city1": "Macau",
+      "city2": "Xi'an",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Mandalay-Rangoon-1",
+      "city1": "Mandalay",
+      "city2": "Rangoon",
+      "length": 1,
+      "cost": "1X",
+      "tunnel": false
+    },
+    {
+      "id": "Mandalay-Xi'an-1",
+      "city1": "Mandalay",
+      "city2": "Xi'an",
+      "length": 4,
+      "cost": "4P",
+      "tunnel": false
+    },
+    {
+      "id": "Mecca-Shiraz-1",
+      "city1": "Mecca",
+      "city2": "Shiraz",
+      "length": 4,
+      "cost": "1L+3Y",
+      "tunnel": false
+    },
+    {
+      "id": "Moscow-Perm-1",
+      "city1": "Moscow",
+      "city2": "Perm",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Moscow-Perm-2",
+      "city1": "Moscow",
+      "city2": "Perm",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Omsk-Perm-1",
+      "city1": "Omsk",
+      "city2": "Perm",
+      "length": 3,
+      "cost": "3W",
+      "tunnel": false
+    },
+    {
+      "id": "Omsk-Perm-2",
+      "city1": "Omsk",
+      "city2": "Perm",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Omsk-Samarkand-1",
+      "city1": "Omsk",
+      "city2": "Samarkand",
+      "length": 4,
+      "cost": "4G",
+      "tunnel": false
+    },
+    {
+      "id": "Peking-Seoul-1",
+      "city1": "Peking",
+      "city2": "Seoul",
+      "length": 3,
+      "cost": "3X",
+      "tunnel": false
+    },
+    {
+      "id": "Peking-Shanghai-1",
+      "city1": "Peking",
+      "city2": "Shanghai",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Peking-Shanghai-2",
+      "city1": "Peking",
+      "city2": "Shanghai",
+      "length": 2,
+      "cost": "2Y",
+      "tunnel": false
+    },
+    {
+      "id": "Peking-Ulan_Bator-1",
+      "city1": "Peking",
+      "city2": "Ulan Bator",
+      "length": 3,
+      "cost": "3O",
+      "tunnel": false
+    },
+    {
+      "id": "Peking-Ulan_Bator-2",
+      "city1": "Peking",
+      "city2": "Ulan Bator",
+      "length": 3,
+      "cost": "3R",
+      "tunnel": false
+    },
+    {
+      "id": "Peking-Xi'an-1",
+      "city1": "Peking",
+      "city2": "Xi'an",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Peking-Xi'an-2",
+      "city1": "Peking",
+      "city2": "Xi'an",
+      "length": 2,
+      "cost": "2X",
+      "tunnel": false
+    },
+    {
+      "id": "Rawalpindi-Samarkand-1",
+      "city1": "Rawalpindi",
+      "city2": "Samarkand",
+      "length": 2,
+      "cost": "2U",
+      "tunnel": false
+    },
+    {
+      "id": "Saigon-Singapore-1",
+      "city1": "Saigon",
+      "city2": "Singapore",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Samarkand-Tehran-1",
+      "city1": "Samarkand",
+      "city2": "Tehran",
+      "length": 3,
+      "cost": "3B",
+      "tunnel": false
+    },
+    {
+      "id": "Seoul-Vladivostok-1",
+      "city1": "Seoul",
+      "city2": "Vladivostok",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Shanghai-Taipei-1",
+      "city1": "Shanghai",
+      "city2": "Taipei",
+      "length": 2,
+      "cost": "1L+1X",
+      "tunnel": false
+    },
+    {
+      "id": "Shiraz-Tehran-1",
+      "city1": "Shiraz",
+      "city2": "Tehran",
+      "length": 2,
+      "cost": "2G",
+      "tunnel": false
+    },
+    {
+      "id": "Shiraz-Tehran-2",
+      "city1": "Shiraz",
+      "city2": "Tehran",
+      "length": 2,
+      "cost": "2W",
+      "tunnel": false
+    },
+    {
+      "id": "Tbilisi-Tehran-1",
+      "city1": "Tbilisi",
+      "city2": "Tehran",
+      "length": 2,
+      "cost": "2O",
+      "tunnel": false
+    },
+    {
+      "id": "Tbilisi-Tehran-2",
+      "city1": "Tbilisi",
+      "city2": "Tehran",
+      "length": 2,
+      "cost": "2R",
+      "tunnel": false
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t001",
+      "city1": "Astrakhan",
+      "city2": "Hanoi",
+      "value": 18
+    },
+    {
+      "id": "t002",
+      "city1": "Khabarovsk",
+      "city2": "Karachi",
+      "value": 17
+    },
+    {
+      "id": "t003",
+      "city1": "Krasnoyarsk",
+      "city2": "Singapore",
+      "value": 17
+    },
+    {
+      "id": "t004",
+      "city1": "Ankara",
+      "city2": "Colombo",
+      "value": 18
+    },
+    {
+      "id": "t005",
+      "city1": "Omsk",
+      "city2": "Kobe",
+      "value": 16
+    },
+    {
+      "id": "t006",
+      "city1": "Moscow",
+      "city2": "Calcutta",
+      "value": 16
+    },
+    {
+      "id": "t007",
+      "city1": "Astrakhan",
+      "city2": "Karachi",
+      "value": 10
+    },
+    {
+      "id": "t008",
+      "city1": "Dihua",
+      "city2": "Mandalay",
+      "value": 10
+    },
+    {
+      "id": "t009",
+      "city1": "Dihua",
+      "city2": "Seoul",
+      "value": 9
+    },
+    {
+      "id": "t010",
+      "city1": "Irkutsk",
+      "city2": "Dihua",
+      "value": 6
+    },
+    {
+      "id": "t011",
+      "city1": "Irkutsk",
+      "city2": "Khabarovsk",
+      "value": 7
+    },
+    {
+      "id": "t012",
+      "city1": "Kathmandu",
+      "city2": "Calcutta",
+      "value": 5
+    },
+    {
+      "id": "t013",
+      "city1": "Kobe",
+      "city2": "Macau",
+      "value": 7
+    },
+    {
+      "id": "t014",
+      "city1": "Macau",
+      "city2": "Singapore",
+      "value": 6
+    },
+    {
+      "id": "t015",
+      "city1": "Xi'an",
+      "city2": "Taipei",
+      "value": 5
+    },
+    {
+      "id": "t016",
+      "city1": "Moscow",
+      "city2": "Mecca",
+      "value": 10
+    },
+    {
+      "id": "t017",
+      "city1": "Lhasa",
+      "city2": "Bangkok",
+      "value": 7
+    },
+    {
+      "id": "t018",
+      "city1": "Krasnoyarsk",
+      "city2": "Samarkand",
+      "value": 8
+    },
+    {
+      "id": "t019",
+      "city1": "Chita",
+      "city2": "Shanghai",
+      "value": 8
+    },
+    {
+      "id": "t020",
+      "city1": "Krasnoyarsk",
+      "city2": "Peking",
+      "value": 9
+    },
+    {
+      "id": "t021",
+      "city1": "Xi'an",
+      "city2": "Bombay",
+      "value": 9
+    },
+    {
+      "id": "t022",
+      "city1": "Vladivostok",
+      "city2": "Lhasa",
+      "value": 12
+    },
+    {
+      "id": "t023",
+      "city1": "Ulan Bator",
+      "city2": "Vladivostok",
+      "value": 9
+    },
+    {
+      "id": "t024",
+      "city1": "Tehran",
+      "city2": "Kathmandu",
+      "value": 11
+    },
+    {
+      "id": "t025",
+      "city1": "Tbilisi",
+      "city2": "Shiraz",
+      "value": 7
+    },
+    {
+      "id": "t026",
+      "city1": "Moscow",
+      "city2": "Ankara",
+      "value": 7
+    },
+    {
+      "id": "t027",
+      "city1": "Omsk",
+      "city2": "Astrakhan",
+      "value": 6
+    },
+    {
+      "id": "t028",
+      "city1": "Omsk",
+      "city2": "Baghdad",
+      "value": 10
+    },
+    {
+      "id": "t029",
+      "city1": "Peking",
+      "city2": "Saigon",
+      "value": 9
+    },
+    {
+      "id": "t030",
+      "city1": "Perm",
+      "city2": "Irkutsk",
+      "value": 9
+    },
+    {
+      "id": "t031",
+      "city1": "Perm",
+      "city2": "Tehran",
+      "value": 6
+    },
+    {
+      "id": "t032",
+      "city1": "Rangoon",
+      "city2": "Colombo",
+      "value": 7
+    },
+    {
+      "id": "t033",
+      "city1": "Rawalpindi",
+      "city2": "Bombay",
+      "value": 5
+    },
+    {
+      "id": "t034",
+      "city1": "Samarkand",
+      "city2": "Agra",
+      "value": 6
+    },
+    {
+      "id": "t035",
+      "city1": "Samarkand",
+      "city2": "Mecca",
+      "value": 8
+    },
+    {
+      "id": "t036",
+      "city1": "Seoul",
+      "city2": "Hanoi",
+      "value": 9
+    }
+  ]
+}

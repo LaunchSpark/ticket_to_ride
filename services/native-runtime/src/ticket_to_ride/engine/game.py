@@ -40,6 +40,7 @@ class Game:
         self.turn_index = 0
         for p in players:
             p.attach(context, players)
+            p.pieces_remaining = dict(context.rules.pieces)
 
     def setup(self) -> None:
         """Deal starting hands and initial ticket offers to every seat."""
@@ -52,8 +53,8 @@ class Game:
         while not self._is_game_over():
             self.next_turn()
             self._score_game(False)
-        # Final round: once a player ends a turn with two trains or fewer,
-        # every player (including them) gets one last turn.
+        # Final round: once a player ends a turn at or below the endgame
+        # piece threshold, every player (including them) gets one last turn.
         for _ in range(len(self.players)):
             self.next_turn()
             self._score_game(False)
@@ -88,24 +89,58 @@ class Game:
         return GlobalPrivateView(self.context, self.players)
 
     def _is_game_over(self) -> bool:
-        """Check if any player has two or fewer trains remaining."""
-        return any(p.trains_remaining <= 2 for p in self.players)
+        """Check if any player is at or below the endgame pieces threshold."""
+        threshold = self.context.rules.endgame.trigger_pieces_remaining
+        return any(sum(p.pieces_remaining.values()) <= threshold for p in self.players)
+
+    @staticmethod
+    def _bonus_winners(
+        bonus_type: str,
+        map_graph: MapGraph,
+        completed_counts: Dict[str, int],
+    ) -> set[str]:
+        """Determine which player IDs earn the given endgame bonus."""
+        if bonus_type == "longest_path":
+            return {map_graph.longest_path_holder} if map_graph.longest_path_holder else set()
+        if bonus_type == "globetrotter":
+            best = max(completed_counts.values(), default=0)
+            if best < 1:
+                return set()
+            return {pid for pid, count in completed_counts.items() if count == best}
+        raise ValueError(f"Unknown endgame bonus type: {bonus_type!r}")
 
     def _score_game(self, penalize_incomplete_tickets: bool) -> None:
-        """Update scores based on routes and tickets after each turn."""
+        """Update scores and per-category score breakdowns after each turn."""
         map_graph = self.context.get_map()
+        rules = self.context.rules
+        score_table = rules.score_table
+
+        tickets_by_player = {}
+        completed_counts: Dict[str, int] = {}
+        for p in self.players:
+            tickets = p.get_tickets()
+            if tickets is None:
+                raise ValueError(f"Player {p.player_id} has no tickets (NoneType)")
+            tickets_by_player[p.player_id] = tickets
+            completed_counts[p.player_id] = sum(1 for t in tickets if t.is_completed)
+
+        bonus_awards = [
+            (
+                bonus.type,
+                bonus.points,
+                self._bonus_winners(bonus.type, map_graph, completed_counts),
+            )
+            for bonus in rules.endgame.bonuses
+        ]
+
         for p in self.players:
             # keep every player's flag current: a claim can take the bonus away
             p.has_longest_path = (map_graph.longest_path_holder == p.player_id)
-            # reference the score table to get score value
-            route_values = [
-                self.SCORE_TABLE[r.length]
+            route_score = sum(
+                score_table[r.length]
                 for r in map_graph.get_claimed_routes(p.player_id)
-            ]
-            tickets = p.get_tickets()
-
-            if tickets is None:
-                raise ValueError(f"Player {p.player_id} has no tickets (NoneType)")
+            )
+            tickets = tickets_by_player[p.player_id]
 
             completed_ticket_values = [t.value for t in tickets if t.is_completed]
             # Impossible tickets count against the score as soon as they are
@@ -115,15 +150,19 @@ class Game:
                 t.value for t in tickets if not t.is_completed and not t.is_impossible
             ]
 
-            score = (
-                sum(route_values)
-                + (10 * p.has_longest_path)
-                + sum(completed_ticket_values)
-                - sum(impossible_ticket_values)
-            )
+            ticket_score = sum(completed_ticket_values) - sum(impossible_ticket_values)
             if penalize_incomplete_tickets:
-                score -= sum(pending_ticket_values)
-            self.context.set_score(p.player_id, score)
+                ticket_score -= sum(pending_ticket_values)
+
+            parts: Dict[str, int] = {
+                "routes": route_score,
+                "tickets": ticket_score,
+            }
+            for bonus_type, points, winners in bonus_awards:
+                parts[bonus_type] = points if p.player_id in winners else 0
+
+            self.context.score_parts[p.player_id] = parts
+            self.context.set_score(p.player_id, sum(parts.values()))
 
     def __repr__(self) -> str:
         return f"Game(turn={self.turn_index}, players={[p.player_id for p in self.players]})"

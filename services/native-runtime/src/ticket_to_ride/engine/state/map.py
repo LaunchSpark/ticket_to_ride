@@ -1,34 +1,23 @@
-import csv
+from __future__ import annotations
+
 import heapq
-from collections import Counter
+from collections.abc import Hashable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, List, Dict, Optional, Set, Tuple
 
 from ticket_to_ride.engine.state.costs import (
-    CostComponent, CostError, cost_to_str, parse_cost, synthesize_cost,
+    CostComponent, cost_to_str, parse_cost, synthesize_cost,
 )
-
-
-MAPS_DIR = Path(__file__).resolve().parents[6] / "operations" / "data" / "maps"
-DEFAULT_MAP_NAME = "classic"
-
-
-def available_maps() -> List[str]:
-    """Return the names of every map CSV available under the maps directory."""
-    return sorted(path.stem for path in MAPS_DIR.glob("*.csv"))
-
-
-def resolve_map_path(map_name: Optional[str]) -> Path:
-    """Resolve a map name to its CSV path, defaulting to the classic map."""
-    resolved_name = map_name or DEFAULT_MAP_NAME
-    direct = Path(resolved_name)
-    if direct.suffix == ".csv" and direct.exists():
-        return direct
-    map_path = MAPS_DIR / f"{resolved_name}.csv"
-    if not map_path.exists():
-        raise ValueError(f"Unknown map '{resolved_name}'. Available maps: {available_maps()}")
-    return map_path
+from ticket_to_ride.engine.state.map_bundle import (
+    CLASSIC_OPEN_LANES,
+    DEFAULT_MAP_NAME,
+    MAPS_DIR,
+    MapBundle,
+    available_maps,
+    load_bundle,
+    resolve_map_path,
+)
 
 class Route:
     city1: str
@@ -38,16 +27,17 @@ class Route:
     cost: 'Tuple[CostComponent, ...]'
     route_id: str
     route_label: str
+    group: 'str | None'
     claimed_by: 'str | None'
 
-    def __init__(self, city1: str, city2: str, length: int, color: str, route_id: str,
+    def __init__(self, city1: str, city2: str, length: int, color: 'str | None', route_id: str,
                  locomotives: int = 0, is_tunnel: bool = False,
-                 cost: 'Optional[Tuple[CostComponent, ...]]' = None):
+                 cost: 'Optional[Tuple[CostComponent, ...]]' = None,
+                 group: 'Optional[str]' = None):
         """Represent a single route on the map.
 
         `locomotives` (ferry minimum) and `is_tunnel` are carried from the
-        map data but not yet enforced by the engine — storing them now keeps
-        the schema ahead of the mechanics.
+        map data; `locomotives` is derived from `cost` (`L` component counts).
         """
         self.city1 = city1
         self.city2 = city2
@@ -63,16 +53,19 @@ class Route:
             for letter in component.concrete_options()
         )
         self.route_id = route_id
-        self.locomotives = locomotives
+        self.locomotives = sum(
+            component.count for component in self.cost if component.is_locomotive()
+        )
         self.is_tunnel = is_tunnel
+        self.group = group
         self.route_label = (
             f"{self.city1.replace(' ', '_')}-{self.city2.replace(' ', '_')}-"
             f"{self.color or cost_to_str(self.cost)}"
         )
         self.claimed_by = None
-        # Cities and length never change after load; cache the group key so
+        # Cities and group never change after load; cache the group key so
         # hot-loop claimability checks don't re-sort it on every call.
-        self._sibling_group_key = (tuple(sorted((city1, city2))), length)
+        self._sibling_group_key: Hashable = group or tuple(sorted((city1, city2)))
 
     def other_city(self, city: str) -> str:
         """Return the opposite endpoint of the route."""
@@ -82,7 +75,7 @@ class Route:
         """Return a set containing both connected cities."""
         return {self.city1, self.city2}
 
-    def sibling_group_key(self) -> tuple[tuple[str, str], int]:
+    def sibling_group_key(self) -> Hashable:
         return self._sibling_group_key
 
     def payment_colors(self) -> 'frozenset[str]':
@@ -118,8 +111,9 @@ def _route_claimable_by(
     claim_of: 'Callable[[Route], str | None]',
     player_id: Optional[str],
     player_count: int,
+    open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
 ) -> bool:
-    """The double-route claim rules, parameterized over where claims come from.
+    """The parallel-route claim rules, parameterized over where claims come from.
 
     `claim_of` abstracts the claim source so the same rules apply to the live
     board (route.claimed_by) and to reconstructed historical claims (a
@@ -130,10 +124,18 @@ def _route_claimable_by(
         return False
     if not siblings:
         return True
-    if player_id is not None and any(claim_of(sibling) == player_id for sibling in siblings):
+    limit = open_lanes.get(player_count)
+    if limit is not None and limit <= 0:
         return False
-    if player_count <= 3 and any(claim_of(sibling) is not None for sibling in siblings):
-        return False
+    claimed_siblings = 0
+    for sibling in siblings:
+        owner = claim_of(sibling)
+        if owner is not None:
+            if owner == player_id:
+                return False
+            claimed_siblings += 1
+            if limit is not None and claimed_siblings >= limit:
+                return False
     return True
 
 
@@ -152,6 +154,7 @@ class CulledMap:
     city_to_node: Dict[str, str]
     nodes: List[str]
     routes: List[Route]
+    groups: Dict[str, frozenset[str]] = field(default_factory=dict)
     # Built lazily by adjacency(); never passed to the constructor.
     _adjacency: 'Optional[Dict[str, List[Tuple[str, Route]]]]' = field(
         default=None, init=False, repr=False, compare=False)
@@ -179,25 +182,73 @@ class CulledMap:
         return self._adjacency
 
     def connected(self, city1: str, city2: str) -> bool:
-        """True if the two cities are already joined by the player's claims."""
-        return self.city_to_node[city1] == self.city_to_node[city2]
+        """True if the two endpoints (or any members of their groups) share a merged node."""
+        if not self.groups:
+            return self.city_to_node[city1] == self.city_to_node[city2]
+        group_a = self.groups.get(city1)
+        group_b = self.groups.get(city2)
+        if group_a is None and group_b is None:
+            return self.city_to_node[city1] == self.city_to_node[city2]
+        nodes_a = (
+            {self.city_to_node[m] for m in group_a if m in self.city_to_node}
+            if group_a is not None
+            else {self.city_to_node[city1]}
+        )
+        if group_b is None:
+            return self.city_to_node[city2] in nodes_a
+        return any(self.city_to_node[m] in nodes_a for m in group_b if m in self.city_to_node)
 
     def cheapest_connection(self, city1: str, city2: str) -> 'int | None':
-        """Fewest trains needed to connect two cities through claimable routes.
+        """Fewest trains needed to connect two endpoints through claimable routes.
 
         0 means already connected; None means impossible (cut off by other
         players' claims).
         """
-        start, goal = self.city_to_node[city1], self.city_to_node[city2]
-        if start == goal:
+        if not self.groups or (city1 not in self.groups and city2 not in self.groups):
+            start, goal = self.city_to_node[city1], self.city_to_node[city2]
+            if start == goal:
+                return 0
+
+            adjacency = self.adjacency()
+            best: Dict[str, int] = {start: 0}
+            frontier: List[Tuple[int, str]] = [(0, start)]
+            while frontier:
+                cost, node = heapq.heappop(frontier)
+                if node == goal:
+                    return cost
+                if cost > best.get(node, cost):
+                    continue
+                for neighbor, route in adjacency.get(node, []):
+                    next_cost = cost + route.length
+                    if next_cost < best.get(neighbor, next_cost + 1):
+                        best[neighbor] = next_cost
+                        heapq.heappush(frontier, (next_cost, neighbor))
+            return None
+
+        group_a = self.groups.get(city1)
+        group_b = self.groups.get(city2)
+        starts = (
+            {self.city_to_node[m] for m in group_a if m in self.city_to_node}
+            if group_a is not None
+            else {self.city_to_node[city1]}
+        )
+        goals = (
+            {self.city_to_node[m] for m in group_b if m in self.city_to_node}
+            if group_b is not None
+            else {self.city_to_node[city2]}
+        )
+        if not starts or not goals:
+            return None
+        if starts & goals:
             return 0
 
         adjacency = self.adjacency()
-        best: Dict[str, int] = {start: 0}
-        frontier: List[Tuple[int, str]] = [(0, start)]
+        best = {node: 0 for node in starts}
+        frontier = [(0, node) for node in sorted(starts)]
+        heapq.heapify(frontier)
         while frontier:
             cost, node = heapq.heappop(frontier)
-            if node == goal:
+            if node in goals:
                 return cost
             if cost > best.get(node, cost):
                 continue
@@ -208,13 +259,85 @@ class CulledMap:
                     heapq.heappush(frontier, (next_cost, neighbor))
         return None
 
+    def _distances_to(self, start: str, targets: Set[str]) -> Dict[str, int]:
+        """Shortest-path distances from `start` until all `targets` settle."""
+        adjacency = self.adjacency()
+        remaining = set(targets)
+        best: Dict[str, int] = {start: 0}
+        frontier: List[Tuple[int, str]] = [(0, start)]
+        while frontier:
+            cost, node = heapq.heappop(frontier)
+            if cost > best.get(node, cost):
+                continue
+            if node in remaining:
+                remaining.discard(node)
+                if not remaining:
+                    break
+            for neighbor, route in adjacency.get(node, []):
+                next_cost = cost + route.length
+                if next_cost < best.get(neighbor, next_cost + 1):
+                    best[neighbor] = next_cost
+                    heapq.heappush(frontier, (next_cost, neighbor))
+        return best
+
+    def closest_pair(self, a: str, b: str) -> 'Optional[Tuple[str, str]]':
+        """Return the concrete member pair with lowest cheapest_connection, ties broken by sorted name."""
+        if not self.groups or (a not in self.groups and b not in self.groups):
+            return (a, b) if self.cheapest_connection(a, b) is not None else None
+
+        members_a = (
+            sorted(m for m in self.groups[a] if m in self.city_to_node)
+            if a in self.groups
+            else [a]
+        )
+        members_b = (
+            sorted(m for m in self.groups[b] if m in self.city_to_node)
+            if b in self.groups
+            else [b]
+        )
+        if not members_a or not members_b:
+            return None
+
+        nodes_b_set = {self.city_to_node[mb] for mb in members_b}
+        for ma in members_a:
+            na = self.city_to_node[ma]
+            if na in nodes_b_set:
+                for mb in members_b:
+                    if self.city_to_node[mb] == na:
+                        return (ma, mb)
+
+        unique_a = sorted({self.city_to_node[ma] for ma in members_a})
+        unique_b = sorted({self.city_to_node[mb] for mb in members_b})
+        if len(unique_a) <= len(unique_b):
+            target_set = set(unique_b)
+            dists_by_a = {na: self._distances_to(na, target_set) for na in unique_a}
+            cost_fn = lambda na, nb: dists_by_a[na].get(nb)
+        else:
+            target_set = set(unique_a)
+            dists_by_b = {nb: self._distances_to(nb, target_set) for nb in unique_b}
+            cost_fn = lambda na, nb: dists_by_b[nb].get(na)
+
+        best_cost: Optional[int] = None
+        best_pair: Optional[Tuple[str, str]] = None
+        for ma in members_a:
+            na = self.city_to_node[ma]
+            for mb in members_b:
+                nb = self.city_to_node[mb]
+                cost = cost_fn(na, nb)
+                if cost is not None and (best_cost is None or cost < best_cost):
+                    best_cost = cost
+                    best_pair = (ma, mb)
+        return best_pair
+
 
 def contract_map(
     routes: List[Route],
     player_count: int,
     claimed_by: 'Dict[str, str | None]',
     player_id: str,
-    siblings_by_key: 'Optional[Dict[tuple, List[Route]]]' = None,
+    siblings_by_key: 'Optional[Dict[Hashable, List[Route]]]' = None,
+    open_lanes: Mapping[int, int] = CLASSIC_OPEN_LANES,
+    endpoint_groups: Mapping[str, frozenset[str]] = {},
 ) -> CulledMap:
     """Build a player's culled map from an explicit claim assignment.
 
@@ -251,7 +374,9 @@ def contract_map(
     surviving: List[Route] = []
     for route in routes:
         siblings = [s for s in siblings_by_key[route.sibling_group_key()] if s is not route]
-        if not _route_claimable_by(route, siblings, claim_of, player_id, player_count):
+        if not _route_claimable_by(
+            route, siblings, claim_of, player_id, player_count, open_lanes=open_lanes
+        ):
             continue
         if city_to_node[route.city1] == city_to_node[route.city2]:
             continue  # self-loop inside the player's own network: no connectivity gained
@@ -262,18 +387,39 @@ def contract_map(
         city_to_node=city_to_node,
         nodes=sorted(node_by_root.values()),
         routes=surviving,
+        groups=dict(endpoint_groups),
     )
 
 
 class MapGraph:
-    def __init__(self, player_count: int = 4, map_name: Optional[str] = None):
-        """Load the map and prepare tracking of routes and paths."""
+    def __init__(
+        self,
+        player_count: int = 4,
+        map_name: Optional[str] = None,
+        bundle: Optional[MapBundle] = None,
+    ):
+        """Load the map bundle and prepare tracking of routes and paths."""
         self.player_count = player_count
         self.map_name = map_name or DEFAULT_MAP_NAME
+        self.bundle = bundle if bundle is not None else load_bundle(self.map_name)
+        self.rules = self.bundle.rules
+        self.endpoint_groups: Dict[str, frozenset[str]] = self.bundle.endpoint_groups()
+        self.lane_limit: Optional[int] = self.rules.lane_limit(player_count)
         self.longest_path_holder: str = ""
         self.longest_paths: Dict[str, int] = {}
-        self.routes: List[Route] = []
-        self._load_routes_from_csv(resolve_map_path(map_name))
+        self.routes: List[Route] = [
+            Route(
+                spec.city1,
+                spec.city2,
+                spec.length,
+                None,
+                spec.id,
+                is_tunnel=spec.tunnel,
+                cost=parse_cost(spec.cost, spec.length),
+                group=spec.group,
+            )
+            for spec in self.bundle.routes
+        ]
 
         #paths hold dicts that associate player_ids with a list comprised of tuples containing (sets of connected cities, longest path length)
         self.paths: 'Dict[str,List[tuple[set[str],int]]]' = {}
@@ -285,7 +431,7 @@ class MapGraph:
         # claimability checks are O(group) instead of scanning every route.
         self._route_set: Set[Route] = set(self.routes)
         self._routes_by_id: Dict[str, Route] = {route.route_id: route for route in self.routes}
-        self._siblings_by_key: Dict[tuple, List[Route]] = {}
+        self._siblings_by_key: Dict[Hashable, List[Route]] = {}
         for route in self.routes:
             self._siblings_by_key.setdefault(route.sibling_group_key(), []).append(route)
 
@@ -302,43 +448,6 @@ class MapGraph:
         self._claim_version: int = 0
         self._claimed_by: Dict[str, str] = {}
         self._culled_cache: Dict[str, Tuple[int, CulledMap]] = {}
-
-
-    def _load_routes_from_csv(self, csv_path: str | Path):
-        """Load all map routes from a CSV file.
-
-        Required columns: city1, city2, Distance, Color. Optional columns
-        extend the schema without breaking older map files: Locomotives
-        (ferry minimum, default 0) and Tunnel (default false).
-        """
-        route_group_counts: Counter[tuple[tuple[str, str], int]] = Counter()
-        with open(csv_path, newline='') as csvfile:
-            reader = csv.DictReader(csvfile)
-            for row in reader:
-                city1 = row["city1"]
-                city2 = row["city2"]
-                length = int(row["Distance"])
-                color = row["Color"]
-                locomotives = int(row.get("Locomotives") or 0)
-                is_tunnel = (row.get("Tunnel") or "").strip().lower() in {"1", "true", "yes"}
-                cost_spec = (row.get("Cost") or "").strip()
-                cost = None
-                if cost_spec:
-                    try:
-                        cost = parse_cost(cost_spec, length)
-                    except CostError as error:
-                        raise CostError(
-                            f"{Path(csv_path).name}: {city1}-{city2}: {error}"
-                        ) from error
-                route_key = (tuple(sorted((city1, city2))), length)
-                route_group_counts[route_key] += 1
-                route_index = route_group_counts[route_key]
-                route_id = f"{city1.replace(' ', '_')}-{city2.replace(' ', '_')}-{route_index}"
-
-                route = Route(city1, city2, length, color, route_id,
-                              locomotives=locomotives, is_tunnel=is_tunnel,
-                              cost=cost)
-                self.routes.append(route)
 
     def _build_adjacency(self, player_id=None) -> Dict[str, List[Route]]:
         """Generate adjacency lists used for path finding."""
@@ -358,7 +467,7 @@ class MapGraph:
         return self._routes_by_id[route_id]
 
     @property
-    def sibling_index(self) -> Dict[tuple, List[Route]]:
+    def sibling_index(self) -> Dict[Hashable, List[Route]]:
         """The prebuilt sibling-group index. Topology is immutable after
         load, so consumers may hold this reference for the whole game."""
         return self._siblings_by_key
@@ -376,6 +485,7 @@ class MapGraph:
             lambda candidate: candidate.claimed_by,
             player_id,
             self.player_count,
+            open_lanes=self.rules.open_lanes,
         )
 
     @property
@@ -397,10 +507,22 @@ class MapGraph:
         self._claim_version += 1
         self._claim_components.setdefault(player_id, _UnionFind()).union(route.city1, route.city2)
 
+    def resolve_endpoint(self, name: str) -> frozenset[str]:
+        """Return the concrete node IDs for a city or country group name."""
+        group = self.endpoint_groups.get(name)
+        return group if group is not None else frozenset((name,))
+
     def are_connected(self, player_id: str, city1: str, city2: str) -> bool:
-        """True if the player's claimed routes already join the two cities."""
+        """True if the player's claimed routes already join the two endpoints."""
         components = self._claim_components.get(player_id)
-        return components is not None and components.connected(city1, city2)
+        if components is None:
+            return False
+        if not self.endpoint_groups or (
+            city1 not in self.endpoint_groups and city2 not in self.endpoint_groups
+        ):
+            return components.connected(city1, city2)
+        roots1 = {components.find(c) for c in self.resolve_endpoint(city1)}
+        return any(components.find(c) in roots1 for c in self.resolve_endpoint(city2))
 
     def culled_map_for(self, player_id: str) -> CulledMap:
         """The player's contracted view of the current board (see contract_map).
@@ -415,6 +537,8 @@ class MapGraph:
         culled = contract_map(
             self.routes, self.player_count, self._claimed_by, player_id,
             siblings_by_key=self._siblings_by_key,
+            open_lanes=self.rules.open_lanes,
+            endpoint_groups=self.endpoint_groups,
         )
         self._culled_cache[player_id] = (self._claim_version, culled)
         return culled

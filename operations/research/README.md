@@ -59,8 +59,8 @@ opponents, deck counts, ticket offer), the legal action menu, the chosen
 action, and the outcome (final score / margin / won). Design rules:
 symbolic state first, tensors derived by versioned TensorBuilders later
 (`state_schema_version` dispatches); static map topology is referenced by
-`state.map_name` (operations/data/maps/<map>.csv now also carries
-Locomotives/Tunnel columns), never duplicated per row; the engine stays
+`state.map_name` (operations/data/maps/<map>.json carries the full map
+bundle), never duplicated per row; the engine stays
 ML-agnostic — the exporter only observes replays, so old records can be
 re-exported forever as feature schemas evolve.
 
