@@ -58,6 +58,64 @@
     "open_lanes": {
       "2": 1,
       "3": 1
+    },
+    "modules": {
+      "passengers": {
+        "colors": {
+          "red": 10,
+          "black": 10,
+          "green": 10,
+          "yellow": 10,
+          "blue": 10,
+          "white": 10
+        },
+        "city_slots": {
+          "Augsburg": 1,
+          "Berlin": 5,
+          "Bremen": 1,
+          "Bremerhaven": 1,
+          "Chemnitz": 1,
+          "Dortmund": 1,
+          "Dresden": 1,
+          "Dänemark": 1,
+          "Düsseldorf": 1,
+          "Emden": 1,
+          "Erfurt": 1,
+          "Frankfurt": 4,
+          "Frankreich": 1,
+          "Freiburg": 1,
+          "Hamburg": 4,
+          "Hannover": 1,
+          "Karlsruhe": 1,
+          "Kassel": 1,
+          "Kiel": 1,
+          "Koblenz": 1,
+          "Konstanz": 1,
+          "Köln": 4,
+          "Leipzig": 3,
+          "Lindau": 1,
+          "Magdeburg": 1,
+          "Mainz": 1,
+          "Mannheim": 1,
+          "München": 4,
+          "Münster": 1,
+          "Niederlande": 1,
+          "Nürnberg": 1,
+          "Regensburg": 1,
+          "Rostock": 1,
+          "Saarbrücken": 1,
+          "Schweiz": 1,
+          "Schwerin": 1,
+          "Stuttgart": 3,
+          "Ulm": 1,
+          "Würzburg": 1
+        },
+        "rank_points": [
+          20,
+          10
+        ],
+        "tie_rule": "skip"
+      }
     }
   },
   "nodes": [

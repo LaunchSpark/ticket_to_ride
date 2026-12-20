@@ -19,7 +19,9 @@ with app.setup:
         DrawTickets,
         KeepTickets,
         PayTunnel,
+        TakePassenger,
     )
+    from ticket_to_ride.engine.modules.passengers import passenger_points
     from ticket_to_ride.engine.state.map import Route
     from ticket_to_ride.engine.state.decks import DestinationTicket
 
@@ -51,7 +53,7 @@ class QualifierBot(ActionBot):
     """
 
     META = BOT_META
-    SUPPORTED_MODULES = frozenset({"country_tickets", "tunnels"})
+    SUPPORTED_MODULES = frozenset({"country_tickets", "tunnels", "passengers"})
 
     _CARD_COLORS = ["R", "B", "U", "G", "O", "P", "W", "Y"]
     # A third offered ticket rides along if it costs less than this many
@@ -76,6 +78,8 @@ class QualifierBot(ActionBot):
     def act(self, view, legal_actions):
         if view.decision == "tunnel_surcharge":
             return self._tunnel_action(legal_actions)
+        if view.decision == "passenger_pickup":
+            return self._passenger_action(view, legal_actions)
         self._prime_view(view)
         if view.decision == "keep_tickets":
             return self._keep_action(view, legal_actions)
@@ -89,6 +93,36 @@ class QualifierBot(ActionBot):
             if isinstance(action, PayTunnel):
                 return action
         return AbortTunnel()
+
+    @staticmethod
+    def _passenger_action(view, legal_actions):
+        candidates = sorted(
+            (a for a in legal_actions if isinstance(a, TakePassenger)),
+            key=lambda a: a.color,
+        )
+        if not candidates:
+            return legal_actions[0]
+        pub = view.module_public.get("passengers") or {}
+        held = pub.get("held") or {}
+        cfg = view.rules.modules.get("passengers")
+        if cfg is None:
+            return candidates[0]
+        player_id = view.player_id
+        before = passenger_points(held, cfg.rank_points, cfg.tie_rule).get(player_id, 0)
+        best_action = candidates[0]
+        best_gain = None
+        for action in candidates:
+            simulated = {pid: dict(counts) for pid, counts in held.items()}
+            own = simulated.setdefault(player_id, {})
+            own[action.color] = own.get(action.color, 0) + 1
+            after = passenger_points(simulated, cfg.rank_points, cfg.tie_rule).get(
+                player_id, 0
+            )
+            gain = after - before
+            if best_gain is None or gain > best_gain:
+                best_gain = gain
+                best_action = action
+        return best_action
 
     def _culled(self):
         return self._view.culled_map()

@@ -96,7 +96,8 @@ class CapabilityGatingTests(unittest.TestCase):
         self.assertEqual(BaseBot.SUPPORTED_MODULES, frozenset())
         self.assertEqual(RandomBot.SUPPORTED_MODULES, frozenset())
         self.assertEqual(
-            QualifierBot.SUPPORTED_MODULES, frozenset({"country_tickets", "tunnels"})
+            QualifierBot.SUPPORTED_MODULES,
+            frozenset({"country_tickets", "tunnels", "passengers"}),
         )
 
         switzerland = load_bundle("switzerland")

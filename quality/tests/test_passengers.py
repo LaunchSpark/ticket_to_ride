@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 from collections import Counter
+import importlib.util
 import json
 from pathlib import Path
 import random
 import sys
+from types import SimpleNamespace
 import unittest
 
 from pydantic import ValidationError
@@ -15,12 +17,13 @@ for extra in (REPO / "applications", REPO / "integrations"):
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
+from external.bots.qualifier_bot import QualifierBot
 from external.bots.random_bot import RandomBot
 from notebook_harness.game_runner import initialize_game
 from quality.tests.fixtures.bundles import raw_bundle
 from ticket_to_ride.engine.actions import ClaimRoute, TakePassenger
 from ticket_to_ride.engine.modules import ClaimResolution
-from ticket_to_ride.engine.modules.configs import BOT_SUPPORT_REQUIRED, MODULE_CONFIGS
+from ticket_to_ride.engine.modules.configs import BOT_SUPPORT_REQUIRED, MODULE_CONFIGS, PassengersConfig
 from ticket_to_ride.engine.modules.passengers import passenger_points
 from ticket_to_ride.engine.player import Player
 from ticket_to_ride.engine.replay import (
@@ -33,8 +36,14 @@ from ticket_to_ride.engine.replay import (
 from ticket_to_ride.engine.state.decks import TicketDeck, TrainCardDeck
 from ticket_to_ride.engine.state.game_context import GameContext
 from ticket_to_ride.engine.state.map import Route
-from ticket_to_ride.engine.state.map_bundle import MapBundle, MapBundleError, validate_bundle
+from ticket_to_ride.engine.state.map_bundle import MapBundle, MapBundleError, load_bundle, validate_bundle
 from ticket_to_ride.engine.state.views import GlobalPublicView, PlayerView
+
+_MAP_EVAL_SPEC = importlib.util.spec_from_file_location(
+    "map_eval", REPO / "operations" / "research" / "map_eval.py"
+)
+map_eval = importlib.util.module_from_spec(_MAP_EVAL_SPEC)
+_MAP_EVAL_SPEC.loader.exec_module(map_eval)
 
 CONFIG = {
     "colors": {"R": 3, "B": 3},
@@ -434,6 +443,83 @@ class PassengerReplayTests(unittest.TestCase):
             replayed.context.action_log,
             harness.game.context.action_log,
         )
+
+
+class QualifierPassengerSupportTests(unittest.TestCase):
+    def test_qualifier_picks_color_with_largest_gain(self):
+        bot = QualifierBot()
+        cfg = PassengersConfig(
+            colors={"R": 5, "B": 5},
+            city_slots={"A": 2},
+            rank_points=(20, 10),
+            tie_rule="dense",
+        )
+        view = SimpleNamespace(
+            player_id="me",
+            decision="passenger_pickup",
+            decision_info={"city": "A", "available": {"R": 1, "B": 1}},
+            module_public={
+                "passengers": {
+                    "cities": {"A": {"R": 1, "B": 1}},
+                    "held": {"me": {"R": 1}, "opp": {"R": 2, "B": 1}},
+                }
+            },
+            rules=SimpleNamespace(modules={"passengers": cfg}),
+        )
+        legal = [TakePassenger("A", "B"), TakePassenger("A", "R")]
+        # R: 1->2 ties for first, 10->20 (+10). B: 0->1 ties for first, 0->20 (+20).
+        self.assertEqual(bot.act(view, legal), TakePassenger("A", "B"))
+        # Order independence: even with R first in legal_actions, B wins on gain.
+        self.assertEqual(bot.act(view, list(reversed(legal))), TakePassenger("A", "B"))
+
+    def test_qualifier_breaks_passenger_ties_alphabetically(self):
+        bot = QualifierBot()
+        cfg = PassengersConfig(
+            colors={"red": 5, "blue": 5, "yellow": 5},
+            city_slots={"A": 3},
+            rank_points=(20, 10),
+            tie_rule="skip",
+        )
+        view = SimpleNamespace(
+            player_id="me",
+            decision="passenger_pickup",
+            decision_info={"city": "A", "available": {"yellow": 1, "red": 1, "blue": 1}},
+            module_public={
+                "passengers": {
+                    "cities": {"A": {"yellow": 1, "red": 1, "blue": 1}},
+                    "held": {"me": {}, "opp": {}},
+                }
+            },
+            rules=SimpleNamespace(modules={"passengers": cfg}),
+        )
+        legal = [
+            TakePassenger("A", "yellow"),
+            TakePassenger("A", "red"),
+            TakePassenger("A", "blue"),
+        ]
+        self.assertEqual(bot.act(view, legal), TakePassenger("A", "blue"))
+
+    def test_qualifier_finishes_germany_with_passengers(self):
+        harness = initialize_game(
+            [QualifierBot(), QualifierBot()],
+            map_name="germany",
+            seed=11,
+            enforce_capabilities=True,
+        )
+        harness.play()
+        held = harness.game.context.module_state["passengers"]["held"]
+        self.assertTrue(any(sum(c.values()) for c in held.values()))
+
+    def test_qualifier_plays_germany_with_passengers_ablated(self):
+        bundle = map_eval.bundle_without(load_bundle("germany"), {"passengers"})
+        harness = initialize_game(
+            [QualifierBot(), QualifierBot()],
+            bundle=bundle,
+            seed=11,
+            enforce_capabilities=True,
+        )
+        harness.play()
+        self.assertNotIn("passengers", harness.game.context.module_state)
 
 
 if __name__ == "__main__":
