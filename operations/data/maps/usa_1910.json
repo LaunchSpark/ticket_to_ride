@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official USA 1910 expansion configured for the Mega Game variant (all 69 tickets: 30 classic + 35 1910 + 4 Mystery Train; both Longest Path 10 and Globetrotter 15). Unmodeled: mid-game ticket draw of 4 keep >=1 (engine draws 3), plus alternate 1910 and Big Cities decks (in extras/usa_1910.json)."
   },
   "rules": {
     "score_table": {
@@ -17,9 +18,7 @@
       "3": 4,
       "4": 7,
       "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "6": 15
     },
     "pieces": {
       "train": 45
@@ -30,6 +29,10 @@
         {
           "type": "longest_path",
           "points": 10
+        },
+        {
+          "type": "globetrotter",
+          "points": 15
         }
       ]
     },
@@ -51,8 +54,8 @@
       }
     },
     "tickets": {
-      "deal": 3,
-      "initial_keep": 2,
+      "deal": 5,
+      "initial_keep": 3,
       "draw_keep": 1
     },
     "open_lanes": {

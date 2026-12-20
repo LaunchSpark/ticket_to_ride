@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official standalone Germany edition. Unmodeled: 55 short (3-11 pts) and 34 long (12-22 pts) ticket decks with player-declared draw mix, and 60 passenger meeples (20/10 pts for 1st/2nd majority per color)."
   },
   "rules": {
     "score_table": {
@@ -18,8 +19,7 @@
       "4": 7,
       "5": 10,
       "6": 15,
-      "7": 18,
-      "8": 21
+      "7": 18
     },
     "pieces": {
       "train": 45
@@ -28,8 +28,8 @@
       "trigger_pieces_remaining": 2,
       "bonuses": [
         {
-          "type": "longest_path",
-          "points": 10
+          "type": "globetrotter",
+          "points": 15
         }
       ]
     },
@@ -51,7 +51,7 @@
       }
     },
     "tickets": {
-      "deal": 3,
+      "deal": 4,
       "initial_keep": 2,
       "draw_keep": 1
     },

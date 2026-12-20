@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official standalone Northern Lights edition (114 train cards incl. 18 L). Unmodeled: 4 random endgame Bonus Cards drawn from 11 each game (no fixed Longest Path), triple routes allow 2 lanes at 3 players (double routes stay 1 lane at 2-3p), ferry substitution rules, and score track starting at 100."
   },
   "rules": {
     "score_table": {
@@ -16,22 +17,14 @@
       "2": 2,
       "3": 4,
       "4": 7,
-      "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "5": 10
     },
     "pieces": {
-      "train": 45
+      "train": 40
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -44,14 +37,14 @@
           "O": 12,
           "R": 12,
           "P": 12,
-          "L": 14
+          "L": 18
         },
         "market_size": 5,
         "mulligan_at_locomotives": 3
       }
     },
     "tickets": {
-      "deal": 3,
+      "deal": 4,
       "initial_keep": 2,
       "draw_keep": 1
     },
