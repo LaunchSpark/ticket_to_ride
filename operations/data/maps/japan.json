@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 7 (Japan). Unmodeled: 16 shared Shinkansen bullet trains usable by all players, contribution track end-game bonuses/penalties, and dual endgame trigger involving remaining bullet trains. No Longest Path bonus."
   },
   "rules": {
     "score_table": {
@@ -17,21 +18,14 @@
       "3": 4,
       "4": 7,
       "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "6": 15
     },
     "pieces": {
-      "train": 45
+      "train": 20
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -51,7 +45,7 @@
       }
     },
     "tickets": {
-      "deal": 3,
+      "deal": 4,
       "initial_keep": 2,
       "draw_keep": 1
     },

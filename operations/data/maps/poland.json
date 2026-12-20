@@ -5,10 +5,11 @@
     "name": "Poland",
     "players": {
       "min": 2,
-      "max": 5
+      "max": 4
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 6.5 (Poland). Unmodeled: 7 neighboring Country Card decks with descending values scored when linking >=2 foreign countries. Border country routes (incl. 3- and 4-lane groups) are open at all player counts, unlike internal double routes. No Longest Path bonus."
   },
   "rules": {
     "score_table": {
@@ -16,22 +17,14 @@
       "2": 2,
       "3": 4,
       "4": 7,
-      "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "5": 10
     },
     "pieces": {
-      "train": 45
+      "train": 35
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -51,7 +44,7 @@
       }
     },
     "tickets": {
-      "deal": 3,
+      "deal": 4,
       "initial_keep": 2,
       "draw_keep": 1
     },

@@ -5,10 +5,11 @@
     "name": "United Kingdom",
     "players": {
       "min": 2,
-      "max": 5
+      "max": 4
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 5 (United Kingdom; 116 train cards incl. 20 L). Unmodeled: Technology tree (start restricted to England, length 1-2, no ferries; spend locomotives to unlock regions, longer routes, and bonuses), starting hand 4 cards + 1 locomotive. No 3-locomotive market mulligan (represented by mulligan_at_locomotives=6). No Longest Path bonus."
   },
   "rules": {
     "score_table": {
@@ -18,21 +19,14 @@
       "4": 7,
       "5": 10,
       "6": 15,
-      "7": 18,
-      "8": 21,
       "10": 40
     },
     "pieces": {
-      "train": 45
+      "train": 35
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -45,20 +39,19 @@
           "O": 12,
           "R": 12,
           "P": 12,
-          "L": 14
+          "L": 20
         },
         "market_size": 5,
-        "mulligan_at_locomotives": 3
+        "mulligan_at_locomotives": 6
       }
     },
     "tickets": {
-      "deal": 3,
-      "initial_keep": 2,
+      "deal": 5,
+      "initial_keep": 3,
       "draw_keep": 1
     },
     "open_lanes": {
-      "2": 1,
-      "3": 1
+      "2": 1
     }
   },
   "nodes": [

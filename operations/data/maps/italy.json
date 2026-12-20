@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 7 (Italy). Unmodeled: 17 Regions network bonus (up to 56 pts for 15+ regions in one network), 10-card Ferry deck (each = 2 wave icons, max 2 held). Note: Svizzera is currently modeled as kind=city with 4 neighbors instead of non-transit country leaves. No Longest Path bonus."
   },
   "rules": {
     "score_table": {
@@ -18,20 +19,14 @@
       "4": 7,
       "5": 10,
       "6": 15,
-      "7": 18,
-      "8": 21
+      "7": 18
     },
     "pieces": {
       "train": 45
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -51,8 +46,8 @@
       }
     },
     "tickets": {
-      "deal": 3,
-      "initial_keep": 2,
+      "deal": 5,
+      "initial_keep": 3,
       "draw_keep": 1
     },
     "open_lanes": {

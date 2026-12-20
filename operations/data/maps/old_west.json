@@ -5,10 +5,11 @@
     "name": "Old West",
     "players": {
       "min": 2,
-      "max": 5
+      "max": 6
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 6 (Old West; 6th player needs extra trains). Unmodeled: Home City + 3 City Markers with network-connected expansion and city ownership scoring, optional Alvin the Alien (Roswell) module. Note: JSON has 42 tickets vs 50 stated in the rulebook (unverified gap)."
   },
   "rules": {
     "score_table": {
@@ -18,18 +19,17 @@
       "4": 7,
       "5": 10,
       "6": 15,
-      "7": 18,
-      "8": 21
+      "7": 18
     },
     "pieces": {
-      "train": 45
+      "train": 40
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
       "bonuses": [
         {
-          "type": "longest_path",
-          "points": 10
+          "type": "globetrotter",
+          "points": 15
         }
       ]
     },
@@ -51,8 +51,8 @@
       }
     },
     "tickets": {
-      "deal": 3,
-      "initial_keep": 2,
+      "deal": 5,
+      "initial_keep": 3,
       "draw_keep": 1
     },
     "open_lanes": {
