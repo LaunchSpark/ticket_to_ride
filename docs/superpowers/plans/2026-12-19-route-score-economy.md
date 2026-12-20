@@ -13,7 +13,7 @@
 ## Changes since the plan was written (2026-12-20)
 
 - **The refactor is done.** Nothing blocks Task 5.
-- **Official bundle decks are placeholders.** `convert_maps.py` `_build_rules` stamps the classic 110-card deck on all 19 bundles. Their score tables (including the published 7:18, 8:21, 9:27, 10:40) stay explicit, and no task here compares them to derived tables.
+- **Official bundle decks were placeholders when this plan was written** (since fixed for most maps by the map-data audit merged on 2026-12-20). `convert_maps.py` `_build_rules` stamps the classic 110-card deck on all 19 bundles. Their score tables (including the published 7:18, 8:21, 9:27, 10:40) stay explicit, and no task here compares them to derived tables.
 - **Calibration range is documented** at `#calibration-range`. Real London (44 cards, 2-card hand, 17 buses) is outside it. Starting hand and pieces are not model inputs. `derive_score_table`'s docstring must say so and link the anchor. No code refuses decks outside the range.
 - **Engine commit `2366e3d`** (discards recycle under the draw pile, never shuffled in) postdates the sweeps. Task 5 adds a check: classic forced length-10 dedicated cost against `isolated_route_cost`. A gap over 10% is reported in the README, and `derived-v1` stays unchanged. A new fit would be `derived-v2`.
 - **A Phase 3 economy-modules plan (several decks, route modes) is being written in parallel** and may also edit `Rules`. `derived-v1` covers the `train` deck only. Task 2 keeps its change inside `Rules` to one field and one validator so a later rebase is easy.

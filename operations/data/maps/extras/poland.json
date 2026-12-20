@@ -1,0 +1,34 @@
+{
+  "map_id": "poland",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 4,
+    "initial_ticket_min_keep": 2,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "open_lanes_override": {
+    "border_routes": "always_open_all_player_counts",
+    "internal_double_routes": {
+      "2": 1,
+      "3": 1,
+      "4": 2
+    },
+    "note": "All 6 triple/quadruple route groups are border country routes."
+  },
+  "mechanics": [
+    {
+      "id": "country_card_decks",
+      "summary": "7 neighboring countries have descending-value bonus card decks. Connecting >=2 foreign countries lets players draw top cards from connected countries (race mechanic; replaces Longest Path)."
+    },
+    {
+      "id": "per_group_open_lanes",
+      "summary": "Border routes to neighboring countries remain open at all player counts while internal double routes lock at 2-3 players."
+    }
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://geeksundergrace.com/"
+  ]
+}

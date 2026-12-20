@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 8 (South Korea). Unmodeled: Province Mat regional scoring (optional over-building to take higher slots) and 3 Express Train cards (+1/+2/+3) per player boosting draws or province placement. No Longest Path bonus."
   },
   "rules": {
     "score_table": {
@@ -17,21 +18,14 @@
       "3": 4,
       "4": 7,
       "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "6": 15
     },
     "pieces": {
       "train": 45
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -52,7 +46,8 @@
     },
     "tickets": {
       "deal": 3,
-      "initial_keep": 2,
+      "initial_deal": 6,
+      "initial_keep": 4,
       "draw_keep": 1
     },
     "open_lanes": {

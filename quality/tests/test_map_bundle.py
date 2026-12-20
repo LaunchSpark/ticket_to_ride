@@ -53,6 +53,8 @@ class MapBundleSchemaTests(unittest.TestCase):
         self.assertEqual(rules.decks["train"].mulligan_at_locomotives, 3)
         self.assertEqual(rules.tickets.deal, 3)
         self.assertEqual(rules.tickets.initial_keep, 2)
+        self.assertIsNone(rules.tickets.initial_deal)
+        self.assertEqual(rules.tickets.setup_deal, 3)
         self.assertEqual(rules.tickets.draw_keep, 1)
         self.assertEqual(rules.open_lanes, CLASSIC_OPEN_LANES)
         self.assertEqual(rules.lane_limit(2), 1)
@@ -137,6 +139,15 @@ class MapBundleSchemaTests(unittest.TestCase):
         r2 = Rules(score_table={3: 4, 2: 2, 1: 1})
         self.assertEqual(r1.fingerprint(), r2.fingerprint())
         self.assertEqual(len(r1.fingerprint()), 12)
+
+    def test_unset_optional_rules_keep_fingerprints_stable(self):
+        # Values recorded before TicketRules.initial_deal existed; saved game
+        # records carry these, so an unset optional field must not move them.
+        self.assertEqual(load_bundle("classic").rules.fingerprint(), "d701097d94ac")
+        self.assertEqual(load_bundle("europe").rules.fingerprint(), "fc39b4e45a58")
+        self.assertNotEqual(
+            Rules(tickets={"initial_deal": 4}).fingerprint(), Rules().fingerprint()
+        )
 
 
 class MapBundleValidationTests(unittest.TestCase):

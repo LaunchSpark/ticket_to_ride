@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Rails & Sails (Great Lakes). Unmodeled: dual train+ship pools (choose 50 combined from 33 trains + 32 ships; mapped to train=50), 60-card Ship deck (24 single + 36 double), 3 Harbors per player (20/30/40 pts, -4 unused), 3T+7S starting hand, mid-game ticket draw 4 keep >=1, and 2 final turns after trigger (<=6 combined pieces). No Longest Path."
   },
   "rules": {
     "score_table": {
@@ -23,37 +24,31 @@
       "9": 27
     },
     "pieces": {
-      "train": 45
+      "train": 50
     },
     "endgame": {
-      "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "trigger_pieces_remaining": 6,
+      "bonuses": []
     },
     "decks": {
       "train": {
         "counts": {
-          "W": 12,
-          "B": 12,
-          "U": 12,
-          "G": 12,
-          "Y": 12,
-          "O": 12,
-          "R": 12,
-          "P": 12,
+          "B": 11,
+          "G": 11,
+          "P": 11,
+          "R": 11,
+          "W": 11,
+          "Y": 11,
           "L": 14
         },
-        "market_size": 5,
+        "market_size": 6,
         "mulligan_at_locomotives": 3
       }
     },
     "tickets": {
-      "deal": 3,
-      "initial_keep": 2,
+      "deal": 4,
+      "initial_deal": 5,
+      "initial_keep": 3,
       "draw_keep": 1
     },
     "open_lanes": {

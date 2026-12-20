@@ -331,5 +331,30 @@ class MapRulesDeckAndTicketTests(unittest.TestCase):
         self.assertEqual(len(ticket_deck), 3)
         self.assertNotIn(DrawTickets(), legal_turn_actions(players[0]))
 
+    def test_initial_deal_overrides_setup_offer_only(self):
+        tickets = [("A", "C", i) for i in range(1, 13)]
+        path = write_bundle(
+            [("A", "B", 1, "1R"), ("B", "C", 2, "2X")],
+            tickets=tickets,
+            rules={"tickets": {"deal": 3, "initial_deal": 5, "initial_keep": 2, "draw_keep": 1}},
+        )
+        context = GameContext(["p0", "p1"], map_name=str(path), seed=7)
+        bot0 = _RecordingTicketBot(draw_on_turn=True)
+        bot1 = _RecordingTicketBot(draw_on_turn=False)
+        players = [
+            Player("p0", bot0, "p0", "red"),
+            Player("p1", bot1, "p1", "blue"),
+        ]
+        game = Game(context, players, logger=_NullLogger(), round_number=0)
+        game.setup()
+        setup_offer, setup_legal = bot0.keep_records[0]
+        self.assertEqual(len(setup_offer), 5)
+        self.assertEqual(min(len(a.indices) for a in setup_legal), 2)
+
+        game.next_turn()
+        draw_offer, draw_legal = bot0.keep_records[1]
+        self.assertEqual(len(draw_offer), 3)
+        self.assertEqual(min(len(a.indices) for a in draw_legal), 1)
+
 
 

@@ -1,0 +1,39 @@
+{
+  "map_id": "italy",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 5,
+    "initial_ticket_min_keep": 3,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "decks": {
+    "ferry": {
+      "count": 10,
+      "value": "2 wave icons each (ferry-only)",
+      "hand_limit": 2
+    }
+  },
+  "mechanics": [
+    {
+      "id": "regions_bonus",
+      "summary": "17 named Italian regions; endgame bonus awards escalating points for regions connected inside a single continuous network (up to 56 pts for 15+ regions; separate networks scored separately)."
+    },
+    {
+      "id": "ferry_deck",
+      "summary": "Separate 10-card Ferry deck; draw 1 Ferry card as a full turn (max 2 held), worth 2 wave icons on ferry routes only."
+    },
+    {
+      "id": "topology_issue_svizzera",
+      "summary": "Svizzera is currently a kind=city node connected to 4 cities (Bergamo, Bolzano, Milano, Torino), allowing illegal transit in current graph. Officially foreign countries are dead-end border leaves (like Austria)."
+    }
+  ],
+  "unverified": [
+    "City-to-region membership table for all 17 regions not included."
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Italy"
+  ]
+}

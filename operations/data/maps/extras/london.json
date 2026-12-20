@@ -1,0 +1,48 @@
+{
+  "map_id": "london",
+  "schema_version": 1,
+  "pieces": {
+    "bus": 17
+  },
+  "setup": {
+    "starting_hand": 2,
+    "initial_ticket_deal": 2,
+    "initial_ticket_min_keep": 1,
+    "draw_ticket_deal": 2,
+    "draw_ticket_min_keep": 1
+  },
+  "deck_notes": {
+    "total": 44,
+    "colors": {
+      "B": 6,
+      "G": 6,
+      "O": 6,
+      "P": 6,
+      "U": 6,
+      "Y": 6,
+      "L": 8
+    },
+    "note": "No Red or White cards; wilds are rainbow double-decker buses."
+  },
+  "mechanics": [
+    {
+      "id": "districts",
+      "summary": "Numbered colored District groups on map cities; connecting all locations in a district with a continuous bus path scores that district's numeric value (replaces Longest Path)."
+    },
+    {
+      "id": "draw_ticket_deal_2",
+      "summary": "Mid-game Draw Destination Tickets deals 2 cards (keep >=1); current engine draws 3."
+    },
+    {
+      "id": "starting_hand_2",
+      "summary": "Players start with 2 transportation cards instead of 4."
+    }
+  ],
+  "unverified": [
+    "Exact city-to-district membership table (1..5 numbered zones) not included in base JSON topology."
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://www.boardgamequest.com/"
+  ]
+}

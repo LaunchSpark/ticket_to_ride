@@ -82,13 +82,23 @@ class EndgameRules(BaseModel):
 
 
 class TicketRules(BaseModel):
-    """Destination ticket deal and keep counts."""
+    """Destination ticket deal and keep counts.
+
+    `deal` is the mid-game draw size; `initial_deal` is the setup offer size
+    and falls back to `deal` when unset.
+    """
 
     model_config = _STRICT_CONFIG
 
     deal: int = 3
+    initial_deal: int | None = None
     initial_keep: int = 2
     draw_keep: int = 1
+
+    @property
+    def setup_deal(self) -> int:
+        """Number of tickets offered to each player at setup."""
+        return self.deal if self.initial_deal is None else self.initial_deal
 
 
 class Rules(BaseModel):
@@ -178,12 +188,14 @@ class Rules(BaseModel):
     def fingerprint(self) -> str:
         """Return a 12-char hex digest of the canonicalized rules JSON.
 
-        Omits ``score_table_source`` when ``"explicit"`` so pre-existing maps
-        keep their original fingerprints for replay compatibility.
+        Unset optional fields (None) are excluded, and ``score_table_source``
+        is omitted when ``"explicit"``, so adding an optional rule field never
+        changes the fingerprint of bundles that don't use it and pre-existing
+        maps keep their fingerprints for replay compatibility.
 
         Docs: docs/research/route-scoring-economy.md#score-formula
         """
-        payload = json.loads(self.model_dump_json())
+        payload = json.loads(self.model_dump_json(exclude_none=True))
         if payload.get("score_table_source") == "explicit":
             payload.pop("score_table_source", None)
         canonical = json.dumps(

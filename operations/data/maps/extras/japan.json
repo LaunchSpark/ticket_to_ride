@@ -1,0 +1,33 @@
+{
+  "map_id": "japan",
+  "schema_version": 1,
+  "pieces": {
+    "train": 20,
+    "shared_bullet_trains": 16
+  },
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 4,
+    "initial_ticket_min_keep": 2,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "mechanics": [
+    {
+      "id": "shinkansen_bullet_trains",
+      "summary": "16 shared Bullet Train miniatures build grey Shinkansen routes usable by ALL players. Contribution track grants end-game bonuses to top contributors and penalties to lowest/non-contributors (replaces Longest Path)."
+    },
+    {
+      "id": "dual_endgame_trigger",
+      "summary": "Game end involves both player personal trains (<=2) and shared Bullet Train supply (<=2)."
+    }
+  ],
+  "unverified": [
+    "Exact per-player-count contribution bonus/penalty table not encoded.",
+    "Confirm which specific grey routes are marked as Shinkansen routes on the board."
+  ],
+  "sources": [
+    "https://www.daysofwonder.com/tickettoride/",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Japan"
+  ]
+}

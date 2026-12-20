@@ -145,11 +145,12 @@ because London's deck is cheaper to collect. Whether London's designers
 meant to pay more per turn, or the 2-card hand and short game offset it,
 has not been measured.
 
-The official bundles cannot test this yet. Every official bundle carries
-the classic 110-card deck, because `operations/tools/convert_maps.py`
-`_build_rules` stamps it on all of them, so their decks are not the
-published ones. Don't use them to check deck effects until their real
-decks are entered.
+The map-data audit ([`map-data-audit.md`](map-data-audit.md), 2026-12-20)
+entered most published decks and piece counts. London now carries its
+44-card deck and 17 buses; United Kingdom (116 cards, 20 wilds),
+Northern Lights (114) and both Rails & Sails maps (80) differ from the
+classic deck too. These are the first real checks of deck effects, but
+`meta.verified` is still false on them.
 
 ## Calibration data
 

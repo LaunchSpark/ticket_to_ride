@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 1 (Legendary Asia). Unmodeled: 6 long / 30 regular ticket split (deal 1 long + 3 regular, keep >=2), Mountain routes (discard extra trains to Mountain Crossing for +2 pts each), and Asian Explorer 10-pt bonus (most cities in one continuous network; replaces Longest Path)."
   },
   "rules": {
     "score_table": {
@@ -17,21 +18,14 @@
       "3": 4,
       "4": 7,
       "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "6": 15
     },
     "pieces": {
       "train": 45
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -52,6 +46,7 @@
     },
     "tickets": {
       "deal": 3,
+      "initial_deal": 4,
       "initial_keep": 2,
       "draw_keep": 1
     },

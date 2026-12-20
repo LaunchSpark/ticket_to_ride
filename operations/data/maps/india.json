@@ -5,10 +5,11 @@
     "name": "India",
     "players": {
       "min": 2,
-      "max": 5
+      "max": 4
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 2 (India). Unmodeled: Grand Tour / Mandala bonus for tickets connected by 2 edge-disjoint paths (1st-2nd: +5 each, 3rd-5th: +10 each, cap +40)."
   },
   "rules": {
     "score_table": {
@@ -18,7 +19,6 @@
       "4": 7,
       "5": 10,
       "6": 15,
-      "7": 18,
       "8": 21
     },
     "pieces": {
@@ -52,6 +52,7 @@
     },
     "tickets": {
       "deal": 3,
+      "initial_deal": 4,
       "initial_keep": 2,
       "draw_keep": 1
     },

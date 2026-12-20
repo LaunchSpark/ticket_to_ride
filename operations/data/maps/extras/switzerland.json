@@ -1,0 +1,171 @@
+{
+  "map_id": "switzerland",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 5,
+    "initial_ticket_min_keep": 2,
+    "discarded_tickets_destination": "removed_from_game",
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "variable_tickets": [
+    {
+      "id": "t035",
+      "city1": "Bern",
+      "city2": {
+        "country": "Österreich"
+      },
+      "flattened_value_in_json": 11,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t036",
+      "city1": "Chur",
+      "city2": {
+        "country": "France"
+      },
+      "flattened_value_in_json": 12,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t037",
+      "city1": "Lugano",
+      "city2": {
+        "country": "France"
+      },
+      "flattened_value_in_json": 14,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t038",
+      "city1": "Zürich",
+      "city2": {
+        "country": "Italia"
+      },
+      "flattened_value_in_json": 11,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t039",
+      "city1": {
+        "country": "Deutschland"
+      },
+      "city2": {
+        "country": "Italia"
+      },
+      "flattened_value_in_json": 13,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t040",
+      "city1": {
+        "country": "Deutschland"
+      },
+      "city2": {
+        "country": "Italia"
+      },
+      "flattened_value_in_json": 13,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t041",
+      "city1": {
+        "country": "France"
+      },
+      "city2": {
+        "country": "Österreich"
+      },
+      "flattened_value_in_json": 14,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t042",
+      "city1": {
+        "country": "France"
+      },
+      "city2": {
+        "country": "Österreich"
+      },
+      "flattened_value_in_json": 14,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t043",
+      "city1": {
+        "country": "Italia"
+      },
+      "city2": {
+        "country": "Deutschland"
+      },
+      "flattened_value_in_json": 13,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t044",
+      "city1": {
+        "country": "Italia"
+      },
+      "city2": {
+        "country": "Deutschland"
+      },
+      "flattened_value_in_json": 13,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t045",
+      "city1": {
+        "country": "Österreich"
+      },
+      "city2": {
+        "country": "France"
+      },
+      "flattened_value_in_json": 14,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    },
+    {
+      "id": "t046",
+      "city1": {
+        "country": "Österreich"
+      },
+      "city2": {
+        "country": "France"
+      },
+      "flattened_value_in_json": 14,
+      "options": null,
+      "status": "multi_value_table_unverified_from_primary_card_scan"
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "multi_value_country_tickets",
+      "summary": "12 country tickets (city-to-country & country-to-country) list multiple country targets with different point values. Score highest connected option, or penalize lowest value if none connected. Base JSON flattens each to a single endpoint and max value."
+    },
+    {
+      "id": "restricted_locomotives",
+      "summary": "Locomotives can ONLY be played on tunnel routes."
+    },
+    {
+      "id": "face_up_locomotive_single_draw",
+      "summary": "Drawing a face-up locomotive counts as 1 normal draw (player can draw 2 cards including 2 face-up locomotives). 3-locomotive market mulligan IS still active."
+    }
+  ],
+  "unverified": [
+    "Exact per-country point values on the 12 country destination ticket cards (e.g., t035-t046) were not copied verbatim from an official card scan and are left null rather than guessed."
+  ],
+  "sources": [
+    "https://www.orderofgamers.com/",
+    "https://tickettoride.fandom.com/wiki/List_of_Switzerland_Destination_Tickets"
+  ]
+}

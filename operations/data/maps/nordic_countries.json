@@ -5,10 +5,11 @@
     "name": "Nordic Countries",
     "players": {
       "min": 2,
-      "max": 5
+      "max": 3
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official standalone Nordic Countries edition (110 train cards incl. 14 L). Unmodeled: locomotives restricted to tunnels/ferries (except 9-space Murmansk-Lieksa), face-up locomotive counts as 1 normal draw, any 3 cards substitute for 1 locomotive on ferries, and unkept tickets removed from game. No 3-locomotive market mulligan (represented by mulligan_at_locomotives=6)."
   },
   "rules": {
     "score_table": {
@@ -18,18 +19,16 @@
       "4": 7,
       "5": 10,
       "6": 15,
-      "7": 18,
-      "8": 21,
       "9": 27
     },
     "pieces": {
-      "train": 45
+      "train": 40
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
       "bonuses": [
         {
-          "type": "longest_path",
+          "type": "globetrotter",
           "points": 10
         }
       ]
@@ -48,11 +47,12 @@
           "L": 14
         },
         "market_size": 5,
-        "mulligan_at_locomotives": 3
+        "mulligan_at_locomotives": 6
       }
     },
     "tickets": {
       "deal": 3,
+      "initial_deal": 5,
       "initial_keep": 2,
       "draw_keep": 1
     },

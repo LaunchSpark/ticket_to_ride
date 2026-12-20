@@ -119,10 +119,9 @@ uv run python operations/research/route_scoring/score_model.py --map path/to/bun
   makes it plan around it; its claim rates are not a fairness signal.
 * One table per map is calibrated on colored routes; grey routes are ~1 turn
   cheaper (a grey table is printed for reference).
-* London is still excluded from real-map runs. The harness now reads each
-  bundle's piece count (`trains_used` uses `bundle.rules.pieces["train"]`),
-  but the London bundle still gives 45 trains on 44 routes (the real game
-  has 17 buses), so its games hit the turn cap.
+* London can run again. The map-data audit (merged 2026-12-20) gave it
+  17 buses, and the harness reads each bundle's piece count. Real-map
+  runs still replace the bundle's deck with the sweep's DeckConfig.
 
 ## Files
 

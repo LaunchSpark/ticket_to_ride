@@ -8,7 +8,8 @@
       "max": 5
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 8 (Iberia). Unmodeled: 54 Festival cards mixed into the train deck, 1 Ticket Draft card triggering a second 6-pick-4 draft (no normal draw-tickets action), and set-collection festival scoring. Per official rules, Francia acts as a normal city. No Longest Path bonus."
   },
   "rules": {
     "score_table": {
@@ -16,22 +17,14 @@
       "2": 2,
       "3": 4,
       "4": 7,
-      "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "5": 10
     },
     "pieces": {
-      "train": 45
+      "train": 35
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
-      "bonuses": [
-        {
-          "type": "longest_path",
-          "points": 10
-        }
-      ]
+      "bonuses": []
     },
     "decks": {
       "train": {
@@ -52,7 +45,8 @@
     },
     "tickets": {
       "deal": 3,
-      "initial_keep": 2,
+      "initial_deal": 6,
+      "initial_keep": 4,
       "draw_keep": 1
     },
     "open_lanes": {

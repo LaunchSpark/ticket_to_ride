@@ -5,10 +5,11 @@
     "name": "Switzerland",
     "players": {
       "min": 2,
-      "max": 5
+      "max": 3
     },
     "source": "official",
-    "verified": false
+    "verified": false,
+    "notes": "Official Map Collection 2 (Switzerland). Unmodeled: 12 multi-value country tickets (city-to-country & country-to-country; flattened to max single value in JSON), locomotives restricted to tunnels, face-up locomotive counts as 1 normal draw, and unkept tickets removed from game."
   },
   "rules": {
     "score_table": {
@@ -17,12 +18,10 @@
       "3": 4,
       "4": 7,
       "5": 10,
-      "6": 15,
-      "7": 18,
-      "8": 21
+      "6": 15
     },
     "pieces": {
-      "train": 45
+      "train": 40
     },
     "endgame": {
       "trigger_pieces_remaining": 2,
@@ -52,12 +51,12 @@
     },
     "tickets": {
       "deal": 3,
+      "initial_deal": 5,
       "initial_keep": 2,
       "draw_keep": 1
     },
     "open_lanes": {
-      "2": 1,
-      "3": 1
+      "2": 1
     },
     "modules": {
       "tunnels": {

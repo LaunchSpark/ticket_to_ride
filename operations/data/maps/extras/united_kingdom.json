@@ -1,0 +1,41 @@
+{
+  "map_id": "united_kingdom",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": {
+      "colored_or_random": 4,
+      "extra_locomotive": 1
+    },
+    "initial_ticket_deal": 5,
+    "initial_ticket_min_keep": 3,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "deck_notes": {
+    "total": 116,
+    "locomotives": 20,
+    "mulligan_disabled": true
+  },
+  "mechanics": [
+    {
+      "id": "technology_cards",
+      "summary": "Players start restricted to England, route lengths 1-2, no ferries. Spend locomotives to purchase Technology cards (regional concessions for Wales/Scotland/Ireland/France, length unlocks, scoring bonuses, boiler/propeller upgrades)."
+    },
+    {
+      "id": "market_no_mulligan",
+      "summary": "No 3-locomotive market reset; represented in base JSON with mulligan_at_locomotives=6 (> market_size=5)."
+    },
+    {
+      "id": "starting_locomotive",
+      "summary": "Each player starts with 1 Locomotive in addition to 4 dealt cards."
+    },
+    {
+      "id": "open_double_routes_3p",
+      "summary": "Both lanes of double routes are open at 3 and 4 players (only 2 players restricts to 1 lane)."
+    }
+  ],
+  "sources": [
+    "https://www.ultraboardgames.com/ticket-to-ride/united-kingdom.php",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_United_Kingdom"
+  ]
+}

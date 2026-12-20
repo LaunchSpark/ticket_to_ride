@@ -1,0 +1,28 @@
+{
+  "map_id": "south_korea",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 6,
+    "initial_ticket_min_keep": 4,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "mechanics": [
+    {
+      "id": "province_mat",
+      "summary": "Routes belong to color-coded provinces; claiming a route optionally places a train on the Province Mat (over-building with extra cards reaches higher slots) for endgame majority/sum scoring."
+    },
+    {
+      "id": "express_train_cards",
+      "summary": "Each player starts with 3 Express Train cards (+1, +2, +3), spendable once each to draw extra train/ticket cards or boost Province Mat placement."
+    }
+  ],
+  "unverified": [
+    "Exact Province Mat slot values and route-to-province assignments not encoded."
+  ],
+  "sources": [
+    "https://boardseyeview.net/",
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_South_Korea"
+  ]
+}

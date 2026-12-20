@@ -1,0 +1,20 @@
+{
+  "map_id": "india",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 4,
+    "initial_ticket_min_keep": 2,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "mechanics": [
+    {
+      "id": "mandala_bonus",
+      "summary": "Grand Tour of India / Mandala: completed tickets connected by 2 edge-disjoint paths score bonus points: 1st-2nd +5 each, 3rd-5th +10 each, capped at +40 total (5+ mandalas)."
+    }
+  ],
+  "sources": [
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_India"
+  ]
+}

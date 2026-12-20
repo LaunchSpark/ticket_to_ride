@@ -1,0 +1,57 @@
+{
+  "map_id": "northern_lights",
+  "schema_version": 1,
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 4,
+    "initial_ticket_min_keep": 2,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1,
+    "starting_score": 100
+  },
+  "deck_notes": {
+    "total": 114,
+    "locomotives": 18
+  },
+  "open_lanes_override": {
+    "triple_routes": {
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 3
+    },
+    "double_routes": {
+      "2": 1,
+      "3": 1,
+      "4": 2,
+      "5": 2
+    },
+    "note": "Base JSON uses open_lanes={2:1,3:1} because 48 of 50 parallel groups are double routes."
+  },
+  "mechanics": [
+    {
+      "id": "random_bonus_cards",
+      "summary": "11 Bonus Cards exist; 4 are randomly selected face-up each game (e.g., Nordic Express longest path, Locomotive Collector, Capital Investment, Cost Effective)."
+    },
+    {
+      "id": "per_group_open_lanes",
+      "summary": "Triple routes allow 2 lanes at 3 players while double routes allow 1 lane at 2-3 players."
+    },
+    {
+      "id": "ferry_substitution",
+      "summary": "Ferry routes require locomotive icons with special substitution rules."
+    },
+    {
+      "id": "score_track_offset_100",
+      "summary": "Physical score track starts at 100."
+    }
+  ],
+  "unverified": [
+    "Complete text and point values of all 11 random Bonus Cards not sourced verbatim.",
+    "Exact mulligan threshold (assumed standard 3)."
+  ],
+  "sources": [
+    "https://tickettoride.fandom.com/wiki/Ticket_to_Ride:_Northern_Lights",
+    "https://boardseyeview.net/"
+  ]
+}

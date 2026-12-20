@@ -116,7 +116,7 @@ class DerivedScoreTableTests(unittest.TestCase):
         expected = {
             "classic": "d701097d94ac",
             "europe": "fc39b4e45a58",
-            "united_kingdom": "460291c92e74",
+            "united_kingdom": "85bd052a6054",
         }
         for name, digest in expected.items():
             self.assertEqual(load_bundle(name).rules.fingerprint(), digest, name)

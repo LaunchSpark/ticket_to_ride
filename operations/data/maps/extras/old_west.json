@@ -1,0 +1,36 @@
+{
+  "map_id": "old_west",
+  "schema_version": 1,
+  "pieces": {
+    "train": 40,
+    "city_markers": 3
+  },
+  "setup": {
+    "starting_hand": 4,
+    "initial_ticket_deal": 5,
+    "initial_ticket_min_keep": 3,
+    "draw_ticket_deal": 3,
+    "draw_ticket_min_keep": 1
+  },
+  "mechanics": [
+    {
+      "id": "city_ownership_and_network_expansion",
+      "summary": "Players place a Home City marker at setup and must expand contiguously from their existing network. Additional City Markers claim cities so opponents' routes touching them score points for the owner."
+    },
+    {
+      "id": "alvin_the_alien_optional",
+      "summary": "Optional Alvin the Alien variant starting at Roswell."
+    },
+    {
+      "id": "six_player_support",
+      "summary": "Supports up to 6 players (6th player requires a train set from another edition)."
+    }
+  ],
+  "unverified": [
+    "Ticket count discrepancy: JSON contains 42 tickets (matching Fandom wiki catalog), whereas the official rulebook component list states 50 Destination Tickets. Missing 8 tickets were NOT invented."
+  ],
+  "sources": [
+    "https://tickettoride.fandom.com/wiki/List_of_Old_West_Destination_Tickets",
+    "https://boardgamequest.com/"
+  ]
+}
