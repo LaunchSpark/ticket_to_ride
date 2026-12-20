@@ -15,7 +15,7 @@
 - **The refactor is done.** Nothing blocks Task 5.
 - **Official bundle decks are placeholders.** `convert_maps.py` `_build_rules` stamps the classic 110-card deck on all 19 bundles. Their score tables (including the published 7:18, 8:21, 9:27, 10:40) stay explicit, and no task here compares them to derived tables.
 - **Calibration range is documented** at `#calibration-range`. Real London (44 cards, 2-card hand, 17 buses) is outside it. Starting hand and pieces are not model inputs. `derive_score_table`'s docstring must say so and link the anchor. No code refuses decks outside the range.
-- **Engine commit `2366e3d`** (discards recycle under the draw pile, never shuffled in) postdates the sweeps. Task 5 adds a check: classic forced length-10 cost against `route_cost`. A gap over 10% is reported in the README, and `derived-v1` stays unchanged. A new fit would be `derived-v2`.
+- **Engine commit `2366e3d`** (discards recycle under the draw pile, never shuffled in) postdates the sweeps. Task 5 adds a check: classic forced length-10 dedicated cost against `isolated_route_cost`. A gap over 10% is reported in the README, and `derived-v1` stays unchanged. A new fit would be `derived-v2`.
 - **A Phase 3 economy-modules plan (several decks, route modes) is being written in parallel** and may also edit `Rules`. `derived-v1` covers the `train` deck only. Task 2 keeps its change inside `Rules` to one field and one validator so a later rebase is easy.
 
 ## Global Constraints
@@ -265,6 +265,6 @@ def test_no_class_patches(self):               # after both calls: TrainCardDeck
 - [ ] **Step 2: Run, expect FAIL**: `uv run python -m unittest discover -s quality/tests -p test_route_scoring_research.py`
 - [ ] **Step 3: Port the harness.**
 - [ ] **Step 4: Run, expect PASS.** Then run `uv run python operations/research/route_scoring/game_sweep.py --out /tmp/rs_check --decks classic,col5 --gen-maps 4 --games-per-cell 3`. Expect `errors=0`.
-- [ ] **Step 5: Recalibration check.** Run `force_sweep.py` on the classic deck, length 10, mode `dedicated`, 3 players, 80 games. Compute the Kaplan-Meier restricted mean of `card_turns` with `analyze_force.py`, plus 1 for the claim turn. Compare it with `route_cost(classic, 10)` (14.928). Record both numbers and the gap in the README. Over 10%: say so there and leave `derived-v1` alone.
+- [ ] **Step 5: Recalibration check.** Run `force_sweep.py` on the classic deck, length 10, mode `dedicated`, 3 players, 80 games. Compute the Kaplan-Meier restricted mean of `claim_turn` with `analyze_force.py` (1-indexed, so it already includes the claim turn). Dedicated attempts compare with `isolated_route_cost(classic, 10)` (13.672); `route_cost` (14.928) adds the in-game correction for normal play. Record both numbers and the gap in the README. Over 10%: say so there and leave `derived-v1` alone.
 - [ ] **Step 6:** Update the README: remove the "pre-refactor engine" note and list the new commands.
 - [ ] **Step 7: Commit** `refactor(research): route scoring sweeps run on bundles`

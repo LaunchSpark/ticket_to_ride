@@ -100,9 +100,17 @@ uv run python operations/research/route_scoring/score_model.py --map path/to/bun
 
 80 games (`force_sweep.py --decks classic --lengths 10 --modes dedicated --gen-maps 40 --games-per-cell 2 --players 3`, output in `/tmp/rs_recal`): 80/80 claimed, `errors=0`, 4s.
 
-* `route_cost(classic, 10)` = **14.928** (`14.928195`).
-* `analyze_force.py`'s Kaplan-Meier restricted mean (horizon 60) runs on `claim_turn`, which is already 1-indexed (includes the claim turn): **13.6750** (`-8.39%` vs `14.928`, within 10%; adding `+1` gives `14.6750`, `-1.70%`). The game starts with a 4-card opening hand, whereas `route_cost` models starting from an empty hand.
-* Note on `card_turns`: `force_sweep.py` records `card_turns` as the sum of held-card ages across all 10 spent cards (`mean = 75.80`, `KM(card_turns, h=60) = 57.6125`), which is not directly comparable to single-route turn cost. `analyze_force.py` uses `claim_turn`, not `card_turns`.
+* Dedicated attempts (the player chases only the target) are compared with
+  the **isolated** cost, `isolated_route_cost(classic, 10)` = **13.672**: the
+  in-game correction (`game_factor`, giving `route_cost` = 14.928) applies to
+  normal and embedded play, not to dedicated attempts. See
+  [`#in-game-correction`](../../../docs/research/route-scoring-economy.md#in-game-correction).
+* Measured: Kaplan-Meier restricted mean (horizon 60) of `claim_turn` =
+  **13.675**, a gap of **+0.02%**. `claim_turn` is 1-indexed, so it already
+  includes the claim turn. No drift from the discard-recycling change
+  (`2366e3d`).
+* `card_turns` is a different quantity: the sum of held-card ages over the
+  10 spent cards (mean 75.8). It is not a turn count for one route.
 * `derived-v1` constants were left unchanged.
 
 ## Caveats
@@ -111,7 +119,10 @@ uv run python operations/research/route_scoring/score_model.py --map path/to/bun
   makes it plan around it; its claim rates are not a fairness signal.
 * One table per map is calibrated on colored routes; grey routes are ~1 turn
   cheaper (a grey table is printed for reference).
-* London uses its bundle's piece count (`trains_used` reads `bundle.rules.pieces["train"]`).
+* London is still excluded from real-map runs. The harness now reads each
+  bundle's piece count (`trains_used` uses `bundle.rules.pieces["train"]`),
+  but the London bundle still gives 45 trains on 44 routes (the real game
+  has 17 buses), so its games hit the turn cap.
 
 ## Files
 
