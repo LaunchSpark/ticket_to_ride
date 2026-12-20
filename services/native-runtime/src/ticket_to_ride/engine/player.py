@@ -148,6 +148,9 @@ class Player:
         self._spend_cards(list(spend.elements()))
         self.__claim_route(route)
         self.update_longest_path(route)
+        if self._game.modules:
+            for module in self._game.modules:
+                module.after_claim(claim)
 
     def __draw_destination_tickets(
         self, min_keep: Optional[int] = None, deal: Optional[int] = None

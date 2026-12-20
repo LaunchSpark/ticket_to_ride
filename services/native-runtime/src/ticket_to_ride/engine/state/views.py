@@ -109,6 +109,14 @@ class PlayerView:
                 destination_ticket_count=len(p.get_tickets()),
             ) for p in players if p.player_id != player_id
         ]
+        self.module_public: Dict[str, Dict[str, Any]] = {
+            module.name: module.public_state(context)
+            for module in context.modules
+        }
+        self.module_private: Dict[str, Dict[str, Any]] = {
+            module.name: module.private_state(context, player_id)
+            for module in context.modules
+        }
 
     def route_by_id(self, route_id: str) -> Route:
         index = getattr(self, "_routes_by_id", None)
@@ -299,6 +307,14 @@ class GlobalPublicView:
         """Longest continuous path per player who has claimed a route, from
         the engine's incremental tracking."""
         return dict(self.map.longest_paths)
+
+    @property
+    def module_public(self) -> Dict[str, Dict[str, Any]]:
+        """Public module state per enabled module, keyed by module name."""
+        return {
+            module.name: module.public_state(self._context)
+            for module in self._context.modules
+        }
 
     def players(self) -> List[PlayerPublicInfo]:
         return [

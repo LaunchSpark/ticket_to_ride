@@ -43,15 +43,23 @@ class GameContext:
             for name, spec in self.rules.decks.items()
         }
         self.ticket_deck = TicketDeck(self.bundle, rng=self.rng)
+        for module in self.modules:
+            module.setup(self, list(player_ids))
         self.turn_num = 0
         # initialize score dictionary for all players
         # each player starts with a score of 0
+        module_score_terms = {
+            term: 0
+            for module in self.modules
+            for term in module.score_term_names
+        }
         self.scores = {p: 0 for p in player_ids}
         self.score_parts: Dict[str, Dict[str, int]] = {
             p: {
                 "routes": 0,
                 "tickets": 0,
                 **{bonus.type: 0 for bonus in self.rules.endgame.bonuses},
+                **module_score_terms,
             }
             for p in player_ids
         }
