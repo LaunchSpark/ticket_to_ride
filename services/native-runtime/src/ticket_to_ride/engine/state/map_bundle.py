@@ -9,10 +9,14 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, SerializeAsAny, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SerializeAsAny, field_validator, model_validator
 
 from ticket_to_ride.engine.modules.configs import BOT_SUPPORT_REQUIRED, MODULE_CONFIGS
 from ticket_to_ride.engine.state.costs import CostError, parse_cost
+from ticket_to_ride.engine.state.route_economy import (
+    DERIVED_SCORE_VERSION,
+    derive_score_table,
+)
 
 MAPS_DIR = Path(__file__).resolve().parents[6] / "operations" / "data" / "maps"
 DEFAULT_MAP_NAME = "classic"
@@ -93,12 +97,64 @@ class Rules(BaseModel):
     model_config = _STRICT_CONFIG
 
     score_table: dict[int, int] = Field(default_factory=lambda: dict(CLASSIC_SCORE_TABLE))
+    score_table_source: Literal["explicit", "derived-v1"] = "explicit"
     pieces: dict[str, int] = Field(default_factory=lambda: {"train": 45})
     endgame: EndgameRules = Field(default_factory=EndgameRules)
     decks: dict[str, DeckSpec] = Field(default_factory=lambda: {"train": DeckSpec()})
     tickets: TicketRules = Field(default_factory=TicketRules)
     open_lanes: dict[int, int] = Field(default_factory=lambda: dict(CLASSIC_OPEN_LANES))
     modules: dict[str, SerializeAsAny[BaseModel]] = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _resolve_score_table(cls, data: Any) -> Any:
+        """Resolve derived score tables and verify they match the train deck.
+
+        Docs: docs/research/route-scoring-economy.md#score-formula
+        """
+        if not isinstance(data, Mapping):
+            return data
+        score_table = data.get("score_table")
+        source = data.get("score_table_source")
+        if score_table != DERIVED_SCORE_VERSION and isinstance(score_table, str):
+            raise ValueError(f"Unknown score_table version {score_table!r}")
+        if score_table != DERIVED_SCORE_VERSION and source != DERIVED_SCORE_VERSION:
+            return data
+
+        decks = data.get("decks")
+        train = decks.get("train") if isinstance(decks, Mapping) else None
+        if isinstance(train, DeckSpec):
+            counts = train.counts
+        elif isinstance(train, Mapping) and "counts" in train:
+            counts = train["counts"]
+        else:
+            counts = CLASSIC_DECK_COUNTS
+
+        expected = derive_score_table(counts)
+        if score_table == DERIVED_SCORE_VERSION:
+            updated = dict(data)
+            updated["score_table"] = expected
+            updated["score_table_source"] = DERIVED_SCORE_VERSION
+            return updated
+
+        if isinstance(score_table, Mapping):
+            try:
+                parsed = {
+                    int(key): value
+                    for key, value in score_table.items()
+                    if not isinstance(key, bool) and not isinstance(value, bool)
+                }
+            except (TypeError, ValueError):
+                parsed = {}
+            if (
+                len(parsed) == len(score_table)
+                and all(isinstance(value, int) for value in parsed.values())
+                and parsed == expected
+            ):
+                return data
+        raise ValueError(
+            f"score_table does not match {DERIVED_SCORE_VERSION} for this deck"
+        )
 
     @field_validator("modules", mode="before")
     @classmethod
@@ -121,8 +177,11 @@ class Rules(BaseModel):
 
     def fingerprint(self) -> str:
         """Return a 12-char hex digest of the canonicalized rules JSON."""
+        payload = json.loads(self.model_dump_json())
+        if payload.get("score_table_source") == "explicit":
+            payload.pop("score_table_source", None)
         canonical = json.dumps(
-            json.loads(self.model_dump_json()),
+            payload,
             sort_keys=True,
             separators=(",", ":"),
         )
