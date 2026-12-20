@@ -274,6 +274,61 @@ Candidates, in rough order of cost relative to value:
 | Mandala, Shinkansen, network-connected claims | scoring or claim rule | yes | Niche; only if the generator needs them |
 | Dual mode (train+ship), tech cards, ferry deck, city ownership, collectibles | economy | yes, heavy | Planned next after Phase 2. Each is a sub-project on the framework above |
 
+### Phase 3 economy: sub-projects
+
+Each economy mechanic is its own plan, built on the shared framework and
+landed in this order. Each one adds only the `Module` methods it needs
+(principle: the table in "Extensibility for economy modules" is the target
+shape; methods arrive with their first user).
+
+| Sub-project | Maps | Framework it adds | Exit criterion |
+|---|---|---|---|
+| **3A: framework + passengers** (collectibles) | Germany | `Module.setup`, `after_claim`, `score_terms`, public/private module state in views | Germany ablation (passengers on/off, 40 games) reported |
+| 3B: tech cards | United Kingdom | `turn_actions` + `apply` (module turn actions), `claim_filter`, `payment_options` | UK ablation reported |
+| 3C: dual mode + harbors | Rails & Sails World, Great Lakes | Route `mode`, piece pools per mode, deck named in draw actions, pool-split setup decision, multi-pool end trigger | R&S ablation reported |
+| 3D: country cards | Poland | none new (setup + after_claim + score_terms) | Poland ablation reported |
+| 3E: stations / city ownership | Europe (stations), Old West | Scoring-time decision; claim rules that depend on owned cities | Ablations reported |
+
+Rule values for every sub-project come from the per-map sidecars in
+`operations/data/maps/extras/` written by the map data audit
+(`docs/research/map-data-audit.md`), never from memory. A sub-project whose
+sidecar values are missing or unsourced stops at its "enable on the map"
+task and reports back.
+
+### 3A design: passengers
+
+Rules (Germany): at setup, passengers of several colors are drawn at random
+and placed on cities; each city with a printed slot count gets that many.
+When a player claims a route, they take one passenger from each end city
+that still has any, choosing the color. At scoring, for each color, the
+players with the most passengers of that color score the first rank's
+points and the next group scores the second rank's points.
+
+- **Config** (`PassengersConfig`): `colors: dict[str, int]` (bag
+  contents), `city_slots: dict[str, int]` (node id → passengers placed),
+  `rank_points: tuple[int, ...]` (points for 1st, 2nd, … group),
+  `tie_rule: "dense" | "skip"`. `dense`: tied players share a rank, and the
+  next distinct count takes the next rank. `skip`: tied players share a
+  rank, and the next distinct count skips one rank per extra tied player
+  (standard competition ranking). Players with zero of a color never score
+  for it.
+- **Validation:** every `city_slots` key is a node; `sum(city_slots) <=
+  sum(colors)`; `rank_points` is non-empty.
+- **State:** `module_state["passengers"] = {"cities": {city: Counter},
+  "held": {player_id: Counter}}`. All of it is public.
+- **Randomness:** setup builds the bag as sorted elements, shuffles it with
+  `GameContext.rng` after decks and tickets are built, and fills cities in
+  sorted id order. Classic consumes no extra randomness.
+- **Decision:** `"passenger_pickup"` with `decision_info = {"city": id,
+  "available": {color: n}}` and legal `TakePassenger(city, color)` actions,
+  one per color present, sorted by color. When only one color is present
+  the engine takes it without asking (deterministic, so replay stays exact).
+  Cities are resolved in `route.city1`, `route.city2` order.
+- **Score term:** `"passengers"`, recomputed every turn like the other terms.
+- **Bots:** `passengers` needs bot support. QualifierBot picks the color
+  with the largest gain in its own majority points, ties broken by color
+  name.
+
 ## Generator integration
 
 - `MapProfile` gains `rules_fingerprint` (a hash of `rules`) and `modules`
