@@ -49,6 +49,7 @@ class QualifierBot(ActionBot):
     """
 
     META = BOT_META
+    SUPPORTED_MODULES = frozenset({"country_tickets"})
 
     # Route points by length: the "difficulty" weight used for planning.
     _ROUTE_POINTS = {1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 7: 18, 8: 21}

@@ -213,7 +213,12 @@ def _ticket_bridges(player, claimed, map_graph=None) -> int:
     )
 
 
-def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> dict:
+def gauntlet_profile(
+    map_name: str,
+    games: int = 40,
+    seed_base: int = 20000,
+    allow_unsupported: bool = False,
+) -> dict:
     """Loop-2 emergent metrics from QualifierBot self-play."""
     seat0_wins = margins = 0
     margin_list, scores, turns, trains_left = [], [], [], []
@@ -224,7 +229,10 @@ def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> 
 
     for i in range(games):
         game = initialize_game(
-            [QualifierBot(), QualifierBot()], map_name=map_name, seed=seed_base + i,
+            [QualifierBot(), QualifierBot()],
+            map_name=map_name,
+            seed=seed_base + i,
+            enforce_capabilities=not allow_unsupported,
         )
         game.play()
         context = game.game.context
@@ -281,12 +289,19 @@ def gauntlet_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> 
     }
 
 
-def map_profile(map_name: str, games: int = 40, seed_base: int = 20000) -> dict:
+def map_profile(
+    map_name: str,
+    games: int = 40,
+    seed_base: int = 20000,
+    allow_unsupported: bool = False,
+) -> dict:
     return {
         "map": map_name,
         "profile_schema_version": PROFILE_SCHEMA_VERSION,
         "structural": structural_profile(map_name),
-        "gameplay": gauntlet_profile(map_name, games, seed_base),
+        "gameplay": gauntlet_profile(
+            map_name, games, seed_base, allow_unsupported=allow_unsupported
+        ),
     }
 
 
@@ -321,12 +336,22 @@ def main() -> None:
     parser.add_argument("--games", type=int, default=40)
     parser.add_argument("--seed-base", type=int, default=20000)
     parser.add_argument("--no-append", action="store_true")
+    parser.add_argument(
+        "--allow-unsupported",
+        action="store_true",
+        help="run bots even if they do not declare support for all map capabilities",
+    )
     args = parser.parse_args()
 
     profiles = []
     for map_name in args.maps.split(","):
         started = time.perf_counter()
-        profile = map_profile(map_name.strip(), args.games, args.seed_base)
+        profile = map_profile(
+            map_name.strip(),
+            args.games,
+            args.seed_base,
+            allow_unsupported=args.allow_unsupported,
+        )
         if not args.no_append:
             append_profile(profile)
         profiles.append(profile)

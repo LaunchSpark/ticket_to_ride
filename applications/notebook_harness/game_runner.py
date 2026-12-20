@@ -6,11 +6,13 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Tuple
 
 from ticket_to_ride.board_view import card_color_hex
+from ticket_to_ride.engine.capabilities import validate_capabilities
 from ticket_to_ride.engine.game import Game
 from ticket_to_ride.engine.player import Player
 from ticket_to_ride.engine.replay import record_of, replay_to_turn
 from ticket_to_ride.engine.state.game_context import GameContext
 from ticket_to_ride.engine.state.map import DEFAULT_MAP_NAME, available_maps, contract_map
+from ticket_to_ride.engine.state.map_bundle import MapBundle, load_bundle
 from ticket_to_ride.engine.state.views import GlobalPrivateView, GlobalPublicView, PlayerView
 
 from notebook_harness.in_memory_logger import InMemoryGameLogger
@@ -230,6 +232,8 @@ def initialize_game(
     map_name: str = DEFAULT_MAP_NAME,
     round_number: int = 0,
     seed: 'int | None' = None,
+    bundle: 'MapBundle | None' = None,
+    enforce_capabilities: bool = False,
 ) -> HarnessGame:
     """Build a HarnessGame seating one Player per bot instance, in order.
 
@@ -245,6 +249,10 @@ def initialize_game(
     if len(bots) > len(_SEAT_COLORS):
         raise ValueError(f"initialize_game supports at most {len(_SEAT_COLORS)} seats.")
 
+    resolved_bundle = bundle if bundle is not None else load_bundle(map_name)
+    if enforce_capabilities:
+        validate_capabilities(bots, resolved_bundle)
+
     player_ids = [f"bot_{index}" for index in range(len(bots))]
     players = [
         Player(
@@ -256,7 +264,12 @@ def initialize_game(
         for index in range(len(bots))
     ]
 
-    context = GameContext(player_ids, map_name=map_name, seed=seed)
+    context = GameContext(
+        player_ids,
+        map_name=map_name,
+        seed=seed,
+        bundle=resolved_bundle,
+    )
     logger = InMemoryGameLogger(players)
     game = Game(context, players, logger, round_number)
 

@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, SerializeAsAny, field_validator
 
-from ticket_to_ride.engine.modules.configs import MODULE_CONFIGS
+from ticket_to_ride.engine.modules.configs import BOT_SUPPORT_REQUIRED, MODULE_CONFIGS
 from ticket_to_ride.engine.state.costs import CostError, parse_cost
 
 MAPS_DIR = Path(__file__).resolve().parents[6] / "operations" / "data" / "maps"
@@ -218,7 +218,14 @@ class MapBundle(BaseModel):
 
     def required_capabilities(self) -> frozenset[str]:
         """Return module capabilities bots must support for this map."""
-        return frozenset()
+        required = set(self.rules.modules) & BOT_SUPPORT_REQUIRED
+        if any(
+            isinstance(endpoint, CountryRef)
+            for ticket in self.tickets
+            for endpoint in (ticket.city1, ticket.city2)
+        ):
+            required.add("country_tickets")
+        return frozenset(required)
 
 
 def _check_unique_ids(bundle: MapBundle, problems: list[str]) -> dict[str, NodeSpec]:
