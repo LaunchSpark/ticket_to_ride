@@ -8,14 +8,22 @@
 
 **Tech Stack:** Python 3.12, pydantic v2, unittest (`uv run test`).
 
-**Spec:** [`docs/research/route-scoring-economy.md`](../../research/route-scoring-economy.md) (model, constants, evidence). Builds on [`2026-12-19-modular-map-rules.md`](2026-12-19-modular-map-rules.md): Tasks 1–4 need its Phase 1 (done). Task 5 needs its Task 12 (`initialize_game(bundle=...)`).
+**Spec:** [`docs/research/route-scoring-economy.md`](../../research/route-scoring-economy.md) (model, constants, evidence). Builds on [`2026-12-19-modular-map-rules.md`](2026-12-19-modular-map-rules.md), which is merged into `main` (8c6fc70) with Task 12's `initialize_game(bundle=...)` in `applications/notebook_harness/game_runner.py`. Work on branch `feat/route-score-economy` from `main`.
+
+## Changes since the plan was written (2026-12-20)
+
+- **The refactor is done.** Nothing blocks Task 5.
+- **Official bundle decks are placeholders.** `convert_maps.py` `_build_rules` stamps the classic 110-card deck on all 19 bundles. Their score tables (including the published 7:18, 8:21, 9:27, 10:40) stay explicit, and no task here compares them to derived tables.
+- **Calibration range is documented** at `#calibration-range`. Real London (44 cards, 2-card hand, 17 buses) is outside it. Starting hand and pieces are not model inputs. `derive_score_table`'s docstring must say so and link the anchor. No code refuses decks outside the range.
+- **Engine commit `2366e3d`** (discards recycle under the draw pile, never shuffled in) postdates the sweeps. Task 5 adds a check: classic forced length-10 cost against `route_cost`. A gap over 10% is reported in the README, and `derived-v1` stays unchanged. A new fit would be `derived-v2`.
+- **A Phase 3 economy-modules plan (several decks, route modes) is being written in parallel** and may also edit `Rules`. `derived-v1` covers the `train` deck only. Task 2 keeps its change inside `Rules` to one field and one validator so a later rebase is easy.
 
 ## Global Constraints
 
 - The engine (`services/native-runtime/src/ticket_to_ride/`) imports nothing from `operations/` or `integrations/`. `route_economy.py` uses the standard library only (no numpy).
 - Constants are copied verbatim from the spec: `SCORE_A = 0.2737`, `SCORE_B = 0.251`, `GAME_K = 0.215`, `GAME_PL0 = 0.17`, `DEPLETION_RHO = 0.30`, the closed-form table (colored `r = (0.102, 3.314, 2.776, -2.385)`, `off = (-0.293, 0.390, 0.016, 2.139)`, `g = 0.020`; grey `r = (0.132, 3.217, 2.848, -2.830)`, `off = (-2.065, 3.800, 4.655, -4.889)`, `g = 0.045`), `LOW_LOCO_SHARE = 0.04`, `LOW_LOCO_MAX_LENGTH = 7`.
 - `DERIVED_SCORE_VERSION = "derived-v1"`. `MAX_DERIVED_LENGTH = 10`. Changing any constant means a new version string. Never edit `v1` in place.
-- Every public function and constant block in new or changed code carries a comment or docstring line `Docs: docs/research/route-scoring-economy.md#<anchor>`. Anchors: `cost-model`, `closed-form`, `in-game-correction`, `score-formula`, `face-up-locomotives`, `long-route-limits`.
+- Every public function and constant block in new or changed code carries a comment or docstring line `Docs: docs/research/route-scoring-economy.md#<anchor>`. Anchors: `cost-model`, `closed-form`, `in-game-correction`, `score-formula`, `face-up-locomotives`, `long-route-limits`, `calibration-range`.
 - The 19 official bundles keep their explicit, published `score_table`. None switches to `derived-v1`.
 - The golden parity tests (modular-map-rules Task 1) stay green. `profile_engine.py` regresses by no more than 5%.
 - Tests are unittest. Run one file with `uv run python -m unittest discover -s quality/tests -p <file>.py`, and everything with `uv run test`.
@@ -55,7 +63,7 @@
   - `isolated_route_cost(counts, length: int, kind="colored") -> float`: `C_isolated`, claim turn included. Anchor `closed-form`.
   - `game_factor(counts, length: int) -> float`. Anchor `in-game-correction`.
   - `route_cost(counts, length: int, kind="colored") -> float` = `game_factor · isolated_route_cost`. Anchor `cost-model`.
-  - `derive_score_table(counts, max_length: int = MAX_DERIVED_LENGTH) -> dict[int, int]`: colored costs, `max(1, round(A·L·C + B))`, then forced strictly increasing. Anchor `score-formula`.
+  - `derive_score_table(counts, max_length: int = MAX_DERIVED_LENGTH) -> dict[int, int]`: colored costs, `max(1, round(A·L·C + B))`, then forced strictly increasing. Anchors `score-formula` and `calibration-range` (the docstring states the calibrated deck range and that starting hand and pieces are not inputs).
   - `max_route_length(counts) -> int`: `LOW_LOCO_MAX_LENGTH` if the locomotive share is below `LOW_LOCO_SHARE`, else `MAX_DERIVED_LENGTH`; never more than (smallest nonzero color count + locomotives). Anchor `long-route-limits`.
   - The constants listed in Global Constraints. Do not import from `map_bundle`: it imports this module (Task 2). Tests build the classic deck themselves.
 
@@ -257,5 +265,6 @@ def test_no_class_patches(self):               # after both calls: TrainCardDeck
 - [ ] **Step 2: Run, expect FAIL**: `uv run python -m unittest discover -s quality/tests -p test_route_scoring_research.py`
 - [ ] **Step 3: Port the harness.**
 - [ ] **Step 4: Run, expect PASS.** Then run `uv run python operations/research/route_scoring/game_sweep.py --out /tmp/rs_check --decks classic,col5 --gen-maps 4 --games-per-cell 3`. Expect `errors=0`.
-- [ ] **Step 5:** Update the README: remove the "pre-refactor engine" note and list the new commands.
-- [ ] **Step 6: Commit** `refactor(research): route scoring sweeps run on bundles`
+- [ ] **Step 5: Recalibration check.** Run `force_sweep.py` on the classic deck, length 10, mode `dedicated`, 3 players, 80 games. Compute the Kaplan-Meier restricted mean of `card_turns` with `analyze_force.py`, plus 1 for the claim turn. Compare it with `route_cost(classic, 10)` (14.928). Record both numbers and the gap in the README. Over 10%: say so there and leave `derived-v1` alone.
+- [ ] **Step 6:** Update the README: remove the "pre-refactor engine" note and list the new commands.
+- [ ] **Step 7: Commit** `refactor(research): route scoring sweeps run on bundles`

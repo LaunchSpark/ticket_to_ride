@@ -126,6 +126,31 @@ works when dedicated).
 
 The score formula prices cost in turns, not this risk of failure.
 
+## Calibration range
+
+Added 2026-12-20, after the map balance audit.
+
+- **Isolated model:** 4–8 colors, 6–24 cards per color, 0–40 locomotives.
+- **In-game correction and ExampleBot sweeps:** decks of 74–174 cards, 45
+  trains per player, a 4-card starting hand, 2–3 players.
+- **Not inputs:** starting hand size and pieces per player. Both change
+  how much of a route the opening hand pays for and how long a game runs.
+
+Outside that range the table is an extrapolation. The known case is
+London's real rules: 6 colors × 6 + 8 wilds (44 cards), a 2-card starting
+hand and 17 buses. The isolated model covers the deck (`pl` 0.18, so no
+in-game correction applies) and prices its routes at 1, 2, 3, 6. The
+printed table is 1, 2, 4, 7, the classic table reused. The model pays less
+because London's deck is cheaper to collect. Whether London's designers
+meant to pay more per turn, or the 2-card hand and short game offset it,
+has not been measured.
+
+The official bundles cannot test this yet. Every official bundle carries
+the classic 110-card deck, because `operations/tools/convert_maps.py`
+`_build_rules` stamps it on all of them, so their decks are not the
+published ones. Don't use them to check deck effects until their real
+decks are entered.
+
 ## Calibration data
 
 | run | what | size |
