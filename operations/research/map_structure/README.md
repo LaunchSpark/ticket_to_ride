@@ -14,6 +14,7 @@ uv run python operations/research/map_structure/correlate.py          # structur
 uv run python operations/research/map_structure/tunnel_ablation.py    # tunnels on vs off
 uv run python operations/research/map_structure/london_check.py       # London stall + real rules
 uv run python operations/research/map_structure/mech_cost.py          # tunnel / ferry cost tables
+uv run python operations/research/map_structure/japan_bullet.py       # Japan tickets with shared bullet routes
 ```
 
 Results land in `results/` (gitignored). `mech_cost.py` caches its Monte
@@ -29,6 +30,7 @@ Carlo cells in `results/mech_cache.json`; delete it after changing the model.
 | `correlate.py` | joins structure and gameplay, prints rank correlations |
 | `tunnel_ablation.py` | same map, tunnel module on vs off, plus surcharge pay/abort counts |
 | `london_check.py` | stall scan of the shipped London bundle (it stalled under classic rules); gauntlet on a reference copy with the rulebook's rules |
+| `japan_bullet.py` | Japan's ticket cost in own trains when Bullet Train routes are shared, as the rulebook has it (the engine plays them as private) |
 
 ## Caveats
 

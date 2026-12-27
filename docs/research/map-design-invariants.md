@@ -65,7 +65,7 @@ mismatch. Structure and play were compared with Spearman rank correlation.
 include Japan's shared bullet trains, UK technology cards, the Rails & Sails
 ship economy, and London districts, as well as regional bonuses and bonus
 cards. Japan in particular plays as an incomplete game (see
-[below](#what-predicts-how-a-map-plays)).
+[Japan](#japan)).
 
 ## Mechanics as turn costs
 
@@ -124,14 +124,14 @@ Lights, 26 to Europe, and 19 to Italy and to Nordic.
 
 Ranges over the 18 distinct boards (`usa_1910` shares Classic's board).
 Japan is listed separately where its missing bullet-train mechanic
-distorts a value.
+distorts a value ([Japan](#japan)).
 
 | property | range (median) | reading |
 |---|---|---|
 | ticket value vs shortest path, rank correlation | 0.84–1.00 (0.99) | **tickets are priced at their shortest path in trains**; India, London, Nordic and Poland exactly, Classic within 1% |
 | detour when the worst link of a ticket path is blocked | 1.19–1.45× (1.31) | **every ticket has a backup about 30% longer**; only 0–4% of tickets can be cut off entirely |
 | ticket points per turn ÷ average route points per turn | 1.51–1.95 (1.76) | **a ticket pays ~1.75× routes per turn of investment**, on each map's own deck, mechanics included |
-| average ticket distance ÷ pieces | 0.14–0.32 (0.22); Japan 0.54 | **an average ticket uses about a fifth of a player's trains** |
+| average ticket distance ÷ pieces | 0.14–0.32 (0.22); Japan 0.54 (0.11 with shared bullet routes) | **an average ticket uses about a fifth of a player's trains** |
 | whole board ÷ (pieces × max players) | 1.16–1.96; 9 maps at 1.32–1.42; Japan 2.79 | **at full table the board holds about 1.35× everyone's trains** |
 | claimable trains ÷ pieces held, 2 players | 2.0–3.5; Japan 5.9 | the board always has room for a 2-player game to finish |
 | trains per color, spread across colors in use | CV 0–0.09 (0.036) | **each color gets the same track** (exceptions below) |
@@ -265,6 +265,78 @@ run 33 turns. London's board-to-pieces ratio at four players is 1.40, inside
 the band most maps share. Still unmodelled: the 2-card starting hand (the
 engine deals 4) and district bonuses.
 
+## Japan
+
+Japan is the outlier in every ticket-demand number above: an average ticket
+needs 0.54 of a player's trains, against 0.14–0.32 elsewhere, and
+QualifierBot completes only 52% of tickets. The cause is the one mechanic
+the engine does not play: **shared Bullet Trains**. The rules below are
+checked against the official 2019 rulebook (Map Collection Vol. 7,
+pp. 2–3).
+
+- **Supply.** Each player has 20 own trains. A shared supply holds 16 white
+  Bullet Train pieces.
+- **Claiming a bullet route.** Pay cards of any one color equal to the
+  length, with locomotives wild, as on a grey route. Place one shared piece.
+  No own trains are used and **no route points are scored**. Instead the
+  claimant moves up a Bullet Train Track by the number of cards played.
+- **Shared use.** Once claimed, a bullet route counts toward **every
+  player's** tickets.
+- **Running out.** When the 16 pieces are gone, the unclaimed bullet routes
+  become ordinary private grey routes.
+- **End.** The final round starts only when a player has 2 or fewer own
+  trains **and** the supply has 2 or fewer pieces. So at least 14 of the
+  16 pieces are always built.
+- **Bonus by track rank** (ties take the rank's points; the next player
+  takes the rank after the tied group):
+
+  | players | 1st | 2nd | 3rd | 4th | 5th | built none |
+  |---|---|---|---|---|---|---|
+  | 5 | +25 | +15 | +5 | −5 | −10 | −20 |
+  | 4 | +20 | +10 | 0 | −10 | | −20 |
+  | 3 | +15 | +5 | −10 | | | −20 |
+  | 2 | +10 | −10 | | | | −20 |
+
+- **Routes.** 23 of the bundle's 25 grey routes, 59 spaces in all, are
+  bullet routes. Ginza–Tokyo is plain grey (rulebook Tokyo inset).
+  Kokura–Matsuyama is plain grey per the fan wiki only; the rulebook does
+  not show it. There is no longest path or globetrotter.
+
+**Priced in own trains**
+([`japan_bullet.py`](../../operations/research/map_structure/japan_bullet.py)),
+the average ticket changes completely once the network is shared:
+
+| assumption | ticket distance ÷ own trains | tickets routed over bullets | bullet spaces per ticket |
+|---|---|---|---|
+| every route private (engine today) | 0.535 | 0% | 0 |
+| the 16 most useful bullet routes built | **0.109** | 81% | 9.7 |
+| all 23 built (not allowed: 16 pieces) | 0.078 | 85% | 10.8 |
+
+With the network shared, Japan moves from far above the 0.14–0.32 band to
+below it. The ticket cost does not vanish; it moves. The 16 most useful
+bullet routes are 40 spaces of cards that someone must collect and claim
+for no route points: about 49 turns of `C` on Japan's deck, spread across
+the table. The bonus table makes paying in worthwhile: a player who
+builds nothing loses 20, and at 4–5 players the leader gains 20–25. In turn-cost terms each bullet
+claim is a route bought with points from the bonus table instead of the
+score table, and its benefit goes to every player, opponents included.
+
+Capacity also changes. Counting only routes that consume own trains, the
+board holds 2.39× the pieces of a five-player table, down from 2.79. That
+is still above every other map's 1.16–1.96: Japan's 20-train supply ends
+the game with much of the board unclaimed.
+
+**What this means for the findings.** Japan's self-play numbers (52%
+completed, margin 82% of score, first seat 59%) describe a different game
+from the published one. The ticket-demand finding holds without Japan
+(ρ −0.69, +0.71, +0.75 in the table above), so it does not rest on this
+outlier. Japan is the only published map where players share track, so it
+tests whether the ratio should count shared routes. The prediction: with
+the module, Japan should complete tickets like the low-demand maps
+(India, Poland, Rails & Sails World at 91–93%), and its spread should come
+from the bonus table rather than from tickets. The module is being built
+on the per-map rules work; rerun the gauntlet when it lands.
+
 ## A checklist for generated maps
 
 Bands taken from the published maps. Outside them, behavior is untested.
@@ -274,7 +346,8 @@ Bands taken from the published maps. Outside them, behavior is untested.
   Never near 1: a game that runs out of claimable routes before the end
   trigger cannot finish.
 - **Ticket demand:** average ticket distance about 0.2× pieces (0.14–0.32).
-  This is the main dial for completion rate and closeness of play.
+  This is the main dial for completion rate and closeness of play. Count it
+  in own trains: shared routes, like Japan's bullet lines, lower it.
 - **Ticket pricing:** value equal to the shortest path in trains.
 - **Redundancy:** every ticket blockable only to a detour of about 1.2–1.5×.
   About one independent cycle per city, clustering about 0.3–0.4, no bridges
@@ -292,7 +365,7 @@ Bands taken from the published maps. Outside them, behavior is untested.
 ## Caveats
 
 - Mechanics the audit lists as unmodelled are absent. Japan is effectively
-  a different game without its shared bullet trains.
+  a different game without its shared bullet trains ([Japan](#japan)).
 - One bot in mirror play: this measures the map, not skill expression, and
   QualifierBot's routing preferences shape claim patterns.
 - 19 data points per correlation. Effects at |ρ| ≈ 0.5–0.6 are not claimed.
@@ -308,5 +381,6 @@ uv run python operations/research/map_structure/run_gauntlet.py --games 300   # 
 uv run python operations/research/map_structure/correlate.py
 uv run python operations/research/map_structure/tunnel_ablation.py --games 300
 uv run python operations/research/map_structure/london_check.py --games 300
+uv run python operations/research/map_structure/japan_bullet.py
 uv run python operations/research/map_structure/mech_cost.py
 ```
