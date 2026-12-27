@@ -11,9 +11,12 @@ Modes:
   embedded   the target is added to bot_0's normal ticket plan: realistic
              cost when the route competes with everything else.
 
-Opponents are LocoAwareExampleBot. bot_0 is LocoAwareExampleBot + forcing.
+Opponents are TrackedExampleBot (locomotive-aware ExampleBot). bot_0 is
+TrackedExampleBot + forcing.
 
-Run:  python force_sweep.py --out results/force --games-per-cell 3
+Docs: docs/research/route-scoring-economy.md#in-game-correction
+
+Run:  uv run python operations/research/route_scoring/force_sweep.py --out /tmp/force_check --games-per-cell 3
 """
 from __future__ import annotations
 
@@ -30,14 +33,19 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import game_sweep as gs  # noqa: E402  (sets up paths and engine patches)
-from game_sweep import DECKS, LocoAwareExampleBot, _generated  # noqa: E402
+import game_sweep as gs  # noqa: E402  (sets up paths)
+from game_sweep import DECKS, TrackedExampleBot, load_sweep_bundle  # noqa: E402
 from notebook_harness.game_runner import initialize_game  # noqa: E402
-from ticket_to_ride.engine.actions import ClaimRoute  # noqa: E402
-from ticket_to_ride.engine.state.decks import DestinationTicket, TicketDeck, TrainCardDeck  # noqa: E402
+from ticket_to_ride.engine.state.costs import parse_cost  # noqa: E402
+from ticket_to_ride.engine.state.route_economy import max_route_length  # noqa: E402
 
 
-class ForcedBot(LocoAwareExampleBot):
+class ForcedBot(TrackedExampleBot):
+    """TrackedExampleBot that forces pursuit of one target route.
+
+    Docs: docs/research/route-scoring-economy.md#in-game-correction
+    """
+
     def __init__(self, target_id: str, mode: str):
         super().__init__()
         self.target_id = target_id
@@ -59,33 +67,37 @@ class ForcedBot(LocoAwareExampleBot):
         return routes
 
 
+def _is_colored_route(route) -> bool:
+    cost = parse_cost(route.cost, route.length)
+    return (
+        len(cost) == 1
+        and len(cost[0].options) == 1
+        and cost[0].options[0] not in ("X", "L")
+    )
+
+
 def play_forced(task: dict) -> dict:
+    """Play one forced-route game on a MapBundle and return the attempt row.
+
+    Docs: docs/research/route-scoring-economy.md#in-game-correction
+    """
     deck = DECKS[task["deck"]]
-    TrainCardDeck.COLOR_COUNTS = deck.counts()
     seed = task["seed"]
     random.seed(seed)
-    gm, path = _generated(int(task["map"][4:]), deck.colors)
+    bundle = load_sweep_bundle(task["map"], deck)
     candidates = sorted(
-        (r for r in gm.routes if r["length"] == task["length"] and r["color"] != "X"),
-        key=lambda r: (r["city1"], r["city2"], r["color"]),
+        (r for r in bundle.routes if r.length == task["length"] and _is_colored_route(r)),
+        key=lambda r: (r.city1, r.city2, r.cost, r.id),
     )
     if not candidates:
         return {"task": task, "error": "no candidate route"}
     pick = random.Random(seed).choice(candidates)
 
-    # Build the game first so route ids are known, then seat the forced bot.
-    placeholder = [LocoAwareExampleBot() for _ in range(task["players"])]
-    hg = initialize_game(placeholder, map_name=str(path), seed=seed)
-    routes = hg.game.context.get_map().routes
-    target = next(r for r in routes
-                  if {r.city1, r.city2} == {pick["city1"], pick["city2"]}
-                  and r.length == pick["length"] and r.color == pick["color"])
-    bots = [ForcedBot(target.route_id, task["mode"])] + [
-        LocoAwareExampleBot() for _ in range(task["players"] - 1)]
-    hg = initialize_game(bots, map_name=str(path), seed=seed)
-    ctx = hg.game.context
-    ctx.ticket_deck = TicketDeck([DestinationTicket(a, b, v) for a, b, v in gm.tickets], rng=ctx.rng)
+    bots = [ForcedBot(pick.id, task["mode"])] + [
+        TrackedExampleBot() for _ in range(task["players"] - 1)]
+    hg = initialize_game(bots, map_name=task["map"], bundle=bundle, seed=seed)
     game = hg.game
+    target = game.context.get_map().route_by_id(pick.id)
 
     original_next = game.next_turn
     counter = {"n": 0}
@@ -138,6 +150,35 @@ def play_forced(task: dict) -> dict:
     return row
 
 
+def build_tasks(
+    decks,
+    lengths,
+    modes,
+    gen_maps: int,
+    games_per_cell: int,
+    players: int,
+    base_seed: int = 900000,
+) -> tuple[list[dict], int]:
+    """Build forced-route tasks, skipping lengths above each deck's cap.
+
+    Docs: docs/research/route-scoring-economy.md#long-route-limits
+    """
+    tasks, skipped, seed = [], 0, base_seed
+    for deck in decks:
+        cap = max_route_length(DECKS[deck].counts())
+        for length in lengths:
+            for mode in modes:
+                for g in range(gen_maps):
+                    for _ in range(games_per_cell):
+                        seed += 1
+                        if length > cap:
+                            skipped += 1
+                            continue
+                        tasks.append({"deck": deck, "length": length, "mode": mode,
+                                      "map": f"gen:{1000 + g}", "seed": seed, "players": players})
+    return tasks, skipped
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
@@ -152,17 +193,15 @@ def main():
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    gs.GEN_DIR.mkdir(parents=True, exist_ok=True)
-    tasks, seed = [], 900000
-    for deck in args.decks.split(","):
-        for length in map(int, args.lengths.split(",")):
-            for mode in args.modes.split(","):
-                for g in range(args.gen_maps):
-                    for _ in range(args.games_per_cell):
-                        seed += 1
-                        tasks.append({"deck": deck, "length": length, "mode": mode,
-                                      "map": f"gen:{1000 + g}", "seed": seed, "players": args.players})
-    print(f"{len(tasks)} games on {args.workers} workers", flush=True)
+    tasks, skipped = build_tasks(
+        args.decks.split(","),
+        list(map(int, args.lengths.split(","))),
+        args.modes.split(","),
+        args.gen_maps,
+        args.games_per_cell,
+        args.players,
+    )
+    print(f"{len(tasks)} games on {args.workers} workers (skipped={skipped})", flush=True)
     t0, errors = time.time(), 0
     with open(out / "attempts.jsonl", "w") as fh, mp.Pool(args.workers) as pool:
         for i, row in enumerate(pool.imap_unordered(play_forced, tasks, chunksize=4), 1):
@@ -171,7 +210,7 @@ def main():
             fh.write(json.dumps(row) + "\n")
             if i % 1000 == 0:
                 print(f"  {i}/{len(tasks)}  {i / (time.time() - t0):.1f} games/s  errors={errors}", flush=True)
-    print(f"done in {time.time() - t0:.0f}s, errors={errors}")
+    print(f"done in {time.time() - t0:.0f}s, errors={errors}, skipped={skipped}")
 
 
 if __name__ == "__main__":

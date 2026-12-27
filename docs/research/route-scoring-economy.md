@@ -126,6 +126,32 @@ works when dedicated).
 
 The score formula prices cost in turns, not this risk of failure.
 
+## Calibration range
+
+Added 2026-12-20, after the map balance audit.
+
+- **Isolated model:** 4–8 colors, 6–24 cards per color, 0–40 locomotives.
+- **In-game correction and ExampleBot sweeps:** decks of 74–174 cards, 45
+  trains per player, a 4-card starting hand, 2–3 players.
+- **Not inputs:** starting hand size and pieces per player. Both change
+  how much of a route the opening hand pays for and how long a game runs.
+
+Outside that range the table is an extrapolation. The known case is
+London's real rules: 6 colors × 6 + 8 wilds (44 cards), a 2-card starting
+hand and 17 buses. The isolated model covers the deck (`pl` 0.18, so no
+in-game correction applies) and prices its routes at 1, 2, 3, 6. The
+printed table is 1, 2, 4, 7, the classic table reused. The model pays less
+because London's deck is cheaper to collect. Whether London's designers
+meant to pay more per turn, or the 2-card hand and short game offset it,
+has not been measured.
+
+The map-data audit ([`map-data-audit.md`](map-data-audit.md), 2026-12-20)
+entered most published decks and piece counts. London now carries its
+44-card deck and 17 buses; United Kingdom (116 cards, 20 wilds),
+Northern Lights (114) and both Rails & Sails maps (80) differ from the
+classic deck too. These are the first real checks of deck effects, but
+`meta.verified` is still false on them.
+
 ## Calibration data
 
 | run | what | size |
